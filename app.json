@@ -1,0 +1,75 @@
+{
+  "expo": {
+    "name": "Iron",
+    "slug": "iron",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "iron",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/images/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#FFFFFF"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.iron.app",
+      "entitlements": {
+        "com.apple.developer.healthkit": true
+      },
+      "infoPlist": {
+        "NSBluetoothAlwaysUsageDescription": "Iron necesita acceso a Bluetooth para conectarse a sensores de pulso (Garmin, Polar, Apple Watch...) y mostrar tu frecuencia cardíaca en tiempo real.",
+        "NSBluetoothPeripheralUsageDescription": "Iron necesita acceso a Bluetooth para conectarse a sensores de pulso (Garmin, Polar, Apple Watch...) y mostrar tu frecuencia cardíaca en tiempo real.",
+        "NSLocalNetworkUsageDescription": "Iron usa la red local para descubrir dispositivos Bluetooth cercanos.",
+        "NSHealthShareUsageDescription": "Iron lee tus datos de salud para mostrarte tu historial de actividad.",
+        "NSHealthUpdateUsageDescription": "Iron guarda tus entrenamientos en Apple Health para que puedas ver tu actividad en la app de Salud."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "backgroundColor": "#FFFFFF"
+      },
+      "permissions": [
+        "android.permission.BLUETOOTH",
+        "android.permission.BLUETOOTH_ADMIN",
+        "android.permission.BLUETOOTH_SCAN",
+        "android.permission.BLUETOOTH_CONNECT",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION"
+      ],
+      "package": "com.iron.app"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "react-native-ble-plx",
+        {
+          "isBackgroundEnabled": true,
+          "modes": [
+            "peripheral",
+            "central"
+          ],
+          "bluetoothAlwaysPermission": "Iron necesita acceso a Bluetooth para conectarse a tu reloj Garmin y mostrar tu frecuencia cardíaca en tiempo real."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/images/icon.png",
+          "color": "#FF6B35",
+          "sounds": []
+        }
+      ]
+    ],
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
