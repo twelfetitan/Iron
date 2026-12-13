@@ -1,10 +1,11 @@
 import React from 'react';
-import { View, Text, ScrollView, TouchableOpacity, StyleSheet, Alert } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
 import { useResponsive } from '../../hooks/useResponsive';
+import { showAlert } from '../../lib/alert';
 import { useRoutineStore } from '../../store/routineStore';
 import { useExerciseStore } from '../../store/exerciseStore';
 import { Card } from '../../components/ui/Card';
@@ -36,7 +37,7 @@ export default function RoutineDetailScreen() {
   }
 
   const handleDelete = () => {
-    Alert.alert('Eliminar rutina', `¿Deseas eliminar "${routine.name}"?`, [
+    showAlert('Eliminar rutina', `¿Deseas eliminar "${routine.name}"?`, [
       { text: 'Cancelar', style: 'cancel' },
       {
         text: 'Eliminar',

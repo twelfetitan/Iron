@@ -8,6 +8,7 @@ import { useExerciseStore } from '../store/exerciseStore';
 import { useWorkoutStore } from '../store/workoutStore';
 import { useRoutineStore } from '../store/routineStore';
 import { useBodyWeightStore } from '../store/bodyWeightStore';
+import { GlobalAlertModal } from '../components/ui/GlobalAlertModal';
 
 export default function RootLayout() {
   const { loadSettings, settings } = useSettingsStore();
@@ -44,6 +45,7 @@ export default function RootLayout() {
         <Stack.Screen name="routine/create" options={{ headerShown: false, presentation: 'modal' }} />
         <Stack.Screen name="workout/[id]" options={{ headerShown: false, presentation: 'modal' }} />
       </Stack>
+      <GlobalAlertModal />
     </GestureHandlerRootView>
   );
 }

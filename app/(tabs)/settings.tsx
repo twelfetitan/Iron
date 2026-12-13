@@ -5,13 +5,13 @@ import {
   ScrollView,
   TouchableOpacity,
   StyleSheet,
-  Alert,
   Switch,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
 import { useResponsive } from '../../hooks/useResponsive';
+import { showAlert } from '../../lib/alert';
 import { useSettingsStore } from '../../store/settingsStore';
 import { useWorkoutStore } from '../../store/workoutStore';
 import { useExerciseStore } from '../../store/exerciseStore';
@@ -62,10 +62,10 @@ export default function SettingsScreen() {
           UTI: 'public.json',
         });
       } else {
-        Alert.alert('Exportado', `Archivo guardado en: ${filePath}`);
+        showAlert('Exportado', `Archivo guardado en: ${filePath}`);
       }
     } catch (e: any) {
-      Alert.alert('Error al exportar', e.message || 'No se pudo generar el archivo de respaldo.');
+      showAlert('Error al exportar', e.message || 'No se pudo generar el archivo de respaldo.');
     }
   };
 
@@ -83,7 +83,7 @@ export default function SettingsScreen() {
       const data = JSON.parse(fileContent);
 
       if (!data.app && !data.workouts && !data.routines) {
-        Alert.alert('Archivo inválido', 'El archivo seleccionado no tiene el formato de StrongSet.');
+        showAlert('Archivo inválido', 'El archivo seleccionado no tiene el formato de StrongSet.');
         return;
       }
 
@@ -115,14 +115,14 @@ export default function SettingsScreen() {
       await loadRoutines();
       await loadEntries();
 
-      Alert.alert('Restauración completada', `Se importaron correctamente los datos de respaldo.`);
+      showAlert('Restauración completada', `Se importaron correctamente los datos de respaldo.`);
     } catch (e: any) {
-      Alert.alert('Error al importar', e.message || 'No se pudo leer el archivo JSON.');
+      showAlert('Error al importar', e.message || 'No se pudo leer el archivo JSON.');
     }
   };
 
   const handleClearData = () => {
-    Alert.alert(
+    showAlert(
       '⚠️ Borrar todos los datos',
       'Esta acción eliminará todos tus entrenamientos, rutinas personalizadas, pesajes y configuración local. La app volverá a su estado inicial.',
       [
@@ -136,7 +136,7 @@ export default function SettingsScreen() {
             await loadExercises();
             await loadRoutines();
             await loadEntries();
-            Alert.alert('Completado', 'Todos los datos han sido restablecidos.');
+            showAlert('Completado', 'Todos los datos han sido restablecidos.');
           },
         },
       ]

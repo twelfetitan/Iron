@@ -3,6 +3,7 @@ import { Workout, WorkoutExercise, WorkoutSet, HeartRateZone } from '../types';
 import { getAllWorkouts, insertWorkout, deleteWorkout } from '../lib/database';
 import { calculateMuscleDistribution, calculateTotalVolume } from '../lib/workoutUtils';
 import { saveWorkoutToHealthKit } from '../lib/healthKit';
+import { useExerciseStore } from './exerciseStore';
 
 interface ActiveWorkout {
   id: string;
@@ -200,7 +201,7 @@ export const useWorkoutStore = create<WorkoutStore>((set, get) => ({
           (new Date(endTime).getTime() - new Date(activeWorkout.startTime).getTime()) / 1000
         ) - activeWorkout.totalPausedSeconds;
 
-    const exercises = get().exercises ?? [];
+    const exercises = useExerciseStore.getState().exercises;
     const exercisesToSave = hrData.exercises || activeWorkout.exercises;
     const muscleDistribution = calculateMuscleDistribution(exercisesToSave, exercises as any);
     const totalVolume = calculateTotalVolume(exercisesToSave);

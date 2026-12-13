@@ -9,7 +9,6 @@ import {
   ScrollView,
   TouchableOpacity,
   StyleSheet,
-  Alert,
   Switch,
   Platform,
 } from 'react-native';
@@ -17,6 +16,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
 import { useResponsive } from '../../hooks/useResponsive';
+import { showAlert } from '../../lib/alert';
 import { useSettingsStore } from '../../store/settingsStore';
 import { useWorkoutStore } from '../../store/workoutStore';
 import { useExerciseStore } from '../../store/exerciseStore';
@@ -61,7 +61,7 @@ export default function SettingsScreen() {
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
     } catch (e: any) {
-      Alert.alert('Error al exportar', e.message || 'No se pudo generar el archivo.');
+      showAlert('Error al exportar', e.message || 'No se pudo generar el archivo.');
     }
   };
 
@@ -80,7 +80,7 @@ export default function SettingsScreen() {
       const text = await file.text();
       const data = JSON.parse(text);
       if (!data.app && !data.workouts && !data.routines) {
-        Alert.alert('Archivo inválido', 'El archivo no tiene el formato de StrongSet.');
+        showAlert('Archivo inválido', 'El archivo no tiene el formato de StrongSet.');
         return;
       }
       if (Array.isArray(data.workouts)) for (const w of data.workouts) await insertWorkout(w);
@@ -88,14 +88,14 @@ export default function SettingsScreen() {
       if (Array.isArray(data.routines)) for (const r of data.routines) await insertRoutine(r);
       if (Array.isArray(data.weightEntries)) for (const b of data.weightEntries) await insertBodyWeightEntry(b);
       await loadWorkouts(); await loadExercises(); await loadRoutines(); await loadEntries();
-      Alert.alert('Restauración completada', 'Se importaron correctamente los datos.');
+      showAlert('Restauración completada', 'Se importaron correctamente los datos.');
     } catch (e: any) {
-      Alert.alert('Error al importar', e.message || 'No se pudo leer el archivo JSON.');
+      showAlert('Error al importar', e.message || 'No se pudo leer el archivo JSON.');
     }
   };
 
   const handleClearData = () => {
-    Alert.alert(
+    showAlert(
       '⚠️ Borrar todos los datos',
       'Esta acción eliminará todos tus entrenamientos, rutinas personalizadas, pesajes y configuración local.',
       [
@@ -106,7 +106,7 @@ export default function SettingsScreen() {
           onPress: async () => {
             await clearAllData();
             await loadWorkouts(); await loadExercises(); await loadRoutines(); await loadEntries();
-            Alert.alert('Completado', 'Todos los datos han sido restablecidos.');
+            showAlert('Completado', 'Todos los datos han sido restablecidos.');
           },
         },
       ]

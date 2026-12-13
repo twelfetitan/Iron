@@ -7,12 +7,12 @@ import {
   TextInput,
   StyleSheet,
   Modal,
-  Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
 import { useResponsive } from '../../hooks/useResponsive';
+import { showAlert } from '../../lib/alert';
 import { useBodyWeightStore } from '../../store/bodyWeightStore';
 import { Card } from '../../components/ui/Card';
 import { Button } from '../../components/ui/Button';
@@ -38,7 +38,7 @@ export default function WeightScreen() {
   const handleAddEntry = async () => {
     const weight = parseFloat(weightInput.replace(',', '.'));
     if (isNaN(weight) || weight <= 0) {
-      Alert.alert('Error', 'Introduce un peso válido en kg.');
+      showAlert('Error', 'Introduce un peso válido en kg.');
       return;
     }
     await addEntry({
@@ -57,7 +57,7 @@ export default function WeightScreen() {
     const goal = parseFloat(goalInput.replace(',', '.'));
     if (!isNaN(goal) && goal > 0) {
       setWeightGoal(goal);
-      Alert.alert('Objetivo fijado', `Tu peso objetivo se ha guardado en ${goal} kg.`);
+      showAlert('Objetivo fijado', `Tu peso objetivo se ha guardado en ${goal} kg.`);
     } else {
       setWeightGoal(undefined);
     }

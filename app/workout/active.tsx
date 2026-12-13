@@ -6,7 +6,6 @@ import {
   TouchableOpacity,
   TextInput,
   StyleSheet,
-  Alert,
   Modal,
   FlatList,
   Vibration,
@@ -16,6 +15,7 @@ import { useRouter, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
 import { useResponsive } from '../../hooks/useResponsive';
+import { showAlert } from '../../lib/alert';
 import { useWorkoutStore } from '../../store/workoutStore';
 import { useRoutineStore } from '../../store/routineStore';
 import { useExerciseStore } from '../../store/exerciseStore';
@@ -210,7 +210,7 @@ export default function ActiveWorkoutScreen() {
     if (!activeWorkout) return;
     const completedSets = activeWorkout.exercises.flatMap((ex) => ex.sets.filter((s) => s.isCompleted));
     if (completedSets.length === 0) {
-      Alert.alert(
+      showAlert(
         'Sin series completadas',
         '¿Deseas finalizar sin haber completado ninguna serie?',
         [
@@ -282,7 +282,7 @@ export default function ActiveWorkoutScreen() {
   };
 
   const handleCancel = () => {
-    Alert.alert(
+    showAlert(
       'Cancelar sesión',
       '¿Seguro que deseas descartar el entrenamiento actual?',
       [
@@ -808,7 +808,7 @@ const styles = StyleSheet.create({
   safe: { flex: 1 },
   loading: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   loadingText: { fontSize: 16 },
-  workoutHeader: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: Spacing.md, paddingVertical: 12, borderBottomWidth: 1, width: '100%' },
+  workoutHeader: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: Spacing.md, paddingTop: 14, paddingBottom: 12, borderBottomWidth: 1, width: '100%' },
   headerCenter: { flex: 1, minWidth: 0, alignItems: 'center', paddingHorizontal: 8 },
   workoutName: { fontSize: 15, fontWeight: '700' },
   timer: { fontSize: 20, fontWeight: '800', fontVariant: ['tabular-nums'] },

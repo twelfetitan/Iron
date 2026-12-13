@@ -1,10 +1,11 @@
 import React from 'react';
-import { View, Text, ScrollView, TouchableOpacity, StyleSheet, Alert } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
 import { useResponsive } from '../../hooks/useResponsive';
+import { showAlert } from '../../lib/alert';
 import { useWorkoutStore } from '../../store/workoutStore';
 import { useExerciseStore } from '../../store/exerciseStore';
 import { Card } from '../../components/ui/Card';
@@ -40,7 +41,7 @@ export default function WorkoutDetailScreen() {
   }
 
   const handleDelete = () => {
-    Alert.alert('Eliminar entrenamiento', '¿Deseas eliminar este registro de entrenamiento?', [
+    showAlert('Eliminar entrenamiento', '¿Deseas eliminar este registro de entrenamiento?', [
       { text: 'Cancelar', style: 'cancel' },
       {
         text: 'Eliminar',

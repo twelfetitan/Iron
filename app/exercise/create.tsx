@@ -6,7 +6,6 @@ import {
   TouchableOpacity,
   TextInput,
   StyleSheet,
-  Alert,
   Modal,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -14,6 +13,7 @@ import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
 import { useResponsive } from '../../hooks/useResponsive';
+import { showAlert } from '../../lib/alert';
 import { useExerciseStore } from '../../store/exerciseStore';
 import { Card } from '../../components/ui/Card';
 import { Button } from '../../components/ui/Button';
@@ -51,7 +51,7 @@ export default function CreateExerciseScreen() {
 
   const handleSave = async () => {
     if (!name.trim()) {
-      Alert.alert('Campo obligatorio', 'Por favor introduce el nombre del ejercicio.');
+      showAlert('Campo obligatorio', 'Por favor introduce el nombre del ejercicio.');
       return;
     }
 

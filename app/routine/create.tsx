@@ -6,7 +6,6 @@ import {
   TouchableOpacity,
   TextInput,
   StyleSheet,
-  Alert,
   FlatList,
   Modal,
 } from 'react-native';
@@ -15,6 +14,7 @@ import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
 import { useResponsive } from '../../hooks/useResponsive';
+import { showAlert } from '../../lib/alert';
 import { useRoutineStore } from '../../store/routineStore';
 import { useExerciseStore } from '../../store/exerciseStore';
 import { Card } from '../../components/ui/Card';
@@ -51,7 +51,7 @@ export default function CreateRoutineScreen() {
 
   const removeDay = (dayId: string) => {
     if (days.length <= 1) {
-      Alert.alert('Requisito', 'La rutina debe contener al menos 1 día de entrenamiento.');
+      showAlert('Requisito', 'La rutina debe contener al menos 1 día de entrenamiento.');
       return;
     }
     setDays((prev) => prev.filter((d) => d.id !== dayId));
@@ -92,7 +92,7 @@ export default function CreateRoutineScreen() {
 
   const handleSave = async () => {
     if (!name.trim()) {
-      Alert.alert('Campo obligatorio', 'Por favor introduce el nombre de la rutina.');
+      showAlert('Campo obligatorio', 'Por favor introduce el nombre de la rutina.');
       return;
     }
     setIsSaving(true);

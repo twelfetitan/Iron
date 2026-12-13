@@ -5,13 +5,13 @@ import {
   FlatList,
   TouchableOpacity,
   StyleSheet,
-  Alert,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
 import { useResponsive } from '../../hooks/useResponsive';
+import { showAlert } from '../../lib/alert';
 import { useRoutineStore } from '../../store/routineStore';
 import { Card } from '../../components/ui/Card';
 import { EmptyState } from '../../components/ui/EmptyState';
@@ -25,7 +25,7 @@ export default function RoutinesScreen() {
   const { routines, deleteRoutine, duplicateRoutine } = useRoutineStore();
 
   const handleDelete = (routine: Routine) => {
-    Alert.alert(
+    showAlert(
       'Eliminar rutina',
       `¿Deseas eliminar la rutina "${routine.name}"?`,
       [
