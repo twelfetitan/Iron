@@ -6,10 +6,10 @@ App de seguimiento de entrenamientos de fuerza, 100 % offline, construida con **
 
 ## Plataformas
 
-| Plataforma | Almacenamiento | Bluetooth |
-|---|---|---|
-| iOS / Android (nativo) | SQLite (`expo-sqlite`) | `react-native-ble-plx` |
-| Web (Vercel) | IndexedDB (`lib/database.web.ts`) | Web Bluetooth API (`navigator.bluetooth`) |
+| Plataforma             | Almacenamiento                    | Bluetooth                                 |
+| ---------------------- | --------------------------------- | ----------------------------------------- |
+| iOS / Android (nativo) | SQLite (`expo-sqlite`)            | `react-native-ble-plx`                    |
+| Web (Vercel)           | IndexedDB (`lib/database.web.ts`) | Web Bluetooth API (`navigator.bluetooth`) |
 
 ---
 
@@ -33,6 +33,29 @@ npx expo serve dist --port 3000
 
 ---
 
+## Tests, Linters y Pre-commit
+
+El proyecto cuenta con verificación automática de calidad de código antes de cada `git commit` mediante **Husky** y **lint-staged**:
+
+| Herramienta                | Función                                                     | Comando manual                            |
+| -------------------------- | ----------------------------------------------------------- | ----------------------------------------- |
+| **Jest + Testing Library** | Suite de tests unitarios e integración (`__tests__/`)       | `npm test`                                |
+| **ESLint**                 | Linter de TypeScript / React Native / Expo (`.eslintrc.js`) | `npm run lint`                            |
+| **Prettier**               | Formateo de código (`.prettierrc`)                          | `npm run format` / `npm run format:check` |
+| **TypeScript**             | Verificación estricta de tipos                              | `npm run typecheck`                       |
+
+### Hook `pre-commit`
+
+Al ejecutar `git commit`, el hook [`.husky/pre-commit`](.husky/pre-commit) lanza automáticamente:
+
+1. `npx lint-staged`: ejecuta `eslint --fix` y `prettier --write` sobre los archivos modificados en stage.
+2. `npm run typecheck`: valida que no existan errores de TypeScript (`tsc --noEmit`).
+3. `npm run test:ci`: ejecuta toda la suite de tests en modo CI.
+
+Si algún linter, verificación de tipos o test falla, el commit se cancela hasta corregirlo.
+
+---
+
 ## Despliegue en Vercel
 
 ### 1. Importa el repositorio
@@ -43,13 +66,13 @@ Ve a <https://vercel.com/import> y selecciona tu repositorio de GitHub/GitLab/Bi
 
 Vercel detecta automáticamente `vercel.json`. Si necesitas configurarlo manualmente:
 
-| Campo | Valor |
-|---|---|
-| **Framework Preset** | Other |
-| **Build Command** | `npx expo export --platform web` |
-| **Output Directory** | `dist` |
-| **Install Command** | `npm install` |
-| **Node.js Version** | 18.x (recomendado) |
+| Campo                | Valor                            |
+| -------------------- | -------------------------------- |
+| **Framework Preset** | Other                            |
+| **Build Command**    | `npx expo export --platform web` |
+| **Output Directory** | `dist`                           |
+| **Install Command**  | `npm install`                    |
+| **Node.js Version**  | 18.x (recomendado)               |
 
 ### 3. Variables de entorno
 
@@ -112,13 +135,13 @@ adb install app/build/outputs/apk/debug/app-debug.apk
 
 ## Archivos clave modificados para web
 
-| Archivo | Motivo |
-|---|---|
-| `app.json` | Añadido bloque `"web": { "bundler": "metro", "output": "single" }` |
-| `lib/database.ts` | Implementación SQLite nativa para iOS/Android |
-| `lib/database.web.ts` | Implementación IndexedDB para Web con la misma interfaz pública |
-| `app/(tabs)/garmin.tsx` | BLE separado por plataforma: `react-native-ble-plx` (nativo) vs `navigator.bluetooth` (web) |
+| Archivo                       | Motivo                                                                                                               |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `app.json`                    | Añadido bloque `"web": { "bundler": "metro", "output": "single" }`                                                   |
+| `lib/database.ts`             | Implementación SQLite nativa para iOS/Android                                                                        |
+| `lib/database.web.ts`         | Implementación IndexedDB para Web con la misma interfaz pública                                                      |
+| `app/(tabs)/garmin.tsx`       | BLE separado por plataforma: `react-native-ble-plx` (nativo) vs `navigator.bluetooth` (web)                          |
 | `app/(tabs)/settings.web.tsx` | Versión web sin `expo-file-system`/`expo-sharing`/`expo-document-picker`; usa `<a download>` e `<input type="file">` |
-| `lib/bluetooth.web.ts` | Helpers Web Bluetooth reutilizables |
-| `vercel.json` | Configuración de build y rewrite SPA |
-| `README.md` | Este archivo |
+| `lib/bluetooth.web.ts`        | Helpers Web Bluetooth reutilizables                                                                                  |
+| `vercel.json`                 | Configuración de build y rewrite SPA                                                                                 |
+| `README.md`                   | Este archivo                                                                                                         |
