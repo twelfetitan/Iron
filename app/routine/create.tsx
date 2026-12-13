@@ -69,14 +69,16 @@ export default function CreateRoutineScreen() {
       id: generateId('rex'),
       exerciseId: exercise.id,
       order: 0,
-      sets: [defaultSet, { ...defaultSet, id: generateId('rs') }, { ...defaultSet, id: generateId('rs') }],
+      sets: [
+        defaultSet,
+        { ...defaultSet, id: generateId('rs') },
+        { ...defaultSet, id: generateId('rs') },
+      ],
       notes: '',
       weightIncrement: 2.5,
     };
     setDays((prev) =>
-      prev.map((d) =>
-        d.id === dayId ? { ...d, exercises: [...d.exercises, routineExercise] } : d
-      )
+      prev.map((d) => (d.id === dayId ? { ...d, exercises: [...d.exercises, routineExercise] } : d))
     );
     setShowExercisePicker(false);
     setExerciseSearch('');
@@ -116,15 +118,33 @@ export default function CreateRoutineScreen() {
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]} edges={['top']}>
-      <View style={[styles.header, containerStyle, { borderBottomColor: colors.border, paddingHorizontal: horizontalPadding }]}>
-        <TouchableOpacity onPress={() => router.back()} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
+      <View
+        style={[
+          styles.header,
+          containerStyle,
+          { borderBottomColor: colors.border, paddingHorizontal: horizontalPadding },
+        ]}
+      >
+        <TouchableOpacity
+          onPress={() => router.back()}
+          hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+        >
           <Ionicons name="close" size={26} color={colors.text} />
         </TouchableOpacity>
-        <Text style={[styles.title, { color: colors.text }]} numberOfLines={1}>Nueva Rutina</Text>
+        <Text style={[styles.title, { color: colors.text }]} numberOfLines={1}>
+          Nueva Rutina
+        </Text>
         <Button onPress={handleSave} title="Guardar" size="sm" isLoading={isSaving} />
       </View>
 
-      <ScrollView contentContainerStyle={[styles.scroll, containerStyle, { paddingHorizontal: horizontalPadding }]} keyboardShouldPersistTaps="handled">
+      <ScrollView
+        contentContainerStyle={[
+          styles.scroll,
+          containerStyle,
+          { paddingHorizontal: horizontalPadding },
+        ]}
+        keyboardShouldPersistTaps="handled"
+      >
         <Card style={styles.card}>
           <TextInput
             style={[styles.nameInput, { color: colors.text, borderBottomColor: colors.border }]}
@@ -154,7 +174,10 @@ export default function CreateRoutineScreen() {
                   setDays((prev) => prev.map((d) => (d.id === day.id ? { ...d, name: text } : d)))
                 }
               />
-              <TouchableOpacity onPress={() => removeDay(day.id)} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
+              <TouchableOpacity
+                onPress={() => removeDay(day.id)}
+                hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+              >
                 <Ionicons name="trash-outline" size={18} color={colors.error} />
               </TouchableOpacity>
             </View>
@@ -187,33 +210,55 @@ export default function CreateRoutineScreen() {
                 setActiveDayId(day.id);
                 setShowExercisePicker(true);
               }}
-              style={[styles.addExBtn, { borderColor: colors.primary, backgroundColor: colors.primary + '10' }]}
+              style={[
+                styles.addExBtn,
+                { borderColor: colors.primary, backgroundColor: colors.primary + '10' },
+              ]}
             >
               <Ionicons name="add" size={16} color={colors.primary} />
-              <Text style={[styles.addExText, { color: colors.primary }]}>Añadir ejercicio a {day.name}</Text>
+              <Text style={[styles.addExText, { color: colors.primary }]}>
+                Añadir ejercicio a {day.name}
+              </Text>
             </TouchableOpacity>
           </Card>
         ))}
 
         <TouchableOpacity
           onPress={addDay}
-          style={[styles.addDayBtn, { borderColor: colors.border, backgroundColor: colors.surface }]}
+          style={[
+            styles.addDayBtn,
+            { borderColor: colors.border, backgroundColor: colors.surface },
+          ]}
         >
           <Ionicons name="add-circle-outline" size={20} color={colors.textSecondary} />
-          <Text style={[styles.addDayText, { color: colors.textSecondary }]}>Añadir otro día de entrenamiento</Text>
+          <Text style={[styles.addDayText, { color: colors.textSecondary }]}>
+            Añadir otro día de entrenamiento
+          </Text>
         </TouchableOpacity>
       </ScrollView>
 
       {/* Modal selector de ejercicio */}
       <Modal visible={showExercisePicker} animationType="slide" presentationStyle="pageSheet">
-        <View style={[styles.pickerContainer, containerStyle, { backgroundColor: colors.background }]}>
+        <View
+          style={[styles.pickerContainer, containerStyle, { backgroundColor: colors.background }]}
+        >
           <View style={[styles.pickerHeader, { borderBottomColor: colors.border }]}>
             <Text style={[styles.pickerTitle, { color: colors.text }]}>Seleccionar ejercicio</Text>
-            <TouchableOpacity onPress={() => { setShowExercisePicker(false); setExerciseSearch(''); }}>
+            <TouchableOpacity
+              onPress={() => {
+                setShowExercisePicker(false);
+                setExerciseSearch('');
+              }}
+            >
               <Ionicons name="close" size={26} color={colors.text} />
             </TouchableOpacity>
           </View>
-          <View style={[styles.pickerSearch, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+          <View
+            style={[
+              styles.pickerSearch,
+              { backgroundColor: colors.surface, borderColor: colors.border },
+            ]}
+          >
             <Ionicons name="search" size={18} color={colors.textMuted} />
             <TextInput
               style={[styles.pickerSearchInput, { color: colors.text }]}
@@ -254,27 +299,100 @@ export default function CreateRoutineScreen() {
 
 const styles = StyleSheet.create({
   safe: { flex: 1 },
-  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: Spacing.md, paddingVertical: 12, borderBottomWidth: 1 },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: Spacing.md,
+    paddingVertical: 12,
+    borderBottomWidth: 1,
+  },
   title: { fontSize: 17, fontWeight: '700' },
   scroll: { padding: Spacing.md, paddingBottom: 60 },
   card: { marginBottom: Spacing.md },
-  nameInput: { fontSize: 18, fontWeight: '700', borderBottomWidth: 1, paddingBottom: 8, marginBottom: 8 },
+  nameInput: {
+    fontSize: 18,
+    fontWeight: '700',
+    borderBottomWidth: 1,
+    paddingBottom: 8,
+    marginBottom: 8,
+  },
   descInput: { fontSize: 14, minHeight: 36 },
-  dayHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: Spacing.sm },
-  dayName: { fontSize: 16, fontWeight: '700', flex: 1, minWidth: 0, borderBottomWidth: 1, paddingBottom: 4, marginRight: 12 },
-  exRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderBottomWidth: 1, gap: 10 },
+  dayHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: Spacing.sm,
+  },
+  dayName: {
+    fontSize: 16,
+    fontWeight: '700',
+    flex: 1,
+    minWidth: 0,
+    borderBottomWidth: 1,
+    paddingBottom: 4,
+    marginRight: 12,
+  },
+  exRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 10,
+    borderBottomWidth: 1,
+    gap: 10,
+  },
   exName: { fontSize: 14, fontWeight: '600' },
   exInfo: { fontSize: 12, marginTop: 1 },
-  addExBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingVertical: 10, paddingHorizontal: 10, borderWidth: 1, borderRadius: BorderRadius.md, marginTop: Spacing.sm, gap: 6, borderStyle: 'dashed' },
+  addExBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 10,
+    paddingHorizontal: 10,
+    borderWidth: 1,
+    borderRadius: BorderRadius.md,
+    marginTop: Spacing.sm,
+    gap: 6,
+    borderStyle: 'dashed',
+  },
   addExText: { fontSize: 13, fontWeight: '700', flexShrink: 1 },
-  addDayBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingVertical: 14, borderWidth: 1, borderRadius: BorderRadius.lg, gap: 8 },
+  addDayBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 14,
+    borderWidth: 1,
+    borderRadius: BorderRadius.lg,
+    gap: 8,
+  },
   addDayText: { fontSize: 14, fontWeight: '700' },
   pickerContainer: { flex: 1 },
-  pickerHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: Spacing.md, borderBottomWidth: 1 },
+  pickerHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    padding: Spacing.md,
+    borderBottomWidth: 1,
+  },
   pickerTitle: { fontSize: 18, fontWeight: '700' },
-  pickerSearch: { flexDirection: 'row', alignItems: 'center', margin: Spacing.md, paddingHorizontal: Spacing.sm, height: 44, borderRadius: BorderRadius.md, borderWidth: 1, gap: 8 },
+  pickerSearch: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    margin: Spacing.md,
+    paddingHorizontal: Spacing.sm,
+    height: 44,
+    borderRadius: BorderRadius.md,
+    borderWidth: 1,
+    gap: 8,
+  },
   pickerSearchInput: { flex: 1, minWidth: 0, fontSize: 15 },
-  pickerItem: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: Spacing.md, paddingVertical: 12, borderBottomWidth: 1, gap: 12 },
+  pickerItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: Spacing.md,
+    paddingVertical: 12,
+    borderBottomWidth: 1,
+    gap: 12,
+  },
   pickerItemName: { fontSize: 15, fontWeight: '600' },
   pickerItemMuscle: { fontSize: 12 },
 });

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState, useCallback } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   View,
   Text,
@@ -43,7 +43,12 @@ export default function ActiveWorkoutScreen() {
   const { colors } = useTheme();
   const { isSmallMobile, containerStyle, horizontalPadding } = useResponsive();
   const router = useRouter();
-  const params = useLocalSearchParams<{ free?: string; routineId?: string; dayId?: string; repeatId?: string }>();
+  const params = useLocalSearchParams<{
+    free?: string;
+    routineId?: string;
+    dayId?: string;
+    repeatId?: string;
+  }>();
 
   const {
     activeWorkout,
@@ -80,6 +85,7 @@ export default function ActiveWorkoutScreen() {
     if (!activeWorkout) {
       initWorkout();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -93,6 +99,7 @@ export default function ActiveWorkoutScreen() {
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeWorkout?.isPaused, showSummary]);
 
   const initWorkout = () => {
@@ -145,7 +152,10 @@ export default function ActiveWorkoutScreen() {
   };
 
   const handleCompleteSet = (exerciseId: string, setId: string) => {
-    updateSetInActive(exerciseId, setId, { isCompleted: true, timestamp: new Date().toISOString() });
+    updateSetInActive(exerciseId, setId, {
+      isCompleted: true,
+      timestamp: new Date().toISOString(),
+    });
     try {
       Vibration.vibrate(60);
     } catch {}
@@ -208,16 +218,18 @@ export default function ActiveWorkoutScreen() {
 
   const handleFinish = async () => {
     if (!activeWorkout) return;
-    const completedSets = activeWorkout.exercises.flatMap((ex) => ex.sets.filter((s) => s.isCompleted));
+    const completedSets = activeWorkout.exercises.flatMap((ex) =>
+      ex.sets.filter((s) => s.isCompleted)
+    );
     if (completedSets.length === 0) {
-      showAlert(
-        'Sin series completadas',
-        '¿Deseas finalizar sin haber completado ninguna serie?',
-        [
-          { text: 'Volver', style: 'cancel' },
-          { text: 'Finalizar de todos modos', style: 'destructive', onPress: () => openSummaryScreen() },
-        ]
-      );
+      showAlert('Sin series completadas', '¿Deseas finalizar sin haber completado ninguna serie?', [
+        { text: 'Volver', style: 'cancel' },
+        {
+          text: 'Finalizar de todos modos',
+          style: 'destructive',
+          onPress: () => openSummaryScreen(),
+        },
+      ]);
       return;
     }
     openSummaryScreen();
@@ -282,21 +294,17 @@ export default function ActiveWorkoutScreen() {
   };
 
   const handleCancel = () => {
-    showAlert(
-      'Cancelar sesión',
-      '¿Seguro que deseas descartar el entrenamiento actual?',
-      [
-        { text: 'Continuar entrenando', style: 'cancel' },
-        {
-          text: 'Descartar',
-          style: 'destructive',
-          onPress: () => {
-            cancelWorkout();
-            router.replace('/(tabs)/train' as any);
-          },
+    showAlert('Cancelar sesión', '¿Seguro que deseas descartar el entrenamiento actual?', [
+      { text: 'Continuar entrenando', style: 'cancel' },
+      {
+        text: 'Descartar',
+        style: 'destructive',
+        onPress: () => {
+          cancelWorkout();
+          router.replace('/(tabs)/train' as any);
         },
-      ]
-    );
+      },
+    ]);
   };
 
   const filteredExercises = exercises.filter((e) =>
@@ -307,7 +315,9 @@ export default function ActiveWorkoutScreen() {
     return (
       <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]}>
         <View style={styles.loading}>
-          <Text style={[styles.loadingText, { color: colors.text }]}>Preparando entrenamiento...</Text>
+          <Text style={[styles.loadingText, { color: colors.text }]}>
+            Preparando entrenamiento...
+          </Text>
         </View>
       </SafeAreaView>
     );
@@ -318,12 +328,20 @@ export default function ActiveWorkoutScreen() {
   // ==========================================
   if (showSummary && activeWorkout) {
     const totalVolume = calculateTotalVolume(activeWorkout.exercises);
-    const muscleDistribution = calculateMuscleDistribution(activeWorkout.exercises, exercises as any);
-    const completedSetsCount = activeWorkout.exercises.flatMap((ex) => ex.sets.filter((s) => s.isCompleted)).length;
+    const muscleDistribution = calculateMuscleDistribution(
+      activeWorkout.exercises,
+      exercises as any
+    );
+    const completedSetsCount = activeWorkout.exercises.flatMap((ex) =>
+      ex.sets.filter((s) => s.isCompleted)
+    ).length;
     const totalSetsCount = activeWorkout.exercises.flatMap((ex) => ex.sets).length;
 
     return (
-      <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]} edges={['top', 'bottom']}>
+      <SafeAreaView
+        style={[styles.safe, { backgroundColor: colors.background }]}
+        edges={['top', 'bottom']}
+      >
         {/* Header con botón volver a entrenar */}
         <View style={[styles.summaryHeader, containerStyle, { borderBottomColor: colors.border }]}>
           <TouchableOpacity
@@ -341,7 +359,11 @@ export default function ActiveWorkoutScreen() {
 
         <ScrollView
           style={styles.summaryScroll}
-          contentContainerStyle={[styles.summaryScrollContent, containerStyle, { paddingHorizontal: horizontalPadding }]}
+          contentContainerStyle={[
+            styles.summaryScrollContent,
+            containerStyle,
+            { paddingHorizontal: horizontalPadding },
+          ]}
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
         >
@@ -350,7 +372,9 @@ export default function ActiveWorkoutScreen() {
             <View style={[styles.trophyCircle, { backgroundColor: colors.primaryMuted }]}>
               <Ionicons name="trophy" size={38} color={colors.primary} />
             </View>
-            <Text style={[styles.summaryTitle, { color: colors.text }]}>¡Entrenamiento completado!</Text>
+            <Text style={[styles.summaryTitle, { color: colors.text }]}>
+              ¡Entrenamiento completado!
+            </Text>
             <Text style={[styles.summarySubtitle, { color: colors.textSecondary }]}>
               {activeWorkout.name} · {format(new Date(), "d 'de' MMMM yyyy, HH:mm", { locale: es })}
             </Text>
@@ -358,42 +382,77 @@ export default function ActiveWorkoutScreen() {
 
           {/* Grid de 4 tarjetas estadísticas */}
           <View style={styles.summaryGrid}>
-            <View style={[styles.summaryMetricCard, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+            <View
+              style={[
+                styles.summaryMetricCard,
+                { backgroundColor: colors.surface, borderColor: colors.border },
+              ]}
+            >
               <View style={styles.metricIconRow}>
                 <Ionicons name="time-outline" size={18} color={colors.primary} />
-                <Text style={[styles.summaryMetricLabel, { color: colors.textMuted }]}>DURACIÓN</Text>
+                <Text style={[styles.summaryMetricLabel, { color: colors.textMuted }]}>
+                  DURACIÓN
+                </Text>
               </View>
               <Text style={[styles.summaryMetricValue, { color: colors.text }]}>
                 {formatDuration(frozenDuration || elapsedSeconds)}
               </Text>
             </View>
 
-            <View style={[styles.summaryMetricCard, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+            <View
+              style={[
+                styles.summaryMetricCard,
+                { backgroundColor: colors.surface, borderColor: colors.border },
+              ]}
+            >
               <View style={styles.metricIconRow}>
                 <Ionicons name="barbell-outline" size={18} color={colors.secondary} />
-                <Text style={[styles.summaryMetricLabel, { color: colors.textMuted }]}>VOLUMEN TOTAL</Text>
+                <Text style={[styles.summaryMetricLabel, { color: colors.textMuted }]}>
+                  VOLUMEN TOTAL
+                </Text>
               </View>
               <Text style={[styles.summaryMetricValue, { color: colors.text }]}>
-                {Math.round(totalVolume).toLocaleString('es')} <Text style={styles.summaryMetricUnit}>kg</Text>
+                {Math.round(totalVolume).toLocaleString('es')}{' '}
+                <Text style={styles.summaryMetricUnit}>kg</Text>
               </Text>
             </View>
 
-            <View style={[styles.summaryMetricCard, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+            <View
+              style={[
+                styles.summaryMetricCard,
+                { backgroundColor: colors.surface, borderColor: colors.border },
+              ]}
+            >
               <View style={styles.metricIconRow}>
                 <Ionicons name="checkmark-done-circle-outline" size={18} color={colors.accent} />
-                <Text style={[styles.summaryMetricLabel, { color: colors.textMuted }]}>SERIES COMPLETADAS</Text>
+                <Text style={[styles.summaryMetricLabel, { color: colors.textMuted }]}>
+                  SERIES COMPLETADAS
+                </Text>
               </View>
               <Text style={[styles.summaryMetricValue, { color: colors.text }]}>
-                {completedSetsCount} <Text style={styles.summaryMetricUnit}>de {totalSetsCount}</Text>
+                {completedSetsCount}{' '}
+                <Text style={styles.summaryMetricUnit}>de {totalSetsCount}</Text>
               </Text>
             </View>
 
-            <View style={[styles.summaryMetricCard, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+            <View
+              style={[
+                styles.summaryMetricCard,
+                { backgroundColor: colors.surface, borderColor: colors.border },
+              ]}
+            >
               <View style={styles.metricIconRow}>
                 <Ionicons name="heart-outline" size={18} color={colors.error} />
-                <Text style={[styles.summaryMetricLabel, { color: colors.textMuted }]}>PULSO MEDIO</Text>
+                <Text style={[styles.summaryMetricLabel, { color: colors.textMuted }]}>
+                  PULSO MEDIO
+                </Text>
               </View>
-              <Text style={[styles.summaryMetricValue, { color: hrSession ? colors.error : colors.textMuted }]}>
+              <Text
+                style={[
+                  styles.summaryMetricValue,
+                  { color: hrSession ? colors.error : colors.textMuted },
+                ]}
+              >
                 {hrSession?.avgBpm ? `${hrSession.avgBpm} ` : '-- '}
                 <Text style={styles.summaryMetricUnit}>bpm</Text>
               </Text>
@@ -419,7 +478,12 @@ export default function ActiveWorkoutScreen() {
           {/* Distribución muscular */}
           {muscleDistribution.length > 0 && (
             <Card style={styles.summaryCard}>
-              <Text style={[styles.summarySectionTitle, { color: colors.text, marginBottom: Spacing.sm }]}>
+              <Text
+                style={[
+                  styles.summarySectionTitle,
+                  { color: colors.text, marginBottom: Spacing.sm },
+                ]}
+              >
                 Músculos trabajados
               </Text>
               {muscleDistribution.slice(0, 5).map((inv) => (
@@ -468,7 +532,9 @@ export default function ActiveWorkoutScreen() {
                       size={40}
                     />
                     <View style={{ flex: 1, marginLeft: 12 }}>
-                      <Text style={[styles.summaryExName, { color: colors.text }]}>{exercise.name}</Text>
+                      <Text style={[styles.summaryExName, { color: colors.text }]}>
+                        {exercise.name}
+                      </Text>
                       <Text style={[styles.summaryExMeta, { color: colors.textSecondary }]}>
                         {completed.length} de {wex.sets.length} series completadas
                         {exAvgHr ? ` · ❤️ ${exAvgHr} bpm` : ''}
@@ -495,13 +561,19 @@ export default function ActiveWorkoutScreen() {
 
           {/* Notas de la sesión */}
           <Card style={styles.summaryCard}>
-            <Text style={[styles.summarySectionTitle, { color: colors.text, marginBottom: Spacing.xs }]}>
+            <Text
+              style={[styles.summarySectionTitle, { color: colors.text, marginBottom: Spacing.xs }]}
+            >
               Notas de la sesión
             </Text>
             <TextInput
               style={[
                 styles.summaryNotesInput,
-                { color: colors.text, borderColor: colors.border, backgroundColor: colors.surfaceElevated },
+                {
+                  color: colors.text,
+                  borderColor: colors.border,
+                  backgroundColor: colors.surfaceElevated,
+                },
               ]}
               value={finishNotes}
               onChangeText={setFinishNotes}
@@ -535,12 +607,24 @@ export default function ActiveWorkoutScreen() {
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]} edges={['top']}>
       {/* Header del entrenamiento */}
-      <View style={[styles.workoutHeader, containerStyle, { borderBottomColor: colors.border, paddingHorizontal: horizontalPadding }]}>
-        <TouchableOpacity onPress={handleCancel} style={{ flexShrink: 0 }} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
+      <View
+        style={[
+          styles.workoutHeader,
+          containerStyle,
+          { borderBottomColor: colors.border, paddingHorizontal: horizontalPadding },
+        ]}
+      >
+        <TouchableOpacity
+          onPress={handleCancel}
+          style={{ flexShrink: 0 }}
+          hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+        >
           <Ionicons name="close" size={26} color={colors.error} />
         </TouchableOpacity>
         <View style={styles.headerCenter}>
-          <Text style={[styles.workoutName, { color: colors.text }]} numberOfLines={1}>{activeWorkout.name}</Text>
+          <Text style={[styles.workoutName, { color: colors.text }]} numberOfLines={1}>
+            {activeWorkout.name}
+          </Text>
           <Text style={[styles.timer, { color: colors.primary }]}>
             {formatDuration(elapsedSeconds)}
           </Text>
@@ -556,15 +640,26 @@ export default function ActiveWorkoutScreen() {
           )}
           <TouchableOpacity
             onPress={() => (activeWorkout.isPaused ? resumeWorkout() : pauseWorkout())}
-            style={[styles.pauseBtn, { borderColor: colors.border, backgroundColor: colors.surface }]}
+            style={[
+              styles.pauseBtn,
+              { borderColor: colors.border, backgroundColor: colors.surface },
+            ]}
           >
-            <Ionicons name={activeWorkout.isPaused ? 'play' : 'pause'} size={18} color={colors.text} />
+            <Ionicons
+              name={activeWorkout.isPaused ? 'play' : 'pause'}
+              size={18}
+              color={colors.text}
+            />
           </TouchableOpacity>
         </View>
       </View>
 
       <ScrollView
-        contentContainerStyle={[styles.scroll, containerStyle, { paddingHorizontal: horizontalPadding }]}
+        contentContainerStyle={[
+          styles.scroll,
+          containerStyle,
+          { paddingHorizontal: horizontalPadding },
+        ]}
         keyboardShouldPersistTaps="handled"
       >
         {/* Temporizador de descanso */}
@@ -595,7 +690,13 @@ export default function ActiveWorkoutScreen() {
                 const lastSet = prevEx.sets.find((s) => s.isCompleted);
                 if (lastSet) {
                   const allDone = prevEx.sets.every((s) => s.isCompleted);
-                  return suggestNextWeight(lastSet.weight, lastSet.reps, lastSet.reps, allDone, 2.5);
+                  return suggestNextWeight(
+                    lastSet.weight,
+                    lastSet.reps,
+                    lastSet.reps,
+                    allDone,
+                    2.5
+                  );
                 }
               }
             }
@@ -615,7 +716,8 @@ export default function ActiveWorkoutScreen() {
                 <View style={{ flex: 1, marginLeft: 10 }}>
                   <Text style={[styles.exerciseName, { color: colors.text }]}>{exercise.name}</Text>
                   <Text style={[styles.exerciseInfo, { color: colors.textSecondary }]}>
-                    {MUSCLE_LABELS[exercise.primaryMuscle]} · {completedSets}/{workoutExercise.sets.length} completadas
+                    {MUSCLE_LABELS[exercise.primaryMuscle]} · {completedSets}/
+                    {workoutExercise.sets.length} completadas
                   </Text>
                   {suggestion && (
                     <Text style={[styles.suggestion, { color: colors.secondary }]}>
@@ -630,10 +732,46 @@ export default function ActiveWorkoutScreen() {
 
               {/* Encabezado de columnas */}
               <View style={[styles.setHeader, { gap: isSmallMobile ? 4 : 6 }]}>
-                <Text style={[styles.setHeaderText, { color: colors.textMuted, width: isSmallMobile ? 24 : 28, textAlign: 'center' }]}>#</Text>
-                <Text style={[styles.setHeaderText, { color: colors.textMuted, flex: 1, minWidth: 0, textAlign: 'center' }]}>PESO (KG)</Text>
-                <Text style={[styles.setHeaderText, { color: colors.textMuted, flex: 1, minWidth: 0, textAlign: 'center' }]}>REPS</Text>
-                <Text style={[styles.setHeaderText, { color: colors.textMuted, width: isSmallMobile ? 64 : 76, textAlign: 'center' }]}>ESTADO</Text>
+                <Text
+                  style={[
+                    styles.setHeaderText,
+                    {
+                      color: colors.textMuted,
+                      width: isSmallMobile ? 24 : 28,
+                      textAlign: 'center',
+                    },
+                  ]}
+                >
+                  #
+                </Text>
+                <Text
+                  style={[
+                    styles.setHeaderText,
+                    { color: colors.textMuted, flex: 1, minWidth: 0, textAlign: 'center' },
+                  ]}
+                >
+                  PESO (KG)
+                </Text>
+                <Text
+                  style={[
+                    styles.setHeaderText,
+                    { color: colors.textMuted, flex: 1, minWidth: 0, textAlign: 'center' },
+                  ]}
+                >
+                  REPS
+                </Text>
+                <Text
+                  style={[
+                    styles.setHeaderText,
+                    {
+                      color: colors.textMuted,
+                      width: isSmallMobile ? 64 : 76,
+                      textAlign: 'center',
+                    },
+                  ]}
+                >
+                  ESTADO
+                </Text>
               </View>
 
               {/* Filas de series */}
@@ -646,7 +784,14 @@ export default function ActiveWorkoutScreen() {
                     set.isCompleted && { backgroundColor: colors.success + '15' },
                   ]}
                 >
-                  <Text style={[styles.setNum, { color: colors.textMuted, width: isSmallMobile ? 24 : 28 }]}>{setIndex + 1}</Text>
+                  <Text
+                    style={[
+                      styles.setNum,
+                      { color: colors.textMuted, width: isSmallMobile ? 24 : 28 },
+                    ]}
+                  >
+                    {setIndex + 1}
+                  </Text>
 
                   <TextInput
                     style={[
@@ -741,10 +886,15 @@ export default function ActiveWorkoutScreen() {
         {/* Botón añadir nuevo ejercicio */}
         <TouchableOpacity
           onPress={() => setShowExercisePicker(true)}
-          style={[styles.addExerciseBtn, { borderColor: colors.primary, backgroundColor: colors.primary + '10' }]}
+          style={[
+            styles.addExerciseBtn,
+            { borderColor: colors.primary, backgroundColor: colors.primary + '10' },
+          ]}
         >
           <Ionicons name="add-circle" size={24} color={colors.primary} />
-          <Text style={[styles.addExerciseText, { color: colors.primary }]}>Añadir ejercicio a la sesión</Text>
+          <Text style={[styles.addExerciseText, { color: colors.primary }]}>
+            Añadir ejercicio a la sesión
+          </Text>
         </TouchableOpacity>
 
         {/* Botón finalizar */}
@@ -758,14 +908,26 @@ export default function ActiveWorkoutScreen() {
 
       {/* Modal selector de ejercicios */}
       <Modal visible={showExercisePicker} animationType="slide" presentationStyle="pageSheet">
-        <View style={[styles.pickerContainer, containerStyle, { backgroundColor: colors.background }]}>
+        <View
+          style={[styles.pickerContainer, containerStyle, { backgroundColor: colors.background }]}
+        >
           <View style={[styles.pickerHeader, { borderBottomColor: colors.border }]}>
             <Text style={[styles.pickerTitle, { color: colors.text }]}>Seleccionar ejercicio</Text>
-            <TouchableOpacity onPress={() => { setShowExercisePicker(false); setExerciseSearch(''); }}>
+            <TouchableOpacity
+              onPress={() => {
+                setShowExercisePicker(false);
+                setExerciseSearch('');
+              }}
+            >
               <Ionicons name="close" size={26} color={colors.text} />
             </TouchableOpacity>
           </View>
-          <View style={[styles.pickerSearch, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+          <View
+            style={[
+              styles.pickerSearch,
+              { backgroundColor: colors.surface, borderColor: colors.border },
+            ]}
+          >
             <Ionicons name="search" size={18} color={colors.textMuted} />
             <TextInput
               style={[styles.pickerSearchInput, { color: colors.text }]}
@@ -808,39 +970,134 @@ const styles = StyleSheet.create({
   safe: { flex: 1 },
   loading: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   loadingText: { fontSize: 16 },
-  workoutHeader: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: Spacing.md, paddingTop: 14, paddingBottom: 12, borderBottomWidth: 1, width: '100%' },
+  workoutHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: Spacing.md,
+    paddingTop: 14,
+    paddingBottom: 12,
+    borderBottomWidth: 1,
+    width: '100%',
+  },
   headerCenter: { flex: 1, minWidth: 0, alignItems: 'center', paddingHorizontal: 8 },
   workoutName: { fontSize: 15, fontWeight: '700' },
   timer: { fontSize: 20, fontWeight: '800', fontVariant: ['tabular-nums'] },
   headerRight: { flexDirection: 'row', alignItems: 'center', gap: 8, flexShrink: 0 },
-  hrBadge: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 8, paddingVertical: 4, borderRadius: 12, backgroundColor: 'rgba(244,67,54,0.15)' },
+  hrBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 12,
+    backgroundColor: 'rgba(244,67,54,0.15)',
+  },
   hrBadgeText: { fontSize: 13, fontWeight: '700' },
-  pauseBtn: { width: 36, height: 36, borderRadius: 18, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  pauseBtn: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   scroll: { padding: Spacing.md, paddingBottom: 110 },
   exerciseCard: { marginBottom: Spacing.md, padding: Spacing.md },
-  exerciseHeader: { flexDirection: 'row', alignItems: 'flex-start', marginBottom: Spacing.sm, gap: 10 },
+  exerciseHeader: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    marginBottom: Spacing.sm,
+    gap: 10,
+  },
   exerciseEmoji: { fontSize: 26 },
   exerciseName: { fontSize: 16, fontWeight: '700' },
   exerciseInfo: { fontSize: 12, marginTop: 2 },
   suggestion: { fontSize: 12, fontWeight: '600', marginTop: 4 },
   setHeader: { flexDirection: 'row', alignItems: 'center', marginBottom: 6, paddingHorizontal: 4 },
   setHeaderText: { fontSize: 11, fontWeight: '700', letterSpacing: 0.5 },
-  setRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 6, paddingHorizontal: 4, borderRadius: 8, marginBottom: 4, gap: 6 },
+  setRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 6,
+    paddingHorizontal: 4,
+    borderRadius: 8,
+    marginBottom: 4,
+    gap: 6,
+  },
   setNum: { width: 28, fontSize: 14, fontWeight: '600', textAlign: 'center', flexShrink: 0 },
-  setInput: { flex: 1, minWidth: 0, height: 42, borderWidth: 1, borderRadius: 8, textAlign: 'center', fontSize: 16, fontWeight: '700', paddingHorizontal: 4 },
-  completeBtn: { width: 44, height: 42, borderRadius: 10, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
+  setInput: {
+    flex: 1,
+    minWidth: 0,
+    height: 42,
+    borderWidth: 1,
+    borderRadius: 8,
+    textAlign: 'center',
+    fontSize: 16,
+    fontWeight: '700',
+    paddingHorizontal: 4,
+  },
+  completeBtn: {
+    width: 44,
+    height: 42,
+    borderRadius: 10,
+    borderWidth: 1.5,
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexShrink: 0,
+  },
   removeSetBtn: { width: 26, alignItems: 'center', flexShrink: 0 },
-  addSetBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingVertical: 10, borderWidth: 1, borderRadius: 8, gap: 6, marginTop: 6 },
+  addSetBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 10,
+    borderWidth: 1,
+    borderRadius: 8,
+    gap: 6,
+    marginTop: 6,
+  },
   addSetText: { fontSize: 13, fontWeight: '700' },
-  addExerciseBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', padding: Spacing.md, borderRadius: BorderRadius.lg, borderWidth: 1.5, borderStyle: 'dashed', marginBottom: Spacing.md, gap: 10 },
+  addExerciseBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: Spacing.md,
+    borderRadius: BorderRadius.lg,
+    borderWidth: 1.5,
+    borderStyle: 'dashed',
+    marginBottom: Spacing.md,
+    gap: 10,
+  },
   addExerciseText: { fontSize: 16, fontWeight: '700', flexShrink: 1 },
   finishBtn: { marginBottom: Spacing.md },
   pickerContainer: { flex: 1 },
-  pickerHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: Spacing.md, borderBottomWidth: 1 },
+  pickerHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    padding: Spacing.md,
+    borderBottomWidth: 1,
+  },
   pickerTitle: { fontSize: 18, fontWeight: '700' },
-  pickerSearch: { flexDirection: 'row', alignItems: 'center', margin: Spacing.md, paddingHorizontal: Spacing.sm, height: 44, borderRadius: BorderRadius.md, borderWidth: 1, gap: 8 },
+  pickerSearch: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    margin: Spacing.md,
+    paddingHorizontal: Spacing.sm,
+    height: 44,
+    borderRadius: BorderRadius.md,
+    borderWidth: 1,
+    gap: 8,
+  },
   pickerSearchInput: { flex: 1, minWidth: 0, fontSize: 15 },
-  pickerItem: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: Spacing.md, paddingVertical: 12, borderBottomWidth: 1, gap: 12 },
+  pickerItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: Spacing.md,
+    paddingVertical: 12,
+    borderBottomWidth: 1,
+    gap: 12,
+  },
   pickerItemName: { fontSize: 15, fontWeight: '600' },
   pickerItemMuscle: { fontSize: 12, marginTop: 2 },
   // Estilos de la pantalla completa de Resumen

@@ -24,7 +24,12 @@ interface WorkoutStore {
   isLoading: boolean;
 
   loadWorkouts: () => Promise<void>;
-  startWorkout: (name: string, routineId?: string, routineDayId?: string, exercises?: WorkoutExercise[]) => void;
+  startWorkout: (
+    name: string,
+    routineId?: string,
+    routineDayId?: string,
+    exercises?: WorkoutExercise[]
+  ) => void;
   updateActiveWorkout: (updates: Partial<ActiveWorkout>) => void;
   addExerciseToActive: (exercise: WorkoutExercise) => void;
   updateSetInActive: (exerciseId: string, setId: string, updates: Partial<WorkoutSet>) => void;
@@ -144,9 +149,7 @@ export const useWorkoutStore = create<WorkoutStore>((set, get) => ({
         activeWorkout: {
           ...state.activeWorkout,
           exercises: state.activeWorkout.exercises.map((ex) =>
-            ex.id === exerciseId
-              ? { ...ex, sets: ex.sets.filter((s) => s.id !== setId) }
-              : ex
+            ex.id === exerciseId ? { ...ex, sets: ex.sets.filter((s) => s.id !== setId) } : ex
           ),
         },
       };
@@ -195,11 +198,12 @@ export const useWorkoutStore = create<WorkoutStore>((set, get) => ({
     if (!activeWorkout) throw new Error('No hay entrenamiento activo');
 
     const endTime = new Date().toISOString();
-    const totalSeconds = hrData.durationSeconds !== undefined
-      ? hrData.durationSeconds
-      : Math.floor(
-          (new Date(endTime).getTime() - new Date(activeWorkout.startTime).getTime()) / 1000
-        ) - activeWorkout.totalPausedSeconds;
+    const totalSeconds =
+      hrData.durationSeconds !== undefined
+        ? hrData.durationSeconds
+        : Math.floor(
+            (new Date(endTime).getTime() - new Date(activeWorkout.startTime).getTime()) / 1000
+          ) - activeWorkout.totalPausedSeconds;
 
     const exercises = useExerciseStore.getState().exercises;
     const exercisesToSave = hrData.exercises || activeWorkout.exercises;
@@ -232,7 +236,7 @@ export const useWorkoutStore = create<WorkoutStore>((set, get) => ({
     // a HealthKit failure never prevents the workout from being saved locally.
     try {
       await saveWorkoutToHealthKit(workout);
-    } catch (_) {
+    } catch {
       // HealthKit errors are non-fatal
     }
 

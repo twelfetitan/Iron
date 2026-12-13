@@ -1,12 +1,5 @@
 import React, { useState } from 'react';
-import {
-  View,
-  Text,
-  ScrollView,
-  TouchableOpacity,
-  StyleSheet,
-  Switch,
-} from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, StyleSheet, Switch } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
@@ -19,7 +12,13 @@ import { useBodyWeightStore } from '../../store/bodyWeightStore';
 import { useRoutineStore } from '../../store/routineStore';
 import { Card } from '../../components/ui/Card';
 import { Spacing, BorderRadius } from '../../constants/theme';
-import { clearAllData, insertWorkout, insertExercise, insertRoutine, insertBodyWeightEntry } from '../../lib/database';
+import {
+  clearAllData,
+  insertWorkout,
+  insertExercise,
+  insertRoutine,
+  insertBodyWeightEntry,
+} from '../../lib/database';
 import * as FileSystem from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
 import * as DocumentPicker from 'expo-document-picker';
@@ -52,7 +51,9 @@ export default function SettingsScreen() {
 
       const jsonString = JSON.stringify(data, null, 2);
       const filePath = `${FileSystem.documentDirectory}strongset_backup_${Date.now()}.json`;
-      await FileSystem.writeAsStringAsync(filePath, jsonString, { encoding: FileSystem.EncodingType.UTF8 });
+      await FileSystem.writeAsStringAsync(filePath, jsonString, {
+        encoding: FileSystem.EncodingType.UTF8,
+      });
 
       const isAvailable = await Sharing.isAvailableAsync();
       if (isAvailable) {
@@ -87,11 +88,9 @@ export default function SettingsScreen() {
         return;
       }
 
-      let count = 0;
       if (Array.isArray(data.workouts)) {
         for (const w of data.workouts) {
           await insertWorkout(w);
-          count++;
         }
       }
       if (Array.isArray(data.exercises)) {
@@ -145,17 +144,27 @@ export default function SettingsScreen() {
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]} edges={['top']}>
-      <ScrollView contentContainerStyle={[styles.scroll, containerStyle, { paddingHorizontal: horizontalPadding }]}>
+      <ScrollView
+        contentContainerStyle={[
+          styles.scroll,
+          containerStyle,
+          { paddingHorizontal: horizontalPadding },
+        ]}
+      >
         <View style={styles.topHeader}>
           <Text style={[styles.title, { color: colors.text }]}>Ajustes</Text>
-          <Text style={[styles.subtitle, { color: colors.textMuted }]}>Configuración y privacidad local</Text>
+          <Text style={[styles.subtitle, { color: colors.textMuted }]}>
+            Configuración y privacidad local
+          </Text>
         </View>
 
         {/* Preferencias de visualización */}
         <Text style={[styles.sectionTitle, { color: colors.textMuted }]}>PREFERENCIAS</Text>
         <Card style={styles.card}>
           <View style={styles.optionRow}>
-            <Text style={[styles.optionLabel, { color: colors.textSecondary }]}>Unidad de peso</Text>
+            <Text style={[styles.optionLabel, { color: colors.textSecondary }]}>
+              Unidad de peso
+            </Text>
             <View style={styles.optionButtons}>
               {(['kg', 'lb'] as const).map((u) => (
                 <TouchableOpacity
@@ -164,12 +173,18 @@ export default function SettingsScreen() {
                   style={[
                     styles.optionBtn,
                     {
-                      backgroundColor: settings.weightUnit === u ? colors.primary : colors.surfaceElevated,
+                      backgroundColor:
+                        settings.weightUnit === u ? colors.primary : colors.surfaceElevated,
                       borderColor: settings.weightUnit === u ? colors.primary : colors.border,
                     },
                   ]}
                 >
-                  <Text style={[styles.optionBtnText, { color: settings.weightUnit === u ? '#fff' : colors.text }]}>
+                  <Text
+                    style={[
+                      styles.optionBtnText,
+                      { color: settings.weightUnit === u ? '#fff' : colors.text },
+                    ]}
+                  >
                     {u}
                   </Text>
                 </TouchableOpacity>
@@ -193,12 +208,18 @@ export default function SettingsScreen() {
                   style={[
                     styles.optionBtn,
                     {
-                      backgroundColor: settings.theme === t.key ? colors.primary : colors.surfaceElevated,
+                      backgroundColor:
+                        settings.theme === t.key ? colors.primary : colors.surfaceElevated,
                       borderColor: settings.theme === t.key ? colors.primary : colors.border,
                     },
                   ]}
                 >
-                  <Text style={[styles.optionBtnText, { color: settings.theme === t.key ? '#fff' : colors.text }]}>
+                  <Text
+                    style={[
+                      styles.optionBtnText,
+                      { color: settings.theme === t.key ? '#fff' : colors.text },
+                    ]}
+                  >
                     {t.label}
                   </Text>
                 </TouchableOpacity>
@@ -209,7 +230,9 @@ export default function SettingsScreen() {
           <View style={[styles.separator, { backgroundColor: colors.border }]} />
 
           <View style={styles.optionRow}>
-            <Text style={[styles.optionLabel, { color: colors.textSecondary }]}>Objetivo de entrenos / semana</Text>
+            <Text style={[styles.optionLabel, { color: colors.textSecondary }]}>
+              Objetivo de entrenos / semana
+            </Text>
             <View style={styles.optionButtons}>
               {[2, 3, 4, 5, 6].map((n) => (
                 <TouchableOpacity
@@ -218,12 +241,18 @@ export default function SettingsScreen() {
                   style={[
                     styles.optionBtn,
                     {
-                      backgroundColor: settings.weeklyGoal === n ? colors.primary : colors.surfaceElevated,
+                      backgroundColor:
+                        settings.weeklyGoal === n ? colors.primary : colors.surfaceElevated,
                       borderColor: settings.weeklyGoal === n ? colors.primary : colors.border,
                     },
                   ]}
                 >
-                  <Text style={[styles.optionBtnText, { color: settings.weeklyGoal === n ? '#fff' : colors.text }]}>
+                  <Text
+                    style={[
+                      styles.optionBtnText,
+                      { color: settings.weeklyGoal === n ? '#fff' : colors.text },
+                    ]}
+                  >
                     {n}
                   </Text>
                 </TouchableOpacity>
@@ -234,7 +263,9 @@ export default function SettingsScreen() {
           <View style={[styles.separator, { backgroundColor: colors.border }]} />
 
           <View style={styles.optionRow}>
-            <Text style={[styles.optionLabel, { color: colors.textSecondary }]}>Descanso predeterminado</Text>
+            <Text style={[styles.optionLabel, { color: colors.textSecondary }]}>
+              Descanso predeterminado
+            </Text>
             <View style={styles.optionButtons}>
               {[30, 45, 60, 90, 120, 180].map((s) => (
                 <TouchableOpacity
@@ -243,12 +274,18 @@ export default function SettingsScreen() {
                   style={[
                     styles.optionBtn,
                     {
-                      backgroundColor: settings.restTimerDefault === s ? colors.primary : colors.surfaceElevated,
+                      backgroundColor:
+                        settings.restTimerDefault === s ? colors.primary : colors.surfaceElevated,
                       borderColor: settings.restTimerDefault === s ? colors.primary : colors.border,
                     },
                   ]}
                 >
-                  <Text style={[styles.optionBtnText, { color: settings.restTimerDefault === s ? '#fff' : colors.text }]}>
+                  <Text
+                    style={[
+                      styles.optionBtnText,
+                      { color: settings.restTimerDefault === s ? '#fff' : colors.text },
+                    ]}
+                  >
                     {s}s
                   </Text>
                 </TouchableOpacity>
@@ -260,7 +297,9 @@ export default function SettingsScreen() {
 
           <View style={styles.switchRow}>
             <View style={{ flex: 1, marginRight: 12 }}>
-              <Text style={[styles.switchTitle, { color: colors.text }]}>Cronómetro automático</Text>
+              <Text style={[styles.switchTitle, { color: colors.text }]}>
+                Cronómetro automático
+              </Text>
               <Text style={[styles.switchDesc, { color: colors.textMuted }]}>
                 Inicia la cuenta atrás sola nada más confirmar y marcar una serie completada
               </Text>
@@ -277,7 +316,9 @@ export default function SettingsScreen() {
 
           <View style={styles.switchRow}>
             <View style={{ flex: 1, marginRight: 12 }}>
-              <Text style={[styles.switchTitle, { color: colors.text }]}>Aviso sonoro / vibración al terminar</Text>
+              <Text style={[styles.switchTitle, { color: colors.text }]}>
+                Aviso sonoro / vibración al terminar
+              </Text>
               <Text style={[styles.switchDesc, { color: colors.textMuted }]}>
                 Desactivado para descanso 100% silencioso (sin sonidos ni pitidos)
               </Text>
@@ -296,11 +337,18 @@ export default function SettingsScreen() {
         <Card style={styles.card}>
           <View style={styles.switchRow}>
             <View style={{ flex: 1, marginRight: 12 }}>
-              <Text style={[styles.switchTitle, { color: colors.text }]}>Guardar en Apple Health</Text>
+              <Text style={[styles.switchTitle, { color: colors.text }]}>
+                Guardar en Apple Health
+              </Text>
               <Text style={[styles.switchDesc, { color: colors.textMuted }]}>
                 Al finalizar un entrenamiento, guárdalo automáticamente en la app Salud de iPhone
               </Text>
-              <Text style={[styles.switchDesc, { color: colors.textMuted, marginTop: 4, fontStyle: 'italic' }]}>
+              <Text
+                style={[
+                  styles.switchDesc,
+                  { color: colors.textMuted, marginTop: 4, fontStyle: 'italic' },
+                ]}
+              >
                 (Requiere permiso en la siguiente sesión)
               </Text>
             </View>
@@ -314,12 +362,16 @@ export default function SettingsScreen() {
         </Card>
 
         {/* Datos y privacidad */}
-        <Text style={[styles.sectionTitle, { color: colors.textMuted }]}>DATOS LOCALES Y PRIVACIDAD</Text>
+        <Text style={[styles.sectionTitle, { color: colors.textMuted }]}>
+          DATOS LOCALES Y PRIVACIDAD
+        </Text>
         <Card style={styles.card}>
           <TouchableOpacity style={styles.actionRow} onPress={exportDataJSON}>
             <Ionicons name="download-outline" size={22} color={colors.primary} />
             <View style={{ flex: 1, marginLeft: 12 }}>
-              <Text style={[styles.actionTitle, { color: colors.text }]}>Exportar datos (JSON)</Text>
+              <Text style={[styles.actionTitle, { color: colors.text }]}>
+                Exportar datos (JSON)
+              </Text>
               <Text style={[styles.actionDesc, { color: colors.textMuted }]}>
                 Guarda una copia de seguridad local de todos tus entrenamientos
               </Text>
@@ -332,7 +384,9 @@ export default function SettingsScreen() {
           <TouchableOpacity style={styles.actionRow} onPress={importDataJSON}>
             <Ionicons name="cloud-upload-outline" size={22} color={colors.secondary} />
             <View style={{ flex: 1, marginLeft: 12 }}>
-              <Text style={[styles.actionTitle, { color: colors.text }]}>Importar datos (JSON)</Text>
+              <Text style={[styles.actionTitle, { color: colors.text }]}>
+                Importar datos (JSON)
+              </Text>
               <Text style={[styles.actionDesc, { color: colors.textMuted }]}>
                 Restaura entrenamientos y rutinas desde un archivo anterior
               </Text>
@@ -345,7 +399,9 @@ export default function SettingsScreen() {
           <TouchableOpacity style={styles.actionRow} onPress={handleClearData}>
             <Ionicons name="trash-outline" size={22} color={colors.error} />
             <View style={{ flex: 1, marginLeft: 12 }}>
-              <Text style={[styles.actionTitle, { color: colors.error }]}>Borrar todos los datos</Text>
+              <Text style={[styles.actionTitle, { color: colors.error }]}>
+                Borrar todos los datos
+              </Text>
               <Text style={[styles.actionDesc, { color: colors.textMuted }]}>
                 Elimina permanentemente todos los datos de StrongSet de este dispositivo
               </Text>
@@ -355,7 +411,9 @@ export default function SettingsScreen() {
         </Card>
 
         {/* Resumen de almacenamiento */}
-        <Text style={[styles.sectionTitle, { color: colors.textMuted }]}>RESUMEN DE BASE DE DATOS</Text>
+        <Text style={[styles.sectionTitle, { color: colors.textMuted }]}>
+          RESUMEN DE BASE DE DATOS
+        </Text>
         <Card style={styles.card}>
           <View style={styles.infoGrid}>
             <View style={styles.infoItem}>
@@ -390,15 +448,31 @@ const styles = StyleSheet.create({
   topHeader: { marginBottom: Spacing.md },
   title: { fontSize: 26, fontWeight: '800' },
   subtitle: { fontSize: 13, marginTop: 2 },
-  sectionTitle: { fontSize: 12, fontWeight: '700', letterSpacing: 0.5, marginBottom: Spacing.sm, marginTop: Spacing.md },
+  sectionTitle: {
+    fontSize: 12,
+    fontWeight: '700',
+    letterSpacing: 0.5,
+    marginBottom: Spacing.sm,
+    marginTop: Spacing.md,
+  },
   card: { marginBottom: Spacing.md },
   optionRow: { paddingVertical: Spacing.xs },
   optionLabel: { fontSize: 14, marginBottom: Spacing.sm, fontWeight: '600' },
   optionButtons: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  optionBtn: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: BorderRadius.md, borderWidth: 1 },
+  optionBtn: {
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: BorderRadius.md,
+    borderWidth: 1,
+  },
   optionBtnText: { fontSize: 13, fontWeight: '600' },
   separator: { height: 1, marginVertical: 8 },
-  switchRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 10 },
+  switchRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: 10,
+  },
   switchTitle: { fontSize: 14, fontWeight: '600' },
   switchDesc: { fontSize: 12, marginTop: 2, lineHeight: 16 },
   actionRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 10 },

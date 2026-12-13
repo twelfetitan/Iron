@@ -29,20 +29,34 @@ export default function RootLayout() {
       await loadEntries();
     };
     init();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const isDark = settings.theme === 'dark' || (settings.theme === 'system' && systemColorScheme === 'dark');
+  const isDark =
+    settings.theme === 'dark' || (settings.theme === 'system' && systemColorScheme === 'dark');
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <StatusBar style={isDark ? 'light' : 'dark'} />
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="workout/active" options={{ headerShown: false, presentation: 'fullScreenModal' }} />
-        <Stack.Screen name="exercise/[id]" options={{ headerShown: false, presentation: 'modal' }} />
-        <Stack.Screen name="exercise/create" options={{ headerShown: false, presentation: 'modal' }} />
+        <Stack.Screen
+          name="workout/active"
+          options={{ headerShown: false, presentation: 'fullScreenModal' }}
+        />
+        <Stack.Screen
+          name="exercise/[id]"
+          options={{ headerShown: false, presentation: 'modal' }}
+        />
+        <Stack.Screen
+          name="exercise/create"
+          options={{ headerShown: false, presentation: 'modal' }}
+        />
         <Stack.Screen name="routine/[id]" options={{ headerShown: false, presentation: 'modal' }} />
-        <Stack.Screen name="routine/create" options={{ headerShown: false, presentation: 'modal' }} />
+        <Stack.Screen
+          name="routine/create"
+          options={{ headerShown: false, presentation: 'modal' }}
+        />
         <Stack.Screen name="workout/[id]" options={{ headerShown: false, presentation: 'modal' }} />
       </Stack>
       <GlobalAlertModal />

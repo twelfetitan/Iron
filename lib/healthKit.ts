@@ -37,10 +37,7 @@ export async function saveWorkoutToHealthKit(
 
     const HK = HealthKit.default ?? HealthKit;
 
-    await HK.requestAuthorization(
-      ['HKWorkoutTypeIdentifier'],
-      []
-    );
+    await HK.requestAuthorization(['HKWorkoutTypeIdentifier'], []);
 
     const startDate = new Date(workout.startTime);
     const endDate = workout.endTime
@@ -48,9 +45,8 @@ export async function saveWorkoutToHealthKit(
       : new Date(startDate.getTime() + workout.durationSeconds * 1000);
 
     // Rough calorie estimate: volume (kg·reps) × 0.05 ≈ kcal
-    const estimatedKcal = workout.totalVolume > 0
-      ? Math.round(workout.totalVolume * 0.05)
-      : undefined;
+    const estimatedKcal =
+      workout.totalVolume > 0 ? Math.round(workout.totalVolume * 0.05) : undefined;
 
     await HK.saveWorkout({
       activityType: 50, // HKWorkoutActivityType.TraditionalStrengthTraining = 50

@@ -25,8 +25,6 @@ export function MuscleSilhouette({
     return baseColor;
   };
 
-  const scale = size / 100;
-
   return (
     <View style={[styles.container, { width: size, height: size }]}>
       <Svg width={size} height={size} viewBox="0 0 100 100">
@@ -53,10 +51,7 @@ export function MuscleSilhouette({
           />
 
           {/* Core / Abdomen / Zona media */}
-          <Path
-            d="M 43 45 L 57 45 L 54 57 L 46 57 Z"
-            fill={getColor('core')}
-          />
+          <Path d="M 43 45 L 57 45 L 54 57 L 46 57 Z" fill={getColor('core')} />
 
           {/* Espalda / Dorsal (visible en bordes del torso) */}
           {primaryMuscle === 'espalda' && (
@@ -81,10 +76,7 @@ export function MuscleSilhouette({
           <Rect x="69.5" y="50" width="4.5" height="11" rx="2" fill={getColor('antebrazo')} />
 
           {/* Glúteos / Cadera */}
-          <Path
-            d="M 42 58 L 58 58 L 56 64 L 44 64 Z"
-            fill={getColor('gluteo')}
-          />
+          <Path d="M 42 58 L 58 58 L 56 64 L 44 64 Z" fill={getColor('gluteo')} />
 
           {/* Piernas: Cuádriceps / Femoral */}
           <Path
@@ -97,14 +89,8 @@ export function MuscleSilhouette({
           />
 
           {/* Gemelos / Pantorrillas */}
-          <Path
-            d="M 41 80 L 46 80 L 45 92 L 42 92 Z"
-            fill={getColor('gemelos')}
-          />
-          <Path
-            d="M 54 80 L 59 80 L 58 92 L 55 92 Z"
-            fill={getColor('gemelos')}
-          />
+          <Path d="M 41 80 L 46 80 L 45 92 L 42 92 Z" fill={getColor('gemelos')} />
+          <Path d="M 54 80 L 59 80 L 58 92 L 55 92 Z" fill={getColor('gemelos')} />
         </G>
       </Svg>
     </View>

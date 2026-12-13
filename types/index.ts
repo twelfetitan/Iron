@@ -172,12 +172,7 @@ export interface WeeklyGoal {
 }
 
 // Estado de conexión Bluetooth
-export type BluetoothStatus =
-  | 'desconectado'
-  | 'escaneando'
-  | 'conectando'
-  | 'conectado'
-  | 'error';
+export type BluetoothStatus = 'desconectado' | 'escaneando' | 'conectando' | 'conectado' | 'error';
 
 // Dispositivo BLE
 export interface BLEDevice {

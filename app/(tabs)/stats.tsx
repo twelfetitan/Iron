@@ -1,11 +1,5 @@
 import React, { useState } from 'react';
-import {
-  View,
-  Text,
-  ScrollView,
-  TouchableOpacity,
-  StyleSheet,
-} from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTheme } from '../../hooks/useTheme';
 import { useResponsive } from '../../hooks/useResponsive';
@@ -33,13 +27,12 @@ export default function StatsScreen() {
     period === 'semana'
       ? getWorkoutsThisWeek()
       : period === 'mes'
-      ? getWorkoutsThisMonth()
-      : workouts;
+        ? getWorkoutsThisMonth()
+        : workouts;
 
   const totalVolume = filteredWorkouts.reduce((sum, w) => sum + w.totalVolume, 0);
   const totalDuration = filteredWorkouts.reduce((sum, w) => sum + w.durationSeconds, 0);
-  const avgDuration =
-    filteredWorkouts.length > 0 ? totalDuration / filteredWorkouts.length : 0;
+  const avgDuration = filteredWorkouts.length > 0 ? totalDuration / filteredWorkouts.length : 0;
 
   // Distribución muscular acumulada
   const muscleVolumeMap: Partial<Record<MuscleGroup, number>> = {};
@@ -52,7 +45,8 @@ export default function StatsScreen() {
   const totalMuscleVol = Object.values(muscleVolumeMap).reduce((s, v) => s + (v || 0), 0);
   const musclePercentages = ALL_MUSCLES.map((m) => ({
     muscle: m,
-    percentage: totalMuscleVol > 0 ? Math.round(((muscleVolumeMap[m] || 0) / totalMuscleVol) * 100) : 0,
+    percentage:
+      totalMuscleVol > 0 ? Math.round(((muscleVolumeMap[m] || 0) / totalMuscleVol) * 100) : 0,
   }))
     .filter((m) => m.percentage > 0)
     .sort((a, b) => b.percentage - a.percentage);
@@ -103,15 +97,25 @@ export default function StatsScreen() {
   const workoutsWithHR = filteredWorkouts.filter((w) => w.heartRateAvg && w.heartRateAvg > 0);
   const avgHR =
     workoutsWithHR.length > 0
-      ? Math.round(workoutsWithHR.reduce((s, w) => s + (w.heartRateAvg || 0), 0) / workoutsWithHR.length)
+      ? Math.round(
+          workoutsWithHR.reduce((s, w) => s + (w.heartRateAvg || 0), 0) / workoutsWithHR.length
+        )
       : null;
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]} edges={['top']}>
-      <ScrollView contentContainerStyle={[styles.scroll, containerStyle, { paddingHorizontal: horizontalPadding }]}>
+      <ScrollView
+        contentContainerStyle={[
+          styles.scroll,
+          containerStyle,
+          { paddingHorizontal: horizontalPadding },
+        ]}
+      >
         <View style={styles.topHeader}>
           <Text style={[styles.title, { color: colors.text }]}>Estadísticas</Text>
-          <Text style={[styles.subtitle, { color: colors.textMuted }]}>Progreso, volumen y distribución muscular</Text>
+          <Text style={[styles.subtitle, { color: colors.textMuted }]}>
+            Progreso, volumen y distribución muscular
+          </Text>
         </View>
 
         {/* Selector de período */}
@@ -120,16 +124,16 @@ export default function StatsScreen() {
             <TouchableOpacity
               key={p}
               onPress={() => setPeriod(p)}
-              style={[
-                styles.periodBtn,
-                period === p && { backgroundColor: colors.primary },
-              ]}
+              style={[styles.periodBtn, period === p && { backgroundColor: colors.primary }]}
             >
               <Text
                 numberOfLines={1}
                 style={[
                   styles.periodText,
-                  { color: period === p ? '#fff' : colors.textSecondary, fontSize: isSmallMobile ? 11 : 13 },
+                  {
+                    color: period === p ? '#fff' : colors.textSecondary,
+                    fontSize: isSmallMobile ? 11 : 13,
+                  },
                 ]}
               >
                 {p === 'semana' ? 'Esta semana' : p === 'mes' ? 'Este mes' : 'Histórico'}
@@ -163,12 +167,22 @@ export default function StatsScreen() {
         {/* Alertas de músculos rezagados */}
         {muscleAlerts.length > 0 && (
           <View style={styles.section}>
-            <Text style={[styles.sectionTitle, { color: colors.text }]}>⚠️ Alertas de frecuencia muscular</Text>
+            <Text style={[styles.sectionTitle, { color: colors.text }]}>
+              ⚠️ Alertas de frecuencia muscular
+            </Text>
             {muscleAlerts.slice(0, 3).map(({ muscle, days }) => (
-              <Card key={muscle} style={[styles.alertCard, { borderColor: colors.warning + '70', backgroundColor: colors.warning + '12' }]}>
+              <Card
+                key={muscle}
+                style={[
+                  styles.alertCard,
+                  { borderColor: colors.warning + '70', backgroundColor: colors.warning + '12' },
+                ]}
+              >
                 <Text style={[styles.alertText, { color: colors.text }]}>
-                  Llevas <Text style={{ color: colors.warning, fontWeight: '800' }}>{days} días</Text> sin entrenar{' '}
-                  <Text style={{ fontWeight: '700' }}>{MUSCLE_LABELS[muscle]}</Text>. ¡Considera incluirlo pronto!
+                  Llevas{' '}
+                  <Text style={{ color: colors.warning, fontWeight: '800' }}>{days} días</Text> sin
+                  entrenar <Text style={{ fontWeight: '700' }}>{MUSCLE_LABELS[muscle]}</Text>.
+                  ¡Considera incluirlo pronto!
                 </Text>
               </Card>
             ))}
@@ -178,7 +192,9 @@ export default function StatsScreen() {
         {/* Distribución muscular */}
         {musclePercentages.length > 0 && (
           <View style={styles.section}>
-            <Text style={[styles.sectionTitle, { color: colors.text }]}>Músculos entrenados en este período</Text>
+            <Text style={[styles.sectionTitle, { color: colors.text }]}>
+              Músculos entrenados en este período
+            </Text>
             <Card>
               {musclePercentages.map(({ muscle, percentage }) => (
                 <View key={muscle} style={styles.muscleRow}>
@@ -202,7 +218,8 @@ export default function StatsScreen() {
                 </View>
               ))}
               <Text style={[styles.disclaimer, { color: colors.textMuted }]}>
-                * Estimación calculada a partir del volumen e implicación de los ejercicios registrados.
+                * Estimación calculada a partir del volumen e implicación de los ejercicios
+                registrados.
               </Text>
             </Card>
           </View>
@@ -211,7 +228,9 @@ export default function StatsScreen() {
         {/* Récords personales */}
         {topPRs.length > 0 && (
           <View style={styles.section}>
-            <Text style={[styles.sectionTitle, { color: colors.text }]}>🏆 Récords Personales (PRs)</Text>
+            <Text style={[styles.sectionTitle, { color: colors.text }]}>
+              🏆 Récords Personales (PRs)
+            </Text>
             {topPRs.map(({ exercise, maxWeight, maxReps, date }) => (
               <Card key={exercise!.id} style={styles.prCard}>
                 <View style={styles.prRow}>
@@ -227,9 +246,7 @@ export default function StatsScreen() {
                     </Text>
                   </View>
                   <View style={styles.prValues}>
-                    <Text style={[styles.prWeight, { color: colors.primary }]}>
-                      {maxWeight} kg
-                    </Text>
+                    <Text style={[styles.prWeight, { color: colors.primary }]}>{maxWeight} kg</Text>
                     <Text style={[styles.prReps, { color: colors.textSecondary }]}>
                       {maxReps} reps
                     </Text>
@@ -243,22 +260,32 @@ export default function StatsScreen() {
         {/* Métricas de Frecuencia Cardíaca Garmin */}
         {avgHR !== null && (
           <View style={styles.section}>
-            <Text style={[styles.sectionTitle, { color: colors.text }]}>❤️ Pulso medio de entrenamientos</Text>
+            <Text style={[styles.sectionTitle, { color: colors.text }]}>
+              ❤️ Pulso medio de entrenamientos
+            </Text>
             <Card>
               <View style={styles.hrStats}>
                 <View style={styles.hrStat}>
                   <Text style={[styles.hrNum, { color: colors.error }]}>{avgHR}</Text>
-                  <Text style={[styles.hrLabel, { color: colors.textSecondary }]}>FC Media (bpm)</Text>
+                  <Text style={[styles.hrLabel, { color: colors.textSecondary }]}>
+                    FC Media (bpm)
+                  </Text>
                 </View>
                 <View style={styles.hrStat}>
                   <Text style={[styles.hrNum, { color: colors.error }]}>
                     {Math.max(...workoutsWithHR.map((w) => w.heartRateMax || 0))}
                   </Text>
-                  <Text style={[styles.hrLabel, { color: colors.textSecondary }]}>Pico Máx (bpm)</Text>
+                  <Text style={[styles.hrLabel, { color: colors.textSecondary }]}>
+                    Pico Máx (bpm)
+                  </Text>
                 </View>
                 <View style={styles.hrStat}>
-                  <Text style={[styles.hrNum, { color: colors.error }]}>{workoutsWithHR.length}</Text>
-                  <Text style={[styles.hrLabel, { color: colors.textSecondary }]}>Sesiones con reloj</Text>
+                  <Text style={[styles.hrNum, { color: colors.error }]}>
+                    {workoutsWithHR.length}
+                  </Text>
+                  <Text style={[styles.hrLabel, { color: colors.textSecondary }]}>
+                    Sesiones con reloj
+                  </Text>
                 </View>
               </View>
             </Card>
@@ -268,7 +295,9 @@ export default function StatsScreen() {
         {filteredWorkouts.length === 0 && (
           <Card style={styles.emptyCard}>
             <Text style={styles.emptyEmoji}>📊</Text>
-            <Text style={[styles.emptyTitle, { color: colors.text }]}>Sin actividad en este período</Text>
+            <Text style={[styles.emptyTitle, { color: colors.text }]}>
+              Sin actividad en este período
+            </Text>
             <Text style={[styles.emptyDesc, { color: colors.textSecondary }]}>
               Registra un entrenamiento para ver aquí el cálculo de volumen, distribución y récords.
             </Text>
@@ -285,11 +314,29 @@ const styles = StyleSheet.create({
   topHeader: { marginBottom: Spacing.md },
   title: { fontSize: 26, fontWeight: '800' },
   subtitle: { fontSize: 13, marginTop: 2 },
-  periodSelector: { flexDirection: 'row', borderRadius: BorderRadius.lg, padding: 4, marginBottom: Spacing.md },
-  periodBtn: { flex: 1, minWidth: 0, paddingVertical: 8, paddingHorizontal: 4, borderRadius: BorderRadius.md, alignItems: 'center' },
+  periodSelector: {
+    flexDirection: 'row',
+    borderRadius: BorderRadius.lg,
+    padding: 4,
+    marginBottom: Spacing.md,
+  },
+  periodBtn: {
+    flex: 1,
+    minWidth: 0,
+    paddingVertical: 8,
+    paddingHorizontal: 4,
+    borderRadius: BorderRadius.md,
+    alignItems: 'center',
+  },
   periodText: { fontSize: 13, fontWeight: '700', textAlign: 'center' },
   summaryRow: { flexDirection: 'row', gap: Spacing.sm, marginBottom: Spacing.md },
-  summaryCard: { flex: 1, minWidth: 0, alignItems: 'center', paddingVertical: Spacing.md, paddingHorizontal: 6 },
+  summaryCard: {
+    flex: 1,
+    minWidth: 0,
+    alignItems: 'center',
+    paddingVertical: Spacing.md,
+    paddingHorizontal: 6,
+  },
   summaryNum: { fontSize: 20, fontWeight: '800' },
   summaryLabel: { fontSize: 11, marginTop: 2, textAlign: 'center', fontWeight: '500' },
   section: { marginBottom: Spacing.lg },

@@ -1,12 +1,5 @@
 import React from 'react';
-import {
-  View,
-  Text,
-  ScrollView,
-  TouchableOpacity,
-  StyleSheet,
-  FlatList,
-} from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, StyleSheet, FlatList } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -48,12 +41,16 @@ export default function TrainScreen() {
               {formatDuration(item.durationSeconds)}
             </Text>
             <Text style={[styles.workoutVolume, { color: colors.textMuted }]}>
-              {item.exercises.length} ejercicios · {Math.round(item.totalVolume).toLocaleString('es')} kg movidos
+              {item.exercises.length} ejercicios ·{' '}
+              {Math.round(item.totalVolume).toLocaleString('es')} kg movidos
             </Text>
           </View>
           <TouchableOpacity
             onPress={() => router.push(`/workout/active?repeatId=${item.id}` as any)}
-            style={[styles.repeatBtn, { borderColor: colors.border, backgroundColor: colors.surfaceElevated }]}
+            style={[
+              styles.repeatBtn,
+              { borderColor: colors.border, backgroundColor: colors.surfaceElevated },
+            ]}
           >
             <Ionicons name="repeat" size={16} color={colors.primary} />
             <Text style={[styles.repeatText, { color: colors.primary }]}>Repetir</Text>
@@ -65,10 +62,18 @@ export default function TrainScreen() {
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]} edges={['top']}>
-      <ScrollView contentContainerStyle={[styles.scroll, containerStyle, { paddingHorizontal: horizontalPadding }]}>
+      <ScrollView
+        contentContainerStyle={[
+          styles.scroll,
+          containerStyle,
+          { paddingHorizontal: horizontalPadding },
+        ]}
+      >
         <View style={styles.topHeader}>
           <Text style={[styles.title, { color: colors.text }]}>Entrenar</Text>
-          <Text style={[styles.subtitle, { color: colors.textMuted }]}>Inicia tu sesión del día</Text>
+          <Text style={[styles.subtitle, { color: colors.textMuted }]}>
+            Inicia tu sesión del día
+          </Text>
         </View>
 
         {/* Banner de Entrenamiento activo */}
@@ -108,15 +113,27 @@ export default function TrainScreen() {
                 <Text style={[styles.routineInfo, { color: colors.textSecondary }]}>
                   Selecciona el día a entrenar:
                 </Text>
-                <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.daysRow}>
+                <ScrollView
+                  horizontal
+                  showsHorizontalScrollIndicator={false}
+                  style={styles.daysRow}
+                >
                   {routine.days.map((day) => (
                     <TouchableOpacity
                       key={day.id}
                       onPress={() => startFromRoutine(routine.id, day.id)}
-                      style={[styles.dayBtn, { backgroundColor: colors.primary + '18', borderColor: colors.primary + '40' }]}
+                      style={[
+                        styles.dayBtn,
+                        {
+                          backgroundColor: colors.primary + '18',
+                          borderColor: colors.primary + '40',
+                        },
+                      ]}
                     >
                       <Text style={[styles.dayBtnText, { color: colors.primary }]}>{day.name}</Text>
-                      <Text style={[styles.dayBtnSub, { color: colors.primary }]}>{day.exercises.length} ej.</Text>
+                      <Text style={[styles.dayBtnSub, { color: colors.primary }]}>
+                        {day.exercises.length} ej.
+                      </Text>
                     </TouchableOpacity>
                   ))}
                 </ScrollView>
@@ -131,7 +148,9 @@ export default function TrainScreen() {
           {workouts.length === 0 ? (
             <Card style={styles.emptyCard}>
               <Text style={styles.emptyEmoji}>🏋️</Text>
-              <Text style={[styles.emptyTitle, { color: colors.text }]}>Sin entrenamientos registrados</Text>
+              <Text style={[styles.emptyTitle, { color: colors.text }]}>
+                Sin entrenamientos registrados
+              </Text>
               <Text style={[styles.emptyDesc, { color: colors.textSecondary }]}>
                 Completa tu primera sesión para comenzar a registrar tus marcas y volumen.
               </Text>
@@ -156,7 +175,13 @@ const styles = StyleSheet.create({
   topHeader: { marginBottom: Spacing.md },
   title: { fontSize: 26, fontWeight: '800' },
   subtitle: { fontSize: 13, marginTop: 2 },
-  activeBanner: { flexDirection: 'row', alignItems: 'center', padding: Spacing.md, borderRadius: BorderRadius.lg, marginBottom: Spacing.md },
+  activeBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: Spacing.md,
+    borderRadius: BorderRadius.lg,
+    marginBottom: Spacing.md,
+  },
   activeName: { color: '#fff', fontWeight: '800', fontSize: 16 },
   activeSub: { color: 'rgba(255,255,255,0.85)', fontSize: 12, marginTop: 2 },
   quickStart: { marginBottom: Spacing.lg },
@@ -167,7 +192,13 @@ const styles = StyleSheet.create({
   routineName: { fontSize: 16, fontWeight: '700' },
   routineInfo: { fontSize: 12, marginTop: 2, marginBottom: Spacing.sm },
   daysRow: { marginTop: 4 },
-  dayBtn: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: BorderRadius.md, marginRight: 8, borderWidth: 1 },
+  dayBtn: {
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: BorderRadius.md,
+    marginRight: 8,
+    borderWidth: 1,
+  },
   dayBtnText: { fontSize: 13, fontWeight: '700' },
   dayBtnSub: { fontSize: 11, marginTop: 2, opacity: 0.8 },
   workoutCard: { marginBottom: Spacing.sm },
@@ -175,7 +206,16 @@ const styles = StyleSheet.create({
   workoutName: { fontSize: 15, fontWeight: '700', marginBottom: 2 },
   workoutInfo: { fontSize: 13, marginBottom: 2 },
   workoutVolume: { fontSize: 12 },
-  repeatBtn: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 8, borderRadius: BorderRadius.md, borderWidth: 1, gap: 4, flexShrink: 0 },
+  repeatBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: BorderRadius.md,
+    borderWidth: 1,
+    gap: 4,
+    flexShrink: 0,
+  },
   repeatText: { fontSize: 12, fontWeight: '700' },
   emptyCard: { alignItems: 'center', padding: Spacing.xl },
   emptyEmoji: { fontSize: 44, marginBottom: Spacing.md },

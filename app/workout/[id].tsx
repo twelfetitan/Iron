@@ -31,7 +31,9 @@ export default function WorkoutDetailScreen() {
     return (
       <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]}>
         <View style={styles.notFound}>
-          <Text style={[styles.notFoundText, { color: colors.text }]}>Entrenamiento no encontrado</Text>
+          <Text style={[styles.notFoundText, { color: colors.text }]}>
+            Entrenamiento no encontrado
+          </Text>
           <TouchableOpacity onPress={() => router.back()}>
             <Text style={{ color: colors.primary, fontWeight: '700', marginTop: 12 }}>Volver</Text>
           </TouchableOpacity>
@@ -56,32 +58,58 @@ export default function WorkoutDetailScreen() {
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]} edges={['top']}>
-      <View style={[styles.header, containerStyle, { borderBottomColor: colors.border, paddingHorizontal: horizontalPadding }]}>
-        <TouchableOpacity onPress={() => router.back()} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
+      <View
+        style={[
+          styles.header,
+          containerStyle,
+          { borderBottomColor: colors.border, paddingHorizontal: horizontalPadding },
+        ]}
+      >
+        <TouchableOpacity
+          onPress={() => router.back()}
+          hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+        >
           <Ionicons name="chevron-back" size={28} color={colors.primary} />
         </TouchableOpacity>
-        <Text style={[styles.title, { color: colors.text }]} numberOfLines={1}>{workout.name}</Text>
-        <TouchableOpacity onPress={handleDelete} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
+        <Text style={[styles.title, { color: colors.text }]} numberOfLines={1}>
+          {workout.name}
+        </Text>
+        <TouchableOpacity
+          onPress={handleDelete}
+          hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+        >
           <Ionicons name="trash-outline" size={22} color={colors.error} />
         </TouchableOpacity>
       </View>
 
-      <ScrollView contentContainerStyle={[styles.scroll, containerStyle, { paddingHorizontal: horizontalPadding }]}>
+      <ScrollView
+        contentContainerStyle={[
+          styles.scroll,
+          containerStyle,
+          { paddingHorizontal: horizontalPadding },
+        ]}
+      >
         <Card style={styles.card}>
           <Text style={[styles.date, { color: colors.textSecondary }]}>
             {format(new Date(workout.date), "EEEE, d 'de' MMMM yyyy", { locale: es })}
           </Text>
           <View style={styles.stats}>
             <View style={styles.stat}>
-              <Text style={[styles.statNum, { color: colors.primary }]}>{formatDuration(workout.durationSeconds)}</Text>
+              <Text style={[styles.statNum, { color: colors.primary }]}>
+                {formatDuration(workout.durationSeconds)}
+              </Text>
               <Text style={[styles.statLabel, { color: colors.textMuted }]}>Duración</Text>
             </View>
             <View style={styles.stat}>
-              <Text style={[styles.statNum, { color: colors.secondary }]}>{Math.round(workout.totalVolume).toLocaleString('es')} kg</Text>
+              <Text style={[styles.statNum, { color: colors.secondary }]}>
+                {Math.round(workout.totalVolume).toLocaleString('es')} kg
+              </Text>
               <Text style={[styles.statLabel, { color: colors.textMuted }]}>Volumen</Text>
             </View>
             <View style={styles.stat}>
-              <Text style={[styles.statNum, { color: colors.accent }]}>{workout.exercises.length}</Text>
+              <Text style={[styles.statNum, { color: colors.accent }]}>
+                {workout.exercises.length}
+              </Text>
               <Text style={[styles.statLabel, { color: colors.textMuted }]}>Ejercicios</Text>
             </View>
           </View>
@@ -90,7 +118,8 @@ export default function WorkoutDetailScreen() {
               <View style={styles.hrRow}>
                 <Ionicons name="heart" size={16} color={colors.error} />
                 <Text style={[styles.hrText, { color: colors.textSecondary }]}>
-                  Frecuencia cardíaca: media {workout.heartRateAvg} bpm · máx {workout.heartRateMax} bpm · mín {workout.heartRateMin} bpm
+                  Frecuencia cardíaca: media {workout.heartRateAvg} bpm · máx {workout.heartRateMax}{' '}
+                  bpm · mín {workout.heartRateMin} bpm
                 </Text>
               </View>
 
@@ -98,7 +127,10 @@ export default function WorkoutDetailScreen() {
                 <View style={styles.detailZonesSection}>
                   <View style={styles.detailZoneBar}>
                     {(['suave', 'moderada', 'intensa', 'maxima'] as HeartRateZone[]).map((key) => {
-                      const totalSecs = Object.values(workout.heartRateZones || {}).reduce((a, b) => a + b, 0);
+                      const totalSecs = Object.values(workout.heartRateZones || {}).reduce(
+                        (a, b) => a + b,
+                        0
+                      );
                       const secs = workout.heartRateZones?.[key] || 0;
                       const pct = totalSecs > 0 ? (secs / totalSecs) * 100 : 0;
                       if (pct === 0) return null;
@@ -121,7 +153,10 @@ export default function WorkoutDetailScreen() {
                       const secs = workout.heartRateZones?.[key] || 0;
                       if (secs === 0) return null;
                       return (
-                        <Text key={key} style={[styles.detailZoneItem, { color: colors.textMuted }]}>
+                        <Text
+                          key={key}
+                          style={[styles.detailZoneItem, { color: colors.textMuted }]}
+                        >
                           <Text style={{ color: HEART_RATE_ZONES[key].color }}>● </Text>
                           {HEART_RATE_ZONES[key].label}: {formatHeartRateZoneTime(secs)}
                         </Text>
@@ -146,11 +181,23 @@ export default function WorkoutDetailScreen() {
             <Text style={[styles.sectionTitle, { color: colors.text }]}>Músculos trabajados</Text>
             {workout.muscleDistribution.slice(0, 6).map((inv) => (
               <View key={inv.muscle} style={styles.muscleRow}>
-                <Text style={[styles.muscleName, { color: colors.text }]}>{MUSCLE_LABELS[inv.muscle]}</Text>
+                <Text style={[styles.muscleName, { color: colors.text }]}>
+                  {MUSCLE_LABELS[inv.muscle]}
+                </Text>
                 <View style={[styles.muscleBarBg, { backgroundColor: colors.border }]}>
-                  <View style={[styles.muscleBarFill, { width: `${inv.percentage}%`, backgroundColor: MUSCLE_COLORS[inv.muscle] || colors.primary }]} />
+                  <View
+                    style={[
+                      styles.muscleBarFill,
+                      {
+                        width: `${inv.percentage}%`,
+                        backgroundColor: MUSCLE_COLORS[inv.muscle] || colors.primary,
+                      },
+                    ]}
+                  />
                 </View>
-                <Text style={[styles.musclePercent, { color: colors.textSecondary }]}>{inv.percentage}%</Text>
+                <Text style={[styles.musclePercent, { color: colors.textSecondary }]}>
+                  {inv.percentage}%
+                </Text>
               </View>
             ))}
           </Card>
@@ -171,7 +218,8 @@ export default function WorkoutDetailScreen() {
                 <View style={{ flex: 1, marginLeft: 12 }}>
                   <Text style={[styles.exName, { color: colors.text }]}>{exercise.name}</Text>
                   <Text style={[styles.exInfo, { color: colors.textSecondary }]}>
-                    {completedSets.length} series completadas · {MUSCLE_LABELS[exercise.primaryMuscle]}
+                    {completedSets.length} series completadas ·{' '}
+                    {MUSCLE_LABELS[exercise.primaryMuscle]}
                     {wex.heartRateAvg ? ` · ❤️ ${wex.heartRateAvg} bpm` : ''}
                   </Text>
                 </View>
@@ -179,8 +227,12 @@ export default function WorkoutDetailScreen() {
               {completedSets.map((set, i) => (
                 <View key={set.id} style={styles.setRow}>
                   <Text style={[styles.setNum, { color: colors.textMuted }]}>Serie {i + 1}</Text>
-                  <Text style={[styles.setData, { color: colors.text }]}>{set.weight} kg × {set.reps} reps</Text>
-                  <Text style={[styles.setVol, { color: colors.textMuted }]}>{Math.round(set.weight * set.reps)} kg</Text>
+                  <Text style={[styles.setData, { color: colors.text }]}>
+                    {set.weight} kg × {set.reps} reps
+                  </Text>
+                  <Text style={[styles.setVol, { color: colors.textMuted }]}>
+                    {Math.round(set.weight * set.reps)} kg
+                  </Text>
                 </View>
               ))}
             </Card>
@@ -203,7 +255,14 @@ const styles = StyleSheet.create({
   safe: { flex: 1 },
   notFound: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   notFoundText: { fontSize: 18, marginBottom: 16 },
-  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: Spacing.md, paddingVertical: 12, borderBottomWidth: 1 },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: Spacing.md,
+    paddingVertical: 12,
+    borderBottomWidth: 1,
+  },
   title: { fontSize: 17, fontWeight: '700', flex: 1, textAlign: 'center', marginHorizontal: 8 },
   scroll: { padding: Spacing.md, paddingBottom: 60 },
   card: { marginBottom: Spacing.md },
@@ -216,7 +275,14 @@ const styles = StyleSheet.create({
   hrRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   hrText: { fontSize: 13, flex: 1 },
   detailZonesSection: { marginTop: 8 },
-  detailZoneBar: { flexDirection: 'row', height: 6, borderRadius: 3, overflow: 'hidden', marginVertical: 6, backgroundColor: 'rgba(150,150,150,0.1)' },
+  detailZoneBar: {
+    flexDirection: 'row',
+    height: 6,
+    borderRadius: 3,
+    overflow: 'hidden',
+    marginVertical: 6,
+    backgroundColor: 'rgba(150,150,150,0.1)',
+  },
   detailZoneLegend: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 2 },
   detailZoneItem: { fontSize: 11, fontWeight: '500' },
   sectionTitle: { fontSize: 15, fontWeight: '700', marginBottom: Spacing.sm },
@@ -232,6 +298,14 @@ const styles = StyleSheet.create({
   setNum: { width: 55, fontSize: 13, fontWeight: '600' },
   setData: { flex: 1, fontSize: 14, fontWeight: '700' },
   setVol: { fontSize: 12 },
-  repeatBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', padding: 16, borderRadius: 14, gap: 10, marginTop: Spacing.sm },
+  repeatBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 16,
+    borderRadius: 14,
+    gap: 10,
+    marginTop: Spacing.sm,
+  },
   repeatText: { color: '#fff', fontSize: 16, fontWeight: '700' },
 });

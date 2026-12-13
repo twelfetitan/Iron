@@ -111,20 +111,30 @@ export function RestTimer({
   if (!visible) return null;
 
   return (
-    <View style={[styles.container, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+    <View
+      style={[styles.container, { backgroundColor: colors.surface, borderColor: colors.border }]}
+    >
       <View style={styles.header}>
         <View style={styles.badgeRow}>
           <Ionicons name="timer-outline" size={18} color={colors.primary} />
-          <Text style={[styles.label, { color: colors.textSecondary }]}>Temporizador de descanso</Text>
+          <Text style={[styles.label, { color: colors.textSecondary }]}>
+            Temporizador de descanso
+          </Text>
         </View>
-        <TouchableOpacity onPress={onDismiss} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
+        <TouchableOpacity
+          onPress={onDismiss}
+          hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+        >
           <Ionicons name="close" size={20} color={colors.textMuted} />
         </TouchableOpacity>
       </View>
       <Text
         style={[
           styles.time,
-          { color: remaining <= 10 ? colors.error : colors.text, fontSize: isSmallMobile ? 40 : 48 },
+          {
+            color: remaining <= 10 ? colors.error : colors.text,
+            fontSize: isSmallMobile ? 40 : 48,
+          },
         ]}
       >
         {String(mins).padStart(2, '0')}:{String(secs).padStart(2, '0')}

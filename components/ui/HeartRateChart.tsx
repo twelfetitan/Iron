@@ -1,6 +1,14 @@
 import React, { useMemo } from 'react';
 import { View, Text, StyleSheet } from 'react-native';
-import Svg, { Path, Defs, LinearGradient, Stop, Line, Circle, Text as SvgText } from 'react-native-svg';
+import Svg, {
+  Path,
+  Defs,
+  LinearGradient,
+  Stop,
+  Line,
+  Circle,
+  Text as SvgText,
+} from 'react-native-svg';
 import { HeartRateSample, HeartRateZone } from '../../types';
 import { HEART_RATE_ZONES, formatHeartRateZoneTime } from '../../constants/heartRate';
 import { useTheme } from '../../hooks/useTheme';
@@ -95,7 +103,10 @@ export function HeartRateChart({
 
     data.forEach((d, i) => {
       const x = paddingLeft + (i / Math.max(1, data.length - 1)) * plotWidth;
-      const y = chartHeight - paddingBottom - ((d.bpm - computedMin) / (computedMax - computedMin)) * plotHeight;
+      const y =
+        chartHeight -
+        paddingBottom -
+        ((d.bpm - computedMin) / (computedMax - computedMin)) * plotHeight;
       if (!pMax || d.bpm > pMax.bpm) pMax = { x, y, bpm: d.bpm };
       if (!pMin || d.bpm < pMin.bpm) pMin = { x, y, bpm: d.bpm };
     });
@@ -123,7 +134,10 @@ export function HeartRateChart({
       return { x, y };
     });
 
-    const line = points.reduce((acc, p, i) => `${acc} ${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)},${p.y.toFixed(1)}`, '');
+    const line = points.reduce(
+      (acc, p, i) => `${acc} ${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)},${p.y.toFixed(1)}`,
+      ''
+    );
     const firstX = points[0].x.toFixed(1);
     const lastX = points[points.length - 1].x.toFixed(1);
     const area = `${line} L ${lastX},${baselineY} L ${firstX},${baselineY} Z`;
@@ -140,22 +154,33 @@ export function HeartRateChart({
   const zoneKeys: HeartRateZone[] = ['suave', 'moderada', 'intensa', 'maxima'];
 
   return (
-    <View style={[styles.container, { backgroundColor: colors.surfaceElevated, borderColor: colors.border }]}>
+    <View
+      style={[
+        styles.container,
+        { backgroundColor: colors.surfaceElevated, borderColor: colors.border },
+      ]}
+    >
       {/* Cabecera / Métricas clave */}
       <View style={styles.metricsRow}>
         <View style={styles.metricItem}>
           <Text style={[styles.metricLabel, { color: colors.textMuted }]}>Media</Text>
-          <Text style={[styles.metricValue, { color: colors.primary }]}>{avgBpm || 0} <Text style={styles.metricUnit}>bpm</Text></Text>
+          <Text style={[styles.metricValue, { color: colors.primary }]}>
+            {avgBpm || 0} <Text style={styles.metricUnit}>bpm</Text>
+          </Text>
         </View>
         <View style={styles.metricDivider} />
         <View style={styles.metricItem}>
           <Text style={[styles.metricLabel, { color: colors.textMuted }]}>Máxima</Text>
-          <Text style={[styles.metricValue, { color: colors.error }]}>{maxBpm || 0} <Text style={styles.metricUnit}>bpm</Text></Text>
+          <Text style={[styles.metricValue, { color: colors.error }]}>
+            {maxBpm || 0} <Text style={styles.metricUnit}>bpm</Text>
+          </Text>
         </View>
         <View style={styles.metricDivider} />
         <View style={styles.metricItem}>
           <Text style={[styles.metricLabel, { color: colors.textMuted }]}>Mínima</Text>
-          <Text style={[styles.metricValue, { color: colors.secondary }]}>{minBpm === 999 || !minBpm ? 0 : minBpm} <Text style={styles.metricUnit}>bpm</Text></Text>
+          <Text style={[styles.metricValue, { color: colors.secondary }]}>
+            {minBpm === 999 || !minBpm ? 0 : minBpm} <Text style={styles.metricUnit}>bpm</Text>
+          </Text>
         </View>
       </View>
 
@@ -232,12 +257,26 @@ export function HeartRateChart({
             <Path d={areaPath} fill="url(#hrGradient)" />
 
             {/* Línea de pulso */}
-            <Path d={linePath} fill="none" stroke="#FF5252" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" />
+            <Path
+              d={linePath}
+              fill="none"
+              stroke="#FF5252"
+              strokeWidth={2.2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
 
             {/* Punto Máximo */}
             {maxPoint && (
               <>
-                <Circle cx={maxPoint.x} cy={maxPoint.y} r={4.5} fill="#F44336" stroke="#FFFFFF" strokeWidth={1.5} />
+                <Circle
+                  cx={maxPoint.x}
+                  cy={maxPoint.y}
+                  r={4.5}
+                  fill="#F44336"
+                  stroke="#FFFFFF"
+                  strokeWidth={1.5}
+                />
                 <SvgText
                   x={maxPoint.x}
                   y={Math.max(12, maxPoint.y - 7)}
@@ -253,7 +292,14 @@ export function HeartRateChart({
 
             {/* Punto Mínimo */}
             {minPoint && minPoint.x !== maxPoint?.x && (
-              <Circle cx={minPoint.x} cy={minPoint.y} r={3.5} fill={colors.secondary} stroke="#FFFFFF" strokeWidth={1.2} />
+              <Circle
+                cx={minPoint.x}
+                cy={minPoint.y}
+                r={3.5}
+                fill={colors.secondary}
+                stroke="#FFFFFF"
+                strokeWidth={1.2}
+              />
             )}
           </Svg>
         </View>
@@ -296,7 +342,9 @@ export function HeartRateChart({
               const pct = totalZoneSeconds > 0 ? Math.round((secs / totalZoneSeconds) * 100) : 0;
               return (
                 <View key={key} style={styles.legendItem}>
-                  <View style={[styles.legendDot, { backgroundColor: HEART_RATE_ZONES[key].color }]} />
+                  <View
+                    style={[styles.legendDot, { backgroundColor: HEART_RATE_ZONES[key].color }]}
+                  />
                   <Text style={[styles.legendLabel, { color: colors.textMuted }]}>
                     {HEART_RATE_ZONES[key].label}
                   </Text>

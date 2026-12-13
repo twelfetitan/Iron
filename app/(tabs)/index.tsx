@@ -1,12 +1,5 @@
-import React, { useCallback } from 'react';
-import {
-  View,
-  Text,
-  ScrollView,
-  TouchableOpacity,
-  StyleSheet,
-  RefreshControl,
-} from 'react-native';
+import React from 'react';
+import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -17,8 +10,7 @@ import { useBodyWeightStore } from '../../store/bodyWeightStore';
 import { useBluetoothStore } from '../../store/bluetoothStore';
 import { useSettingsStore } from '../../store/settingsStore';
 import { Card } from '../../components/ui/Card';
-import { Button } from '../../components/ui/Button';
-import { Spacing, Typography, BorderRadius } from '../../constants/theme';
+import { Spacing, BorderRadius } from '../../constants/theme';
 import { formatDuration, getTodayString } from '../../lib/workoutUtils';
 import { format, startOfWeek, addDays } from 'date-fns';
 import { es } from 'date-fns/locale';
@@ -35,7 +27,6 @@ export default function HomeScreen() {
   const workoutsThisWeek = getWorkoutsThisWeek();
   const latestWeight = weightEntries[0]?.weight;
   const today = getTodayString();
-  const todayWorkouts = workouts.filter(w => w.date === today);
   const recentWorkouts = workouts.slice(0, 3);
 
   // Semana actual
@@ -52,15 +43,25 @@ export default function HomeScreen() {
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]}>
       <ScrollView
-        contentContainerStyle={[styles.scroll, containerStyle, { paddingHorizontal: horizontalPadding }]}
+        contentContainerStyle={[
+          styles.scroll,
+          containerStyle,
+          { paddingHorizontal: horizontalPadding },
+        ]}
         showsVerticalScrollIndicator={false}
       >
         {/* Header */}
         <View style={styles.header}>
-          <Text style={[styles.greeting, { color: colors.text, fontSize: isSmallMobile ? 19 : 22 }]} numberOfLines={1}>
+          <Text
+            style={[styles.greeting, { color: colors.text, fontSize: isSmallMobile ? 19 : 22 }]}
+            numberOfLines={1}
+          >
             {greeting()}
           </Text>
-          <TouchableOpacity onPress={() => router.push('/settings')} style={[styles.settingsBtn, { backgroundColor: colors.surface }]}>
+          <TouchableOpacity
+            onPress={() => router.push('/settings')}
+            style={[styles.settingsBtn, { backgroundColor: colors.surface }]}
+          >
             <Ionicons name="settings-outline" size={22} color={colors.textSecondary} />
           </TouchableOpacity>
         </View>
@@ -74,8 +75,12 @@ export default function HomeScreen() {
             <View style={styles.activeWorkoutContent}>
               <Ionicons name="barbell" size={20} color="#fff" />
               <View style={{ marginLeft: 12, flex: 1, minWidth: 0 }}>
-                <Text style={styles.activeWorkoutTitle} numberOfLines={1}>{activeWorkout.name}</Text>
-                <Text style={styles.activeWorkoutSub} numberOfLines={1}>Entrenamiento en curso · Toca para continuar</Text>
+                <Text style={styles.activeWorkoutTitle} numberOfLines={1}>
+                  {activeWorkout.name}
+                </Text>
+                <Text style={styles.activeWorkoutSub} numberOfLines={1}>
+                  Entrenamiento en curso · Toca para continuar
+                </Text>
               </View>
             </View>
             <Ionicons name="chevron-forward" size={20} color="#fff" style={{ flexShrink: 0 }} />
@@ -88,14 +93,18 @@ export default function HomeScreen() {
             <View style={styles.hrRow}>
               <View style={styles.hrLeft}>
                 <Ionicons name="heart" size={18} color={colors.error} />
-                <Text style={[styles.hrLabel, { color: colors.textSecondary }]}>  Frecuencia cardíaca</Text>
+                <Text style={[styles.hrLabel, { color: colors.textSecondary }]}>
+                  {' '}
+                  Frecuencia cardíaca
+                </Text>
               </View>
               <TouchableOpacity onPress={() => router.push('/garmin')}>
                 <Text style={[styles.hrLink, { color: colors.primary }]}>Ver más</Text>
               </TouchableOpacity>
             </View>
             <Text style={[styles.hrBpm, { color: colors.text }]}>
-              {hrSession.currentBpm} <Text style={[styles.hrUnit, { color: colors.textSecondary }]}>bpm</Text>
+              {hrSession.currentBpm}{' '}
+              <Text style={[styles.hrUnit, { color: colors.textSecondary }]}>bpm</Text>
             </Text>
           </Card>
         )}
@@ -119,7 +128,7 @@ export default function HomeScreen() {
             <View style={styles.weekGrid}>
               {weekDays.map((day, i) => {
                 const dateStr = format(day, 'yyyy-MM-dd');
-                const hasWorkout = workouts.some(w => w.date === dateStr);
+                const hasWorkout = workouts.some((w) => w.date === dateStr);
                 const isToday = dateStr === today;
                 return (
                   <View key={i} style={styles.weekDay}>
@@ -133,8 +142,8 @@ export default function HomeScreen() {
                           backgroundColor: hasWorkout
                             ? colors.primary
                             : isToday
-                            ? colors.border
-                            : 'transparent',
+                              ? colors.border
+                              : 'transparent',
                           borderColor: isToday ? colors.primary : colors.border,
                           borderWidth: isToday ? 2 : 1,
                         },
@@ -165,7 +174,9 @@ export default function HomeScreen() {
               <View style={[styles.weekStatDivider, { backgroundColor: colors.border }]} />
               <View style={styles.weekStat}>
                 <Text style={[styles.weekStatNum, { color: colors.accent }]}>
-                  {workoutsThisWeek.reduce((sum, w) => sum + Math.round(w.totalVolume), 0).toLocaleString('es')}
+                  {workoutsThisWeek
+                    .reduce((sum, w) => sum + Math.round(w.totalVolume), 0)
+                    .toLocaleString('es')}
                 </Text>
                 <Text style={[styles.weekStatLabel, { color: colors.textSecondary }]}>kg</Text>
                 <Text style={[styles.weekStatDesc, { color: colors.textMuted }]}>volumen</Text>
@@ -180,7 +191,9 @@ export default function HomeScreen() {
             <Card style={styles.card}>
               <View style={styles.weightRow}>
                 <View>
-                  <Text style={[styles.weightLabel, { color: colors.textSecondary }]}>Peso corporal</Text>
+                  <Text style={[styles.weightLabel, { color: colors.textSecondary }]}>
+                    Peso corporal
+                  </Text>
                   <Text style={[styles.weightValue, { color: colors.text }]}>
                     {latestWeight} kg
                   </Text>
@@ -208,12 +221,16 @@ export default function HomeScreen() {
                 <Card style={styles.workoutCard}>
                   <View style={styles.workoutCardRow}>
                     <View style={{ flex: 1 }}>
-                      <Text style={[styles.workoutName, { color: colors.text }]}>{workout.name}</Text>
+                      <Text style={[styles.workoutName, { color: colors.text }]}>
+                        {workout.name}
+                      </Text>
                       <Text style={[styles.workoutDate, { color: colors.textSecondary }]}>
-                        {format(new Date(workout.date), "d 'de' MMMM", { locale: es })} · {formatDuration(workout.durationSeconds)}
+                        {format(new Date(workout.date), "d 'de' MMMM", { locale: es })} ·{' '}
+                        {formatDuration(workout.durationSeconds)}
                       </Text>
                       <Text style={[styles.workoutVolume, { color: colors.textMuted }]}>
-                        {workout.exercises.length} ejercicios · {Math.round(workout.totalVolume).toLocaleString('es')} kg
+                        {workout.exercises.length} ejercicios ·{' '}
+                        {Math.round(workout.totalVolume).toLocaleString('es')} kg
                       </Text>
                     </View>
                     <Ionicons name="chevron-forward" size={18} color={colors.textMuted} />
@@ -256,24 +273,63 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   safe: { flex: 1 },
   scroll: { padding: Spacing.md, paddingBottom: Spacing.xxl },
-  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: Spacing.lg, gap: 8 },
+  header: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: Spacing.lg,
+    gap: 8,
+  },
   greeting: { fontSize: 22, fontWeight: '800', letterSpacing: -0.5, flex: 1, minWidth: 0 },
   appName: { fontSize: 28, fontWeight: '800', letterSpacing: -0.5 },
-  settingsBtn: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
-  activeWorkoutBanner: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: Spacing.md, borderRadius: BorderRadius.lg, marginBottom: Spacing.md, gap: 8 },
+  settingsBtn: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexShrink: 0,
+  },
+  activeWorkoutBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    padding: Spacing.md,
+    borderRadius: BorderRadius.lg,
+    marginBottom: Spacing.md,
+    gap: 8,
+  },
   activeWorkoutContent: { flexDirection: 'row', alignItems: 'center', flex: 1, minWidth: 0 },
   activeWorkoutTitle: { color: '#fff', fontWeight: '700', fontSize: 15 },
   activeWorkoutSub: { color: 'rgba(255,255,255,0.8)', fontSize: 12, marginTop: 2 },
-  hrRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 },
+  hrRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 4,
+  },
   hrLeft: { flexDirection: 'row', alignItems: 'center' },
   hrLabel: { fontSize: 13 },
   hrLink: { fontSize: 13, fontWeight: '600' },
   hrBpm: { fontSize: 40, fontWeight: '800' },
   hrUnit: { fontSize: 20, fontWeight: '400' },
-  startButton: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', padding: Spacing.lg, borderRadius: BorderRadius.xl, marginBottom: Spacing.lg, gap: 12 },
+  startButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: Spacing.lg,
+    borderRadius: BorderRadius.xl,
+    marginBottom: Spacing.lg,
+    gap: 12,
+  },
   startButtonText: { color: '#fff', fontSize: 18, fontWeight: '700', flexShrink: 1 },
   section: { marginBottom: Spacing.lg },
-  sectionHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: Spacing.sm },
+  sectionHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: Spacing.sm,
+  },
   sectionTitle: { fontSize: 18, fontWeight: '700' },
   sectionLink: { fontSize: 14, fontWeight: '600' },
   weekGrid: { flexDirection: 'row', justifyContent: 'space-around', marginBottom: Spacing.md },
@@ -296,6 +352,14 @@ const styles = StyleSheet.create({
   workoutDate: { fontSize: 13, marginBottom: 2 },
   workoutVolume: { fontSize: 12 },
   quickActions: { flexDirection: 'row', gap: Spacing.sm },
-  quickAction: { flex: 1, minWidth: 0, alignItems: 'center', paddingVertical: Spacing.md, paddingHorizontal: 6, borderRadius: BorderRadius.lg, gap: 6 },
+  quickAction: {
+    flex: 1,
+    minWidth: 0,
+    alignItems: 'center',
+    paddingVertical: Spacing.md,
+    paddingHorizontal: 6,
+    borderRadius: BorderRadius.lg,
+    gap: 6,
+  },
   quickActionLabel: { fontSize: 12, fontWeight: '500', textAlign: 'center' },
 });

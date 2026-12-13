@@ -17,13 +17,14 @@ export function GlobalAlertModal() {
     }
   };
 
-  const useColumnLayout =
-    buttons.length > 2 || buttons.some((b) => (b.text?.length ?? 0) > 14);
+  const useColumnLayout = buttons.length > 2 || buttons.some((b) => (b.text?.length ?? 0) > 14);
 
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={hide}>
       <View style={styles.overlay}>
-        <View style={[styles.dialog, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+        <View
+          style={[styles.dialog, { backgroundColor: colors.surface, borderColor: colors.border }]}
+        >
           <Text style={[styles.title, { color: colors.text }]}>{title}</Text>
           {message ? (
             <Text style={[styles.message, { color: colors.textSecondary }]}>{message}</Text>
@@ -35,8 +36,8 @@ export function GlobalAlertModal() {
               const bgColor = isDestructive
                 ? colors.error
                 : isCancel
-                ? colors.surfaceElevated
-                : colors.primary;
+                  ? colors.surfaceElevated
+                  : colors.primary;
               const textColor = isCancel ? colors.text : '#FFFFFF';
               const borderColor = isCancel ? colors.border : 'transparent';
 

@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { BluetoothStatus, BLEDevice, HeartRateSession, HeartRateSample, HeartRateZone } from '../types';
+import { BluetoothStatus, BLEDevice, HeartRateSession, HeartRateSample } from '../types';
 import { getHeartRateZone } from '../constants/heartRate';
 
 interface BluetoothStore {
@@ -34,9 +34,7 @@ export const useBluetoothStore = create<BluetoothStore>((set, get) => ({
       const existing = state.scannedDevices.find((d) => d.id === device.id);
       if (existing) {
         return {
-          scannedDevices: state.scannedDevices.map((d) =>
-            d.id === device.id ? device : d
-          ),
+          scannedDevices: state.scannedDevices.map((d) => (d.id === device.id ? device : d)),
         };
       }
       return { scannedDevices: [...state.scannedDevices, device] };
@@ -100,11 +98,12 @@ export const useBluetoothStore = create<BluetoothStore>((set, get) => ({
 
   setError: (error) => set({ error }),
 
-  reset: () => set({
-    status: 'desconectado',
-    scannedDevices: [],
-    connectedDevice: null,
-    session: null,
-    error: null,
-  }),
+  reset: () =>
+    set({
+      status: 'desconectado',
+      scannedDevices: [],
+      connectedDevice: null,
+      session: null,
+      error: null,
+    }),
 }));

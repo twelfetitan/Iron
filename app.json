@@ -47,10 +47,7 @@
         "react-native-ble-plx",
         {
           "isBackgroundEnabled": true,
-          "modes": [
-            "peripheral",
-            "central"
-          ],
+          "modes": ["peripheral", "central"],
           "bluetoothAlwaysPermission": "Iron necesita acceso a Bluetooth para conectarse a tu reloj Garmin y mostrar tu frecuencia cardíaca en tiempo real."
         }
       ],

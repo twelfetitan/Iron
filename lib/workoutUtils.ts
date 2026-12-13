@@ -3,17 +3,20 @@ import { WorkoutExercise, MuscleInvolvement, MuscleGroup } from '../types';
 // Calcula el volumen total de un entrenamiento (peso x reps)
 export function calculateTotalVolume(exercises: WorkoutExercise[]): number {
   return exercises.reduce((total, ex) => {
-    return total + ex.sets.reduce((setTotal, set) => {
-      if (!set.isCompleted) return setTotal;
-      return setTotal + (set.weight * set.reps);
-    }, 0);
+    return (
+      total +
+      ex.sets.reduce((setTotal, set) => {
+        if (!set.isCompleted) return setTotal;
+        return setTotal + set.weight * set.reps;
+      }, 0)
+    );
   }, 0);
 }
 
 // Calcula la distribución muscular de un entrenamiento
 export function calculateMuscleDistribution(
   workoutExercises: WorkoutExercise[],
-  allExercises: Array<{ id: string; muscleInvolvement: MuscleInvolvement[] }>
+  allExercises: { id: string; muscleInvolvement: MuscleInvolvement[] }[]
 ): MuscleInvolvement[] {
   const muscleVolume: Partial<Record<MuscleGroup, number>> = {};
   let totalVolume = 0;
@@ -38,10 +41,12 @@ export function calculateMuscleDistribution(
 
   if (totalVolume === 0) return [];
 
-  return Object.entries(muscleVolume).map(([muscle, volume]) => ({
-    muscle: muscle as MuscleGroup,
-    percentage: Math.round((volume! / totalVolume) * 100),
-  })).sort((a, b) => b.percentage - a.percentage);
+  return Object.entries(muscleVolume)
+    .map(([muscle, volume]) => ({
+      muscle: muscle as MuscleGroup,
+      percentage: Math.round((volume! / totalVolume) * 100),
+    }))
+    .sort((a, b) => b.percentage - a.percentage);
 }
 
 // Sugiere el peso para la siguiente sesión

@@ -9,7 +9,7 @@ import {
   syncStandardExercises,
 } from '../lib/database';
 import { INITIAL_EXERCISES } from '../data/exercises';
-import { isFirstLaunch, markInitialized } from '../lib/database';
+import { markInitialized } from '../lib/database';
 
 interface ExerciseFilters {
   search: string;
@@ -63,7 +63,8 @@ export const useExerciseStore = create<ExerciseStore>((set, get) => ({
   seedInitialData: async () => {
     try {
       const current = await getAllExercises();
-      const needsSync = current.length === 0 || current.length > 90 || current.some((e) => e.emoji !== '');
+      const needsSync =
+        current.length === 0 || current.length > 90 || current.some((e) => e.emoji !== '');
       if (needsSync) {
         await syncStandardExercises(INITIAL_EXERCISES);
       }
@@ -96,9 +97,7 @@ export const useExerciseStore = create<ExerciseStore>((set, get) => ({
     const newFavorite = !exercise.isFavorite;
     await toggleFavoriteExercise(id, newFavorite);
     set((state) => ({
-      exercises: state.exercises.map((e) =>
-        e.id === id ? { ...e, isFavorite: newFavorite } : e
-      ),
+      exercises: state.exercises.map((e) => (e.id === id ? { ...e, isFavorite: newFavorite } : e)),
     }));
   },
 
@@ -116,7 +115,11 @@ export const useExerciseStore = create<ExerciseStore>((set, get) => ({
       if (filters.search && !e.name.toLowerCase().includes(filters.search.toLowerCase())) {
         return false;
       }
-      if (filters.muscle !== 'todas' && e.primaryMuscle !== filters.muscle && !e.secondaryMuscles.includes(filters.muscle as MuscleGroup)) {
+      if (
+        filters.muscle !== 'todas' &&
+        e.primaryMuscle !== filters.muscle &&
+        !e.secondaryMuscles.includes(filters.muscle as MuscleGroup)
+      ) {
         return false;
       }
       if (filters.equipment !== 'todos' && e.equipment !== filters.equipment) {

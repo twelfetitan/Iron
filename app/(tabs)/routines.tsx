@@ -1,11 +1,5 @@
 import React from 'react';
-import {
-  View,
-  Text,
-  FlatList,
-  TouchableOpacity,
-  StyleSheet,
-} from 'react-native';
+import { View, Text, FlatList, TouchableOpacity, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -25,18 +19,14 @@ export default function RoutinesScreen() {
   const { routines, deleteRoutine, duplicateRoutine } = useRoutineStore();
 
   const handleDelete = (routine: Routine) => {
-    showAlert(
-      'Eliminar rutina',
-      `¿Deseas eliminar la rutina "${routine.name}"?`,
-      [
-        { text: 'Cancelar', style: 'cancel' },
-        {
-          text: 'Eliminar',
-          style: 'destructive',
-          onPress: () => deleteRoutine(routine.id),
-        },
-      ]
-    );
+    showAlert('Eliminar rutina', `¿Deseas eliminar la rutina "${routine.name}"?`, [
+      { text: 'Cancelar', style: 'cancel' },
+      {
+        text: 'Eliminar',
+        style: 'destructive',
+        onPress: () => deleteRoutine(routine.id),
+      },
+    ]);
   };
 
   const renderRoutine = ({ item }: { item: Routine }) => {
@@ -59,10 +49,13 @@ export default function RoutinesScreen() {
               )}
             </View>
             {item.description ? (
-              <Text style={[styles.routineDesc, { color: colors.textSecondary }]}>{item.description}</Text>
+              <Text style={[styles.routineDesc, { color: colors.textSecondary }]}>
+                {item.description}
+              </Text>
             ) : null}
             <Text style={[styles.routineDays, { color: colors.textMuted }]}>
-              {item.days.length} {item.days.length === 1 ? 'día' : 'días'} · {totalExercises} ejercicios
+              {item.days.length} {item.days.length === 1 ? 'día' : 'días'} · {totalExercises}{' '}
+              ejercicios
             </Text>
           </View>
         </TouchableOpacity>
@@ -76,18 +69,12 @@ export default function RoutinesScreen() {
             <Text style={[styles.actionText, { color: colors.primary }]}>Ver días</Text>
           </TouchableOpacity>
           <View style={[styles.divider, { backgroundColor: colors.border }]} />
-          <TouchableOpacity
-            onPress={() => duplicateRoutine(item.id)}
-            style={styles.actionBtn}
-          >
+          <TouchableOpacity onPress={() => duplicateRoutine(item.id)} style={styles.actionBtn}>
             <Ionicons name="copy-outline" size={16} color={colors.textSecondary} />
             <Text style={[styles.actionText, { color: colors.textSecondary }]}>Duplicar</Text>
           </TouchableOpacity>
           <View style={[styles.divider, { backgroundColor: colors.border }]} />
-          <TouchableOpacity
-            onPress={() => handleDelete(item)}
-            style={styles.actionBtn}
-          >
+          <TouchableOpacity onPress={() => handleDelete(item)} style={styles.actionBtn}>
             <Ionicons name="trash-outline" size={16} color={colors.error} />
             <Text style={[styles.actionText, { color: colors.error }]}>Eliminar</Text>
           </TouchableOpacity>
@@ -98,10 +85,18 @@ export default function RoutinesScreen() {
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]} edges={['top']}>
-      <View style={[styles.header, containerStyle, { borderBottomColor: colors.border, paddingHorizontal: horizontalPadding }]}>
+      <View
+        style={[
+          styles.header,
+          containerStyle,
+          { borderBottomColor: colors.border, paddingHorizontal: horizontalPadding },
+        ]}
+      >
         <View style={{ flex: 1, minWidth: 0, marginRight: 12 }}>
           <Text style={[styles.title, { color: colors.text }]}>Rutinas</Text>
-          <Text style={[styles.subtitle, { color: colors.textMuted }]}>Tus programas de entrenamiento</Text>
+          <Text style={[styles.subtitle, { color: colors.textMuted }]}>
+            Tus programas de entrenamiento
+          </Text>
         </View>
         <TouchableOpacity
           onPress={() => router.push('/routine/create' as any)}
@@ -115,7 +110,11 @@ export default function RoutinesScreen() {
         data={routines}
         keyExtractor={(item) => item.id}
         renderItem={renderRoutine}
-        contentContainerStyle={[styles.list, containerStyle, { paddingHorizontal: horizontalPadding }]}
+        contentContainerStyle={[
+          styles.list,
+          containerStyle,
+          { paddingHorizontal: horizontalPadding },
+        ]}
         ListEmptyComponent={
           <EmptyState
             emoji="📋"
@@ -132,21 +131,49 @@ export default function RoutinesScreen() {
 
 const styles = StyleSheet.create({
   safe: { flex: 1 },
-  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm, borderBottomWidth: 1 },
+  header: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingHorizontal: Spacing.md,
+    paddingVertical: Spacing.sm,
+    borderBottomWidth: 1,
+  },
   title: { fontSize: 26, fontWeight: '800' },
   subtitle: { fontSize: 13, marginTop: 1 },
-  addBtn: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
+  addBtn: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexShrink: 0,
+  },
   list: { padding: Spacing.md, paddingBottom: 90 },
   card: { marginBottom: Spacing.md, padding: 0, overflow: 'hidden' },
   routineMain: { padding: Spacing.md },
   routineHeader: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 4 },
   routineName: { fontSize: 17, fontWeight: '700', flex: 1, minWidth: 0 },
-  templateBadge: { paddingHorizontal: 8, paddingVertical: 2, borderRadius: BorderRadius.full, flexShrink: 0 },
+  templateBadge: {
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    borderRadius: BorderRadius.full,
+    flexShrink: 0,
+  },
   templateText: { fontSize: 11, fontWeight: '700' },
   routineDesc: { fontSize: 13, marginBottom: 6, lineHeight: 18 },
   routineDays: { fontSize: 12 },
   routineActions: { flexDirection: 'row', borderTopWidth: 1 },
-  actionBtn: { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingVertical: 12, paddingHorizontal: 4, gap: 4 },
+  actionBtn: {
+    flex: 1,
+    minWidth: 0,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 12,
+    paddingHorizontal: 4,
+    gap: 4,
+  },
   actionText: { fontSize: 12, fontWeight: '600', flexShrink: 1 },
   divider: { width: 1, marginVertical: 8 },
 });

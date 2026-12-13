@@ -1,6 +1,10 @@
 import { create } from 'zustand';
 import { BodyWeightEntry } from '../types';
-import { getAllBodyWeightEntries, insertBodyWeightEntry, deleteBodyWeightEntry } from '../lib/database';
+import {
+  getAllBodyWeightEntries,
+  insertBodyWeightEntry,
+  deleteBodyWeightEntry,
+} from '../lib/database';
 
 interface BodyWeightStore {
   entries: BodyWeightEntry[];

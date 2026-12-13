@@ -9,16 +9,13 @@
 
 export const WEB_BT_AVAILABLE = typeof navigator !== 'undefined' && 'bluetooth' in navigator;
 
-export type WebBTStatus =
-  | 'desconectado'
-  | 'conectando'
-  | 'conectado'
-  | 'error';
+export type WebBTStatus = 'desconectado' | 'conectando' | 'conectado' | 'error';
 
 // UUIDs estándar BLE para frecuencia cardíaca
 const HR_SERVICE = 'heart_rate';
 const HR_MEASUREMENT = 'heart_rate_measurement';
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 let _device: any = null;
 let _server: any = null;
 let _char: any = null;
@@ -39,7 +36,8 @@ export interface WebBTCallbacks {
   onError: (msg: string) => void;
 }
 
-export async function connectWebBluetooth(callbacks: WebBTCallbacks): Promise<string> { // eslint-disable-line @typescript-eslint/no-explicit-any
+export async function connectWebBluetooth(callbacks: WebBTCallbacks): Promise<string> {
+  // eslint-disable-line @typescript-eslint/no-explicit-any
   if (!WEB_BT_AVAILABLE) {
     throw new Error(
       'Web Bluetooth no disponible. Abre esta web en Bluefy (iPhone) o Chrome (Android/escritorio).'

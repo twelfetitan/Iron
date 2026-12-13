@@ -93,15 +93,33 @@ export default function CreateExerciseScreen() {
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]} edges={['top']}>
       {/* Header */}
-      <View style={[styles.header, containerStyle, { borderBottomColor: colors.border, paddingHorizontal: horizontalPadding }]}>
-        <TouchableOpacity onPress={() => router.back()} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
+      <View
+        style={[
+          styles.header,
+          containerStyle,
+          { borderBottomColor: colors.border, paddingHorizontal: horizontalPadding },
+        ]}
+      >
+        <TouchableOpacity
+          onPress={() => router.back()}
+          hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+        >
           <Ionicons name="close" size={26} color={colors.text} />
         </TouchableOpacity>
-        <Text style={[styles.title, { color: colors.text }]} numberOfLines={1}>Crear Ejercicio</Text>
+        <Text style={[styles.title, { color: colors.text }]} numberOfLines={1}>
+          Crear Ejercicio
+        </Text>
         <Button onPress={handleSave} title="Guardar" size="sm" isLoading={isSaving} />
       </View>
 
-      <ScrollView contentContainerStyle={[styles.scroll, containerStyle, { paddingHorizontal: horizontalPadding }]} keyboardShouldPersistTaps="handled">
+      <ScrollView
+        contentContainerStyle={[
+          styles.scroll,
+          containerStyle,
+          { paddingHorizontal: horizontalPadding },
+        ]}
+        keyboardShouldPersistTaps="handled"
+      >
         {/* Vista previa en tiempo real estilo Hevy */}
         <View style={styles.previewContainer}>
           <MuscleSilhouette
@@ -121,9 +139,14 @@ export default function CreateExerciseScreen() {
 
         {/* Nombre del ejercicio */}
         <Card style={styles.card}>
-          <Text style={[styles.label, { color: colors.textSecondary }]}>NOMBRE DEL EJERCICIO *</Text>
+          <Text style={[styles.label, { color: colors.textSecondary }]}>
+            NOMBRE DEL EJERCICIO *
+          </Text>
           <TextInput
-            style={[styles.input, { color: colors.text, borderColor: colors.border, backgroundColor: colors.surface }]}
+            style={[
+              styles.input,
+              { color: colors.text, borderColor: colors.border, backgroundColor: colors.surface },
+            ]}
             value={name}
             onChangeText={setName}
             placeholder="Ej: Press de banca con mancuernas"
@@ -137,7 +160,10 @@ export default function CreateExerciseScreen() {
           <Text style={[styles.label, { color: colors.textSecondary }]}>MÚSCULO PRINCIPAL</Text>
           <TouchableOpacity
             onPress={() => setShowMusclePicker(true)}
-            style={[styles.dropdownTrigger, { borderColor: colors.border, backgroundColor: colors.surface }]}
+            style={[
+              styles.dropdownTrigger,
+              { borderColor: colors.border, backgroundColor: colors.surface },
+            ]}
           >
             <View style={styles.dropdownLeft}>
               <MuscleSilhouette primaryMuscle={primaryMuscle} size={36} />
@@ -151,14 +177,29 @@ export default function CreateExerciseScreen() {
 
         {/* Selector Desplegable: Músculos Secundarios (Opcional) */}
         <Card style={styles.card}>
-          <Text style={[styles.label, { color: colors.textSecondary }]}>MÚSCULOS SECUNDARIOS (OPCIONAL)</Text>
+          <Text style={[styles.label, { color: colors.textSecondary }]}>
+            MÚSCULOS SECUNDARIOS (OPCIONAL)
+          </Text>
           <TouchableOpacity
             onPress={() => setShowSecondaryPicker(true)}
-            style={[styles.dropdownTrigger, { borderColor: colors.border, backgroundColor: colors.surface }]}
+            style={[
+              styles.dropdownTrigger,
+              { borderColor: colors.border, backgroundColor: colors.surface },
+            ]}
           >
             <View style={styles.dropdownLeft}>
-              <Ionicons name="body-outline" size={24} color={colors.primary} style={{ marginRight: 6 }} />
-              <Text style={[styles.dropdownValue, { color: secondaryMuscles.length > 0 ? colors.text : colors.textMuted }]}>
+              <Ionicons
+                name="body-outline"
+                size={24}
+                color={colors.primary}
+                style={{ marginRight: 6 }}
+              />
+              <Text
+                style={[
+                  styles.dropdownValue,
+                  { color: secondaryMuscles.length > 0 ? colors.text : colors.textMuted },
+                ]}
+              >
                 {secondaryMuscles.length > 0
                   ? secondaryMuscles.map((m) => MUSCLE_LABELS[m]).join(', ')
                   : 'Ninguno seleccionado (toca para elegir)'}
@@ -173,10 +214,18 @@ export default function CreateExerciseScreen() {
           <Text style={[styles.label, { color: colors.textSecondary }]}>EQUIPAMIENTO</Text>
           <TouchableOpacity
             onPress={() => setShowEquipmentPicker(true)}
-            style={[styles.dropdownTrigger, { borderColor: colors.border, backgroundColor: colors.surface }]}
+            style={[
+              styles.dropdownTrigger,
+              { borderColor: colors.border, backgroundColor: colors.surface },
+            ]}
           >
             <View style={styles.dropdownLeft}>
-              <Ionicons name="barbell-outline" size={22} color={colors.primary} style={{ marginRight: 8 }} />
+              <Ionicons
+                name="barbell-outline"
+                size={22}
+                color={colors.primary}
+                style={{ marginRight: 8 }}
+              />
               <Text style={[styles.dropdownValue, { color: colors.text }]}>
                 {EQUIPMENT_LABELS[equipment] || equipment}
               </Text>
@@ -187,9 +236,14 @@ export default function CreateExerciseScreen() {
 
         {/* Instrucciones opcionales */}
         <Card style={styles.card}>
-          <Text style={[styles.label, { color: colors.textSecondary }]}>INSTRUCCIONES / NOTAS DE TÉCNICA (OPCIONAL)</Text>
+          <Text style={[styles.label, { color: colors.textSecondary }]}>
+            INSTRUCCIONES / NOTAS DE TÉCNICA (OPCIONAL)
+          </Text>
           <TextInput
-            style={[styles.textarea, { color: colors.text, borderColor: colors.border, backgroundColor: colors.surface }]}
+            style={[
+              styles.textarea,
+              { color: colors.text, borderColor: colors.border, backgroundColor: colors.surface },
+            ]}
             value={description}
             onChangeText={setDescription}
             placeholder="Añade recordatorios de postura, agarre o técnica..."
@@ -202,9 +256,13 @@ export default function CreateExerciseScreen() {
 
       {/* Modal Desplegable Músculo Principal con vista visual */}
       <Modal visible={showMusclePicker} animationType="slide" presentationStyle="pageSheet">
-        <View style={[styles.modalContainer, containerStyle, { backgroundColor: colors.background }]}>
+        <View
+          style={[styles.modalContainer, containerStyle, { backgroundColor: colors.background }]}
+        >
           <View style={[styles.modalHeader, { borderBottomColor: colors.border }]}>
-            <Text style={[styles.modalTitle, { color: colors.text }]}>Selecciona Músculo Principal</Text>
+            <Text style={[styles.modalTitle, { color: colors.text }]}>
+              Selecciona Músculo Principal
+            </Text>
             <TouchableOpacity onPress={() => setShowMusclePicker(false)}>
               <Ionicons name="close" size={26} color={colors.text} />
             </TouchableOpacity>
@@ -229,11 +287,21 @@ export default function CreateExerciseScreen() {
                   ]}
                 >
                   <MuscleSilhouette primaryMuscle={muscle} size={50} />
-                  <Text style={[styles.muscleOptionText, { color: isSelected ? colors.primary : colors.text }]}>
+                  <Text
+                    style={[
+                      styles.muscleOptionText,
+                      { color: isSelected ? colors.primary : colors.text },
+                    ]}
+                  >
                     {MUSCLE_LABELS[muscle]}
                   </Text>
                   {isSelected && (
-                    <Ionicons name="checkmark-circle" size={24} color={colors.primary} style={{ marginLeft: 'auto' }} />
+                    <Ionicons
+                      name="checkmark-circle"
+                      size={24}
+                      color={colors.primary}
+                      style={{ marginLeft: 'auto' }}
+                    />
                   )}
                 </TouchableOpacity>
               );
@@ -244,7 +312,9 @@ export default function CreateExerciseScreen() {
 
       {/* Modal Desplegable Músculos Secundarios */}
       <Modal visible={showSecondaryPicker} animationType="slide" presentationStyle="pageSheet">
-        <View style={[styles.modalContainer, containerStyle, { backgroundColor: colors.background }]}>
+        <View
+          style={[styles.modalContainer, containerStyle, { backgroundColor: colors.background }]}
+        >
           <View style={[styles.modalHeader, { borderBottomColor: colors.border }]}>
             <Text style={[styles.modalTitle, { color: colors.text }]}>Músculos Secundarios</Text>
             <TouchableOpacity onPress={() => setShowSecondaryPicker(false)}>
@@ -267,7 +337,12 @@ export default function CreateExerciseScreen() {
                   ]}
                 >
                   <MuscleSilhouette primaryMuscle={muscle} size={46} />
-                  <Text style={[styles.muscleOptionText, { color: isSelected ? colors.primary : colors.text }]}>
+                  <Text
+                    style={[
+                      styles.muscleOptionText,
+                      { color: isSelected ? colors.primary : colors.text },
+                    ]}
+                  >
                     {MUSCLE_LABELS[muscle]}
                   </Text>
                   <Ionicons
@@ -285,7 +360,9 @@ export default function CreateExerciseScreen() {
 
       {/* Modal Desplegable Equipamiento */}
       <Modal visible={showEquipmentPicker} animationType="slide" presentationStyle="pageSheet">
-        <View style={[styles.modalContainer, containerStyle, { backgroundColor: colors.background }]}>
+        <View
+          style={[styles.modalContainer, containerStyle, { backgroundColor: colors.background }]}
+        >
           <View style={[styles.modalHeader, { borderBottomColor: colors.border }]}>
             <Text style={[styles.modalTitle, { color: colors.text }]}>Selecciona Equipamiento</Text>
             <TouchableOpacity onPress={() => setShowEquipmentPicker(false)}>
@@ -310,7 +387,12 @@ export default function CreateExerciseScreen() {
                     },
                   ]}
                 >
-                  <Text style={[styles.eqOptionText, { color: isSelected ? colors.primary : colors.text }]}>
+                  <Text
+                    style={[
+                      styles.eqOptionText,
+                      { color: isSelected ? colors.primary : colors.text },
+                    ]}
+                  >
                     {EQUIPMENT_LABELS[eq]}
                   </Text>
                   {isSelected && (
@@ -328,7 +410,14 @@ export default function CreateExerciseScreen() {
 
 const styles = StyleSheet.create({
   safe: { flex: 1 },
-  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: Spacing.md, paddingVertical: 12, borderBottomWidth: 1 },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: Spacing.md,
+    paddingVertical: 12,
+    borderBottomWidth: 1,
+  },
   title: { fontSize: 18, fontWeight: '700' },
   scroll: { padding: Spacing.md, paddingBottom: 60 },
   previewContainer: { alignItems: 'center', marginVertical: Spacing.md },
@@ -336,17 +425,67 @@ const styles = StyleSheet.create({
   previewMuscleSub: { fontSize: 13, marginTop: 2, textAlign: 'center' },
   card: { marginBottom: Spacing.md },
   label: { fontSize: 11, fontWeight: '700', letterSpacing: 0.5, marginBottom: 8 },
-  input: { borderWidth: 1, borderRadius: BorderRadius.md, paddingHorizontal: 14, paddingVertical: 12, fontSize: 16, fontWeight: '600', minWidth: 0 },
-  textarea: { borderWidth: 1, borderRadius: BorderRadius.md, padding: 12, fontSize: 14, minHeight: 70, textAlignVertical: 'top', minWidth: 0 },
-  dropdownTrigger: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', borderWidth: 1, borderRadius: BorderRadius.md, paddingHorizontal: 14, paddingVertical: 12 },
-  dropdownLeft: { flexDirection: 'row', alignItems: 'center', flex: 1, minWidth: 0, marginRight: 8 },
+  input: {
+    borderWidth: 1,
+    borderRadius: BorderRadius.md,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    fontSize: 16,
+    fontWeight: '600',
+    minWidth: 0,
+  },
+  textarea: {
+    borderWidth: 1,
+    borderRadius: BorderRadius.md,
+    padding: 12,
+    fontSize: 14,
+    minHeight: 70,
+    textAlignVertical: 'top',
+    minWidth: 0,
+  },
+  dropdownTrigger: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    borderWidth: 1,
+    borderRadius: BorderRadius.md,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+  },
+  dropdownLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flex: 1,
+    minWidth: 0,
+    marginRight: 8,
+  },
   dropdownValue: { fontSize: 15, fontWeight: '600', marginLeft: 10, flexShrink: 1 },
   modalContainer: { flex: 1 },
-  modalHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: Spacing.md, borderBottomWidth: 1 },
+  modalHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    padding: Spacing.md,
+    borderBottomWidth: 1,
+  },
   modalTitle: { fontSize: 18, fontWeight: '700' },
   modalList: { padding: Spacing.md, gap: 10 },
-  muscleOptionRow: { flexDirection: 'row', alignItems: 'center', padding: 12, borderWidth: 1, borderRadius: BorderRadius.md, gap: 14 },
+  muscleOptionRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 12,
+    borderWidth: 1,
+    borderRadius: BorderRadius.md,
+    gap: 14,
+  },
   muscleOptionText: { fontSize: 16, fontWeight: '700' },
-  eqOptionRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: 16, borderWidth: 1, borderRadius: BorderRadius.md },
+  eqOptionRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    padding: 16,
+    borderWidth: 1,
+    borderRadius: BorderRadius.md,
+  },
   eqOptionText: { fontSize: 16, fontWeight: '600' },
 });

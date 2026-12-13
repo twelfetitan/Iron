@@ -208,11 +208,16 @@ function rowToRoutine(row: any): Routine {
 
 export async function getAllWorkouts(): Promise<Workout[]> {
   const db = await getDatabase();
-  const rows = await db.getAllAsync<any>('SELECT * FROM workouts ORDER BY date DESC, start_time DESC');
+  const rows = await db.getAllAsync<any>(
+    'SELECT * FROM workouts ORDER BY date DESC, start_time DESC'
+  );
   return rows.map(rowToWorkout);
 }
 
-export async function getWorkoutsByDateRange(startDate: string, endDate: string): Promise<Workout[]> {
+export async function getWorkoutsByDateRange(
+  startDate: string,
+  endDate: string
+): Promise<Workout[]> {
   const db = await getDatabase();
   const rows = await db.getAllAsync<any>(
     'SELECT * FROM workouts WHERE date >= ? AND date <= ? ORDER BY date DESC',
@@ -282,7 +287,9 @@ function rowToWorkout(row: any): Workout {
 
 export async function getAllBodyWeightEntries(): Promise<BodyWeightEntry[]> {
   const db = await getDatabase();
-  const rows = await db.getAllAsync<any>('SELECT * FROM body_weight ORDER BY date DESC, created_at DESC');
+  const rows = await db.getAllAsync<any>(
+    'SELECT * FROM body_weight ORDER BY date DESC, created_at DESC'
+  );
   return rows.map((row) => ({
     id: row.id,
     date: row.date,
@@ -322,7 +329,9 @@ export async function getSettings(): Promise<AppSettings> {
   const db = await getDatabase();
   const rows = await db.getAllAsync<any>('SELECT key, value FROM settings');
   const map: Record<string, string> = {};
-  rows.forEach((r) => { map[r.key] = r.value; });
+  rows.forEach((r) => {
+    map[r.key] = r.value;
+  });
   return {
     weightUnit: (map.weightUnit as 'kg' | 'lb') ?? 'kg',
     theme: (map.theme as 'dark' | 'light' | 'system') ?? 'dark',

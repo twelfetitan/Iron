@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
   View,
   Text,
@@ -20,9 +20,9 @@ import { MuscleSilhouette } from '../../components/ui/MuscleSilhouette';
 import { MUSCLE_LABELS, ALL_MUSCLES } from '../../constants/muscles';
 import { EQUIPMENT_LABELS } from '../../constants/equipment';
 import { Spacing, BorderRadius } from '../../constants/theme';
-import { Exercise, MuscleGroup, EquipmentType } from '../../types';
+import { Exercise, MuscleGroup } from '../../types';
 
-const MUSCLE_OPTIONS: Array<{ value: MuscleGroup | 'todas'; label: string }> = [
+const MUSCLE_OPTIONS: { value: MuscleGroup | 'todas'; label: string }[] = [
   { value: 'todas', label: 'Todos' },
   ...ALL_MUSCLES.map((m) => ({ value: m, label: MUSCLE_LABELS[m] })),
 ];
@@ -35,7 +35,10 @@ export default function ExercisesScreen() {
   const exercises = getFilteredExercises();
 
   const renderExercise = ({ item }: { item: Exercise }) => (
-    <TouchableOpacity onPress={() => router.push(`/exercise/${item.id}` as any)} activeOpacity={0.7}>
+    <TouchableOpacity
+      onPress={() => router.push(`/exercise/${item.id}` as any)}
+      activeOpacity={0.7}
+    >
       <Card style={styles.exerciseCard}>
         <View style={styles.exerciseRow}>
           <MuscleSilhouette
@@ -46,10 +49,15 @@ export default function ExercisesScreen() {
           <View style={{ flex: 1, marginLeft: 12 }}>
             <Text style={[styles.exerciseName, { color: colors.text }]}>{item.name}</Text>
             <Text style={[styles.exerciseMuscle, { color: colors.textSecondary }]}>
-              {MUSCLE_LABELS[item.primaryMuscle]} · {EQUIPMENT_LABELS[item.equipment] || item.equipment}
+              {MUSCLE_LABELS[item.primaryMuscle]} ·{' '}
+              {EQUIPMENT_LABELS[item.equipment] || item.equipment}
             </Text>
           </View>
-          <TouchableOpacity onPress={() => toggleFavorite(item.id)} style={styles.favoriteBtn} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
+          <TouchableOpacity
+            onPress={() => toggleFavorite(item.id)}
+            style={styles.favoriteBtn}
+            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+          >
             <Ionicons
               name={item.isFavorite ? 'heart' : 'heart-outline'}
               size={22}
@@ -64,10 +72,18 @@ export default function ExercisesScreen() {
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]} edges={['top']}>
       {/* Header */}
-      <View style={[styles.header, containerStyle, { borderBottomColor: colors.border, paddingHorizontal: horizontalPadding }]}>
+      <View
+        style={[
+          styles.header,
+          containerStyle,
+          { borderBottomColor: colors.border, paddingHorizontal: horizontalPadding },
+        ]}
+      >
         <View style={{ flex: 1, minWidth: 0, marginRight: 12 }}>
           <Text style={[styles.title, { color: colors.text }]}>Ejercicios</Text>
-          <Text style={[styles.subtitle, { color: colors.textMuted }]}>{exercises.length} disponibles</Text>
+          <Text style={[styles.subtitle, { color: colors.textMuted }]}>
+            {exercises.length} disponibles
+          </Text>
         </View>
         <TouchableOpacity
           onPress={() => router.push('/exercise/create' as any)}
@@ -78,8 +94,15 @@ export default function ExercisesScreen() {
       </View>
 
       {/* Búsqueda */}
-      <View style={[containerStyle, { paddingHorizontal: horizontalPadding, marginTop: Spacing.md }]}>
-        <View style={[styles.searchContainer, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+      <View
+        style={[containerStyle, { paddingHorizontal: horizontalPadding, marginTop: Spacing.md }]}
+      >
+        <View
+          style={[
+            styles.searchContainer,
+            { backgroundColor: colors.surface, borderColor: colors.border },
+          ]}
+        >
           <Ionicons name="search" size={18} color={colors.textMuted} />
           <TextInput
             style={[styles.searchInput, { color: colors.text }]}
@@ -143,8 +166,17 @@ export default function ExercisesScreen() {
             },
           ]}
         >
-          <Ionicons name={filters.onlyFavorites ? 'heart' : 'heart-outline'} size={14} color={filters.onlyFavorites ? colors.error : colors.textMuted} />
-          <Text style={[styles.favChipText, { color: filters.onlyFavorites ? colors.error : colors.textSecondary }]}>
+          <Ionicons
+            name={filters.onlyFavorites ? 'heart' : 'heart-outline'}
+            size={14}
+            color={filters.onlyFavorites ? colors.error : colors.textMuted}
+          />
+          <Text
+            style={[
+              styles.favChipText,
+              { color: filters.onlyFavorites ? colors.error : colors.textSecondary },
+            ]}
+          >
             Solo Favoritos
           </Text>
         </TouchableOpacity>
@@ -155,7 +187,11 @@ export default function ExercisesScreen() {
         data={exercises}
         keyExtractor={(item) => item.id}
         renderItem={renderExercise}
-        contentContainerStyle={[styles.list, containerStyle, { paddingHorizontal: horizontalPadding }]}
+        contentContainerStyle={[
+          styles.list,
+          containerStyle,
+          { paddingHorizontal: horizontalPadding },
+        ]}
         ListEmptyComponent={
           <EmptyState
             emoji="🔍"
@@ -172,18 +208,58 @@ export default function ExercisesScreen() {
 
 const styles = StyleSheet.create({
   safe: { flex: 1 },
-  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm, borderBottomWidth: 1 },
+  header: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingHorizontal: Spacing.md,
+    paddingVertical: Spacing.sm,
+    borderBottomWidth: 1,
+  },
   title: { fontSize: 26, fontWeight: '800' },
   subtitle: { fontSize: 13, marginTop: 1 },
-  addBtn: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
-  searchContainer: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: Spacing.sm, height: 44, borderRadius: BorderRadius.md, borderWidth: 1, gap: 8 },
+  addBtn: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexShrink: 0,
+  },
+  searchContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: Spacing.sm,
+    height: 44,
+    borderRadius: BorderRadius.md,
+    borderWidth: 1,
+    gap: 8,
+  },
   searchInput: { flex: 1, minWidth: 0, fontSize: 15 },
   filtersWrapper: { marginTop: Spacing.sm, height: 42 },
   filtersContent: { paddingHorizontal: Spacing.md, gap: 8, alignItems: 'center' },
-  filterChip: { paddingHorizontal: 14, paddingVertical: 6, borderRadius: BorderRadius.full, borderWidth: 1 },
+  filterChip: {
+    paddingHorizontal: 14,
+    paddingVertical: 6,
+    borderRadius: BorderRadius.full,
+    borderWidth: 1,
+  },
   filterChipText: { fontSize: 13, fontWeight: '600' },
-  favRow: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm },
-  favChip: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 6, borderRadius: BorderRadius.full, borderWidth: 1, gap: 6 },
+  favRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: Spacing.md,
+    paddingVertical: Spacing.sm,
+  },
+  favChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: BorderRadius.full,
+    borderWidth: 1,
+    gap: 6,
+  },
   favChipText: { fontSize: 12, fontWeight: '600' },
   list: { padding: Spacing.md, paddingTop: 4, paddingBottom: 90 },
   exerciseCard: { marginBottom: Spacing.sm },

@@ -145,10 +145,15 @@ export async function deleteRoutine(id: string): Promise<void> {
 export async function getAllWorkouts(): Promise<Workout[]> {
   const db = await openDB();
   const rows = await txGet<Workout>(db, 'workouts');
-  return rows.sort((a, b) => b.date.localeCompare(a.date) || b.startTime.localeCompare(a.startTime));
+  return rows.sort(
+    (a, b) => b.date.localeCompare(a.date) || b.startTime.localeCompare(a.startTime)
+  );
 }
 
-export async function getWorkoutsByDateRange(startDate: string, endDate: string): Promise<Workout[]> {
+export async function getWorkoutsByDateRange(
+  startDate: string,
+  endDate: string
+): Promise<Workout[]> {
   const rows = await getAllWorkouts();
   return rows.filter((w) => w.date >= startDate && w.date <= endDate);
 }
@@ -198,7 +203,9 @@ export async function getSettings(): Promise<AppSettings> {
   const db = await openDB();
   const rows = await txGet<{ key: string; value: string }>(db, 'settings');
   const map: Record<string, string> = {};
-  rows.forEach((r) => { map[r.key] = r.value; });
+  rows.forEach((r) => {
+    map[r.key] = r.value;
+  });
   return {
     weightUnit: (map.weightUnit as 'kg' | 'lb') ?? 'kg',
     theme: (map.theme as 'dark' | 'light' | 'system') ?? 'dark',

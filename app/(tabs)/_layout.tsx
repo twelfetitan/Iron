@@ -23,7 +23,8 @@ function TabBarIcon({ name, color, size }: { name: any; color: string; size: num
 function ResponsiveTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
   const { settings } = useSettingsStore();
   const systemScheme = useColorScheme();
-  const isDark = settings.theme === 'dark' || (settings.theme === 'system' && systemScheme === 'dark');
+  const isDark =
+    settings.theme === 'dark' || (settings.theme === 'system' && systemScheme === 'dark');
   const C = isDark ? Colors.dark : Colors.light;
   const insets = useSafeAreaInsets();
   const { width } = useResponsive();
@@ -38,9 +39,7 @@ function ResponsiveTabBar({ state, descriptors, navigation }: BottomTabBarProps)
     const isFocused = state.index === index;
     const color = isFocused ? C.primary : C.textMuted;
     const label =
-      typeof options.tabBarLabel === 'string'
-        ? options.tabBarLabel
-        : options.title ?? route.name;
+      typeof options.tabBarLabel === 'string' ? options.tabBarLabel : (options.title ?? route.name);
 
     const onPress = () => {
       const event = navigation.emit({
@@ -69,10 +68,7 @@ function ResponsiveTabBar({ state, descriptors, navigation }: BottomTabBarProps)
         onPress={onPress}
         onLongPress={onLongPress}
         activeOpacity={0.75}
-        style={[
-          styles.tabItem,
-          isCompact ? styles.tabItemCompact : styles.tabItemWide,
-        ]}
+        style={[styles.tabItem, isCompact ? styles.tabItemCompact : styles.tabItemWide]}
       >
         <View style={styles.iconWrapper}>
           {options.tabBarIcon?.({ focused: isFocused, color, size: 22 })}
@@ -88,10 +84,7 @@ function ResponsiveTabBar({ state, descriptors, navigation }: BottomTabBarProps)
         </View>
         <Text
           numberOfLines={1}
-          style={[
-            styles.tabLabel,
-            { color, fontWeight: isFocused ? '700' : '600' },
-          ]}
+          style={[styles.tabLabel, { color, fontWeight: isFocused ? '700' : '600' }]}
         >
           {label}
         </Text>
@@ -131,7 +124,8 @@ export default function TabLayout() {
   const { settings } = useSettingsStore();
   const { activeWorkout } = useWorkoutStore();
   const systemScheme = useColorScheme();
-  const isDark = settings.theme === 'dark' || (settings.theme === 'system' && systemScheme === 'dark');
+  const isDark =
+    settings.theme === 'dark' || (settings.theme === 'system' && systemScheme === 'dark');
   const C = isDark ? Colors.dark : Colors.light;
 
   return (
@@ -177,7 +171,9 @@ export default function TabLayout() {
         name="stats"
         options={{
           title: 'Estadísticas',
-          tabBarIcon: ({ color, size }) => <TabBarIcon name="stats-chart" color={color} size={size} />,
+          tabBarIcon: ({ color, size }) => (
+            <TabBarIcon name="stats-chart" color={color} size={size} />
+          ),
         }}
       />
       <Tabs.Screen

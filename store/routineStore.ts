@@ -1,7 +1,11 @@
 import { create } from 'zustand';
 import { Routine } from '../types';
-import { getAllRoutines, insertRoutine, deleteRoutine, deleteAllTemplateRoutines } from '../lib/database';
-import { ROUTINE_TEMPLATES } from '../data/routineTemplates';
+import {
+  getAllRoutines,
+  insertRoutine,
+  deleteRoutine,
+  deleteAllTemplateRoutines,
+} from '../lib/database';
 
 interface RoutineStore {
   routines: Routine[];

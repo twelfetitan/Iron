@@ -1,12 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import {
-  View,
-  Text,
-  ScrollView,
-  TouchableOpacity,
-  StyleSheet,
-  Platform,
-} from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, StyleSheet, Platform } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
@@ -44,9 +37,7 @@ if (Platform.OS !== 'web') {
 
 // ---- Web Bluetooth helpers ----
 const WEB_BT_AVAILABLE =
-  Platform.OS === 'web' &&
-  typeof navigator !== 'undefined' &&
-  'bluetooth' in navigator;
+  Platform.OS === 'web' && typeof navigator !== 'undefined' && 'bluetooth' in navigator;
 
 function parseHeartRateBase64(base64Data: string): number {
   try {
@@ -152,9 +143,17 @@ export default function GarminScreen() {
         [HEART_RATE_SERVICE_UUID],
         { allowDuplicates: false },
         (err: any, device: any) => {
-          if (err) { setError(err.message || 'Error durante el escaneo.'); setStatus('error'); return; }
+          if (err) {
+            setError(err.message || 'Error durante el escaneo.');
+            setStatus('error');
+            return;
+          }
           if (device && (device.name || device.localName)) {
-            addScannedDevice({ id: device.id, name: device.name || device.localName || 'Dispositivo desconocido', rssi: device.rssi || -70 });
+            addScannedDevice({
+              id: device.id,
+              name: device.name || device.localName || 'Dispositivo desconocido',
+              rssi: device.rssi || -70,
+            });
           }
         }
       );
@@ -184,7 +183,10 @@ export default function GarminScreen() {
         HEART_RATE_SERVICE_UUID,
         HEART_RATE_MEASUREMENT_UUID,
         (err: any, characteristic: any) => {
-          if (err) { handleDisconnect(); return; }
+          if (err) {
+            handleDisconnect();
+            return;
+          }
           if (characteristic?.value) {
             const bpm = parseHeartRateBase64(characteristic.value);
             if (bpm > 30 && bpm < 240) addHeartRateSample(bpm);
@@ -203,7 +205,9 @@ export default function GarminScreen() {
   // ================================================================
   const startWebBluetooth = async () => {
     if (!WEB_BT_AVAILABLE) {
-      setError('Web Bluetooth no disponible. Abre esta web en Bluefy (iPhone) o Chrome (escritorio).');
+      setError(
+        'Web Bluetooth no disponible. Abre esta web en Bluefy (iPhone) o Chrome (escritorio).'
+      );
       setStatus('error');
       return;
     }
@@ -256,7 +260,10 @@ export default function GarminScreen() {
   };
 
   const handleDisconnect = () => {
-    if (subscriptionRef.current) { subscriptionRef.current.remove(); subscriptionRef.current = null; }
+    if (subscriptionRef.current) {
+      subscriptionRef.current.remove();
+      subscriptionRef.current = null;
+    }
     setConnectedDevice(null);
     setStatus('desconectado');
     setError('El dispositivo se ha desconectado.');
@@ -265,7 +272,9 @@ export default function GarminScreen() {
   const disconnect = async () => {
     cleanUp();
     if (deviceRef.current) {
-      try { await deviceRef.current.cancelConnection(); } catch {}
+      try {
+        await deviceRef.current.cancelConnection();
+      } catch {}
       deviceRef.current = null;
     }
     endSession();
@@ -288,11 +297,18 @@ export default function GarminScreen() {
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]} edges={['top']}>
-      <ScrollView contentContainerStyle={[styles.scroll, containerStyle, { paddingHorizontal: horizontalPadding }]}>
+      <ScrollView
+        contentContainerStyle={[
+          styles.scroll,
+          containerStyle,
+          { paddingHorizontal: horizontalPadding },
+        ]}
+      >
         <View style={styles.topHeader}>
           <Text style={[styles.title, { color: colors.text }]}>Sensor de Pulso</Text>
           <Text style={[styles.subtitle, { color: colors.textMuted }]}>
-            Compatible con cualquier sensor BLE de frecuencia cardíaca: Garmin, Polar, Wahoo, Fitbit, Samsung y más.
+            Compatible con cualquier sensor BLE de frecuencia cardíaca: Garmin, Polar, Wahoo,
+            Fitbit, Samsung y más.
           </Text>
           {Platform.OS === 'web' && (
             <Text style={[styles.webHint, { color: colors.warning ?? '#F59E0B' }]}>
@@ -306,7 +322,21 @@ export default function GarminScreen() {
         {/* Estado de conexión */}
         <Card style={styles.statusCard}>
           <View style={styles.statusRow}>
-            <View style={[styles.statusDot, { backgroundColor: status === 'conectado' ? colors.success : status === 'escaneando' || status === 'conectando' ? colors.warning : status === 'error' ? colors.error : colors.textMuted }]} />
+            <View
+              style={[
+                styles.statusDot,
+                {
+                  backgroundColor:
+                    status === 'conectado'
+                      ? colors.success
+                      : status === 'escaneando' || status === 'conectando'
+                        ? colors.warning
+                        : status === 'error'
+                          ? colors.error
+                          : colors.textMuted,
+                },
+              ]}
+            />
             <Text style={[styles.statusText, { color: colors.text }]}>
               {status === 'desconectado' && 'Desconectado'}
               {status === 'escaneando' && 'Buscando dispositivos...'}
@@ -321,26 +351,58 @@ export default function GarminScreen() {
         {/* HR en vivo */}
         {status === 'conectado' && session && (
           <Card style={styles.hrCard}>
-            <Text style={[styles.hrLabel, { color: colors.textSecondary }]}>FRECUENCIA CARDÍACA ACTUAL</Text>
+            <Text style={[styles.hrLabel, { color: colors.textSecondary }]}>
+              FRECUENCIA CARDÍACA ACTUAL
+            </Text>
             <View style={styles.hrBigContainer}>
               <Ionicons name="heart" size={40} color={colors.error} style={{ marginRight: 8 }} />
-              <Text style={[styles.hrBig, { color: colors.text, fontSize: isSmallMobile ? 56 : 72 }]}>
+              <Text
+                style={[styles.hrBig, { color: colors.text, fontSize: isSmallMobile ? 56 : 72 }]}
+              >
                 {session.currentBpm > 0 ? session.currentBpm : '--'}
               </Text>
               <Text style={[styles.hrUnit, { color: colors.textSecondary }]}>bpm</Text>
             </View>
             <View style={styles.hrStats}>
-              <View style={styles.hrStat}><Text style={[styles.hrStatNum, { color: colors.text }]}>{session.avgBpm > 0 ? session.avgBpm : '--'}</Text><Text style={[styles.hrStatLabel, { color: colors.textMuted }]}>Media</Text></View>
-              <View style={styles.hrStat}><Text style={[styles.hrStatNum, { color: colors.error }]}>{session.maxBpm > 0 ? session.maxBpm : '--'}</Text><Text style={[styles.hrStatLabel, { color: colors.textMuted }]}>Máxima</Text></View>
-              <View style={styles.hrStat}><Text style={[styles.hrStatNum, { color: colors.secondary }]}>{session.minBpm < 999 && session.minBpm > 0 ? session.minBpm : '--'}</Text><Text style={[styles.hrStatLabel, { color: colors.textMuted }]}>Mínima</Text></View>
+              <View style={styles.hrStat}>
+                <Text style={[styles.hrStatNum, { color: colors.text }]}>
+                  {session.avgBpm > 0 ? session.avgBpm : '--'}
+                </Text>
+                <Text style={[styles.hrStatLabel, { color: colors.textMuted }]}>Media</Text>
+              </View>
+              <View style={styles.hrStat}>
+                <Text style={[styles.hrStatNum, { color: colors.error }]}>
+                  {session.maxBpm > 0 ? session.maxBpm : '--'}
+                </Text>
+                <Text style={[styles.hrStatLabel, { color: colors.textMuted }]}>Máxima</Text>
+              </View>
+              <View style={styles.hrStat}>
+                <Text style={[styles.hrStatNum, { color: colors.secondary }]}>
+                  {session.minBpm < 999 && session.minBpm > 0 ? session.minBpm : '--'}
+                </Text>
+                <Text style={[styles.hrStatLabel, { color: colors.textMuted }]}>Mínima</Text>
+              </View>
             </View>
-            <Text style={[styles.zonesTitle, { color: colors.textSecondary }]}>TIEMPO EN ZONAS DE INTENSIDAD</Text>
+            <Text style={[styles.zonesTitle, { color: colors.textSecondary }]}>
+              TIEMPO EN ZONAS DE INTENSIDAD
+            </Text>
             <View style={styles.zones}>
               {(['suave', 'moderada', 'intensa', 'maxima'] as HeartRateZone[]).map((zone) => (
-                <View key={zone} style={[styles.zone, { backgroundColor: colors.surfaceElevated, borderColor: colors.border }]}>
+                <View
+                  key={zone}
+                  style={[
+                    styles.zone,
+                    { backgroundColor: colors.surfaceElevated, borderColor: colors.border },
+                  ]}
+                >
                   <View style={[styles.zoneDot, { backgroundColor: getZoneColor(zone) }]} />
-                  <Text style={[styles.zoneLabel, { color: colors.textSecondary }]}>{getZoneLabel(zone)}</Text>
-                  <Text style={[styles.zoneTime, { color: colors.text }]}>{Math.floor((session.zoneSeconds[zone] || 0) / 60)}m {(session.zoneSeconds[zone] || 0) % 60}s</Text>
+                  <Text style={[styles.zoneLabel, { color: colors.textSecondary }]}>
+                    {getZoneLabel(zone)}
+                  </Text>
+                  <Text style={[styles.zoneTime, { color: colors.text }]}>
+                    {Math.floor((session.zoneSeconds[zone] || 0) / 60)}m{' '}
+                    {(session.zoneSeconds[zone] || 0) % 60}s
+                  </Text>
                 </View>
               ))}
             </View>
@@ -350,14 +412,24 @@ export default function GarminScreen() {
         {/* Botones */}
         <View style={styles.buttons}>
           {status === 'conectado' ? (
-            <Button onPress={disconnect} title="Desconectar" variant="danger" size="lg" style={styles.btn} />
+            <Button
+              onPress={disconnect}
+              title="Desconectar"
+              variant="danger"
+              size="lg"
+              style={styles.btn}
+            />
           ) : (
             <Button
               onPress={handleConnect}
               title={
                 Platform.OS === 'web'
-                  ? (status === 'conectando' ? 'Conectando...' : 'Buscar sensor de pulso')
-                  : (status === 'escaneando' ? 'Buscando dispositivos...' : 'Buscar dispositivos')
+                  ? status === 'conectando'
+                    ? 'Conectando...'
+                    : 'Buscar sensor de pulso'
+                  : status === 'escaneando'
+                    ? 'Buscando dispositivos...'
+                    : 'Buscar dispositivos'
               }
               size="lg"
               style={styles.btn}
@@ -370,15 +442,23 @@ export default function GarminScreen() {
         {/* Dispositivos escaneados (solo nativo) */}
         {Platform.OS !== 'web' && scannedDevices.length > 0 && status !== 'conectado' && (
           <View style={styles.deviceSection}>
-            <Text style={[styles.deviceTitle, { color: colors.text }]}>Dispositivos encontrados</Text>
+            <Text style={[styles.deviceTitle, { color: colors.text }]}>
+              Dispositivos encontrados
+            </Text>
             {scannedDevices.map((device) => (
-              <TouchableOpacity key={device.id} onPress={() => connectToDeviceNative(device)} activeOpacity={0.7}>
+              <TouchableOpacity
+                key={device.id}
+                onPress={() => connectToDeviceNative(device)}
+                activeOpacity={0.7}
+              >
                 <Card style={styles.deviceCard}>
                   <View style={styles.deviceRow}>
                     <Ionicons name="heart-circle" size={28} color={colors.primary} />
                     <View style={{ flex: 1, marginLeft: 12 }}>
                       <Text style={[styles.deviceName, { color: colors.text }]}>{device.name}</Text>
-                      <Text style={[styles.deviceId, { color: colors.textMuted }]}>Señal: {device.rssi} dBm · Servicio HR (0x180D)</Text>
+                      <Text style={[styles.deviceId, { color: colors.textMuted }]}>
+                        Señal: {device.rssi} dBm · Servicio HR (0x180D)
+                      </Text>
                     </View>
                     <Ionicons name="chevron-forward" size={18} color={colors.textMuted} />
                   </View>
@@ -392,24 +472,34 @@ export default function GarminScreen() {
         <Card style={[styles.infoCard, { borderColor: colors.border }]}>
           <View style={styles.infoTitleRow}>
             <Ionicons name="information-circle-outline" size={20} color={colors.primary} />
-            <Text style={[styles.infoTitle, { color: colors.text }]}>Cómo conectar tu dispositivo</Text>
+            <Text style={[styles.infoTitle, { color: colors.text }]}>
+              Cómo conectar tu dispositivo
+            </Text>
           </View>
           {Platform.OS === 'web' ? (
             <Text style={[styles.infoText, { color: colors.textSecondary }]}>
-              <Text style={{ fontWeight: '700', color: colors.text }}>Desde iPhone (Bluefy):{'\n'}</Text>
+              <Text style={{ fontWeight: '700', color: colors.text }}>
+                Desde iPhone (Bluefy):{'\n'}
+              </Text>
               {'1. Instala la app Bluefy desde App Store (gratuita).\n'}
               {'2. Abre esta URL en Bluefy: tu URL de Vercel.\n'}
               {'3. En tu Garmin: Ajustes › Frecuencia cardíaca › Emitir FC → Activado.\n'}
               {'4. Pulsa "Buscar sensor de pulso" y selecciona tu dispositivo.\n\n'}
-              <Text style={{ fontWeight: '700', color: colors.text }}>Desde Chrome (escritorio):{'\n'}</Text>
+              <Text style={{ fontWeight: '700', color: colors.text }}>
+                Desde Chrome (escritorio):{'\n'}
+              </Text>
               {'1. Abre la web en Chrome 56+ (ya incluye Web Bluetooth).\n'}
               {'2. Activa la emisión de FC en tu dispositivo.\n'}
               {'3. Pulsa "Buscar sensor de pulso".\n\n'}
-              <Text style={{ fontStyle: 'italic', color: colors.textMuted }}>Safari nativo de iPhone NO soporta Web Bluetooth. Usa Bluefy.</Text>
+              <Text style={{ fontStyle: 'italic', color: colors.textMuted }}>
+                Safari nativo de iPhone NO soporta Web Bluetooth. Usa Bluefy.
+              </Text>
             </Text>
           ) : (
             <Text style={[styles.infoText, { color: colors.textSecondary }]}>
-              Cualquier reloj o banda que emita frecuencia cardíaca por BLE (Bluetooth Low Energy) es compatible: Garmin, Apple Watch, Polar, Wahoo, Fitbit, Samsung, Xiaomi y otros.{'\n\n'}
+              Cualquier reloj o banda que emita frecuencia cardíaca por BLE (Bluetooth Low Energy)
+              es compatible: Garmin, Apple Watch, Polar, Wahoo, Fitbit, Samsung, Xiaomi y otros.
+              {'\n\n'}
               <Text style={{ fontWeight: '700', color: colors.text }}>Pasos generales:{'\n'}</Text>
               {'1. Activa el Bluetooth en tu iPhone.\n'}
               {'2. En tu Garmin: Ajustes › Frecuencia cardíaca › Emitir FC.\n'}
@@ -438,16 +528,41 @@ const styles = StyleSheet.create({
   errorText: { fontSize: 13, marginTop: 8, lineHeight: 18 },
   hrCard: { marginBottom: Spacing.md, alignItems: 'center', paddingVertical: Spacing.lg },
   hrLabel: { fontSize: 12, fontWeight: '700', letterSpacing: 0.5, marginBottom: Spacing.xs },
-  hrBigContainer: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'center', marginVertical: 8 },
+  hrBigContainer: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    justifyContent: 'center',
+    marginVertical: 8,
+  },
   hrBig: { fontSize: 72, fontWeight: '800', fontVariant: ['tabular-nums'] },
   hrUnit: { fontSize: 20, fontWeight: '600', marginLeft: 8 },
-  hrStats: { flexDirection: 'row', justifyContent: 'space-around', width: '100%', marginTop: Spacing.md, marginBottom: Spacing.lg },
+  hrStats: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    width: '100%',
+    marginTop: Spacing.md,
+    marginBottom: Spacing.lg,
+  },
   hrStat: { alignItems: 'center' },
   hrStatNum: { fontSize: 22, fontWeight: '800' },
   hrStatLabel: { fontSize: 12, marginTop: 2 },
   zonesTitle: { fontSize: 11, fontWeight: '700', letterSpacing: 0.5, marginBottom: Spacing.sm },
-  zones: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, justifyContent: 'center', width: '100%' },
-  zone: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 8, borderRadius: BorderRadius.md, borderWidth: 1 },
+  zones: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+    justifyContent: 'center',
+    width: '100%',
+  },
+  zone: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: BorderRadius.md,
+    borderWidth: 1,
+  },
   zoneDot: { width: 8, height: 8, borderRadius: 4 },
   zoneLabel: { fontSize: 12, fontWeight: '600' },
   zoneTime: { fontSize: 12, fontWeight: '700' },

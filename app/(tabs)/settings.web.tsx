@@ -2,16 +2,8 @@
  * Versión web de settings.tsx — sin expo-file-system, expo-sharing, expo-document-picker.
  * Usa el <input type="file"> del DOM y el truco de <a download> para exportar/importar.
  */
-import React, { useState, useRef } from 'react';
-import {
-  View,
-  Text,
-  ScrollView,
-  TouchableOpacity,
-  StyleSheet,
-  Switch,
-  Platform,
-} from 'react-native';
+import React, { useRef } from 'react';
+import { View, Text, ScrollView, TouchableOpacity, StyleSheet, Switch } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
@@ -24,7 +16,13 @@ import { useBodyWeightStore } from '../../store/bodyWeightStore';
 import { useRoutineStore } from '../../store/routineStore';
 import { Card } from '../../components/ui/Card';
 import { Spacing, BorderRadius } from '../../constants/theme';
-import { clearAllData, insertWorkout, insertExercise, insertRoutine, insertBodyWeightEntry } from '../../lib/database';
+import {
+  clearAllData,
+  insertWorkout,
+  insertExercise,
+  insertRoutine,
+  insertBodyWeightEntry,
+} from '../../lib/database';
 
 export default function SettingsScreen() {
   const { colors } = useTheme();
@@ -36,7 +34,6 @@ export default function SettingsScreen() {
   const { routines, loadRoutines } = useRoutineStore();
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
-  const [appleHealthEnabled] = useState(false);
 
   // ——— EXPORT via <a download> ———
   const exportDataJSON = () => {
@@ -86,8 +83,12 @@ export default function SettingsScreen() {
       if (Array.isArray(data.workouts)) for (const w of data.workouts) await insertWorkout(w);
       if (Array.isArray(data.exercises)) for (const ex of data.exercises) await insertExercise(ex);
       if (Array.isArray(data.routines)) for (const r of data.routines) await insertRoutine(r);
-      if (Array.isArray(data.weightEntries)) for (const b of data.weightEntries) await insertBodyWeightEntry(b);
-      await loadWorkouts(); await loadExercises(); await loadRoutines(); await loadEntries();
+      if (Array.isArray(data.weightEntries))
+        for (const b of data.weightEntries) await insertBodyWeightEntry(b);
+      await loadWorkouts();
+      await loadExercises();
+      await loadRoutines();
+      await loadEntries();
       showAlert('Restauración completada', 'Se importaron correctamente los datos.');
     } catch (e: any) {
       showAlert('Error al importar', e.message || 'No se pudo leer el archivo JSON.');
@@ -105,7 +106,10 @@ export default function SettingsScreen() {
           style: 'destructive',
           onPress: async () => {
             await clearAllData();
-            await loadWorkouts(); await loadExercises(); await loadRoutines(); await loadEntries();
+            await loadWorkouts();
+            await loadExercises();
+            await loadRoutines();
+            await loadEntries();
             showAlert('Completado', 'Todos los datos han sido restablecidos.');
           },
         },
@@ -125,24 +129,48 @@ export default function SettingsScreen() {
           onChange={handleFileSelected}
         />
       )}
-      <ScrollView contentContainerStyle={[styles.scroll, containerStyle, { paddingHorizontal: horizontalPadding }]}>
+      <ScrollView
+        contentContainerStyle={[
+          styles.scroll,
+          containerStyle,
+          { paddingHorizontal: horizontalPadding },
+        ]}
+      >
         <View style={styles.topHeader}>
           <Text style={[styles.title, { color: colors.text }]}>Ajustes</Text>
-          <Text style={[styles.subtitle, { color: colors.textMuted }]}>Configuración y privacidad local</Text>
+          <Text style={[styles.subtitle, { color: colors.textMuted }]}>
+            Configuración y privacidad local
+          </Text>
         </View>
 
         <Text style={[styles.sectionTitle, { color: colors.textMuted }]}>PREFERENCIAS</Text>
         <Card style={styles.card}>
           <View style={styles.optionRow}>
-            <Text style={[styles.optionLabel, { color: colors.textSecondary }]}>Unidad de peso</Text>
+            <Text style={[styles.optionLabel, { color: colors.textSecondary }]}>
+              Unidad de peso
+            </Text>
             <View style={styles.optionButtons}>
               {(['kg', 'lb'] as const).map((u) => (
                 <TouchableOpacity
                   key={u}
                   onPress={() => updateSetting('weightUnit', u)}
-                  style={[styles.optionBtn, { backgroundColor: settings.weightUnit === u ? colors.primary : colors.surfaceElevated, borderColor: settings.weightUnit === u ? colors.primary : colors.border }]}
+                  style={[
+                    styles.optionBtn,
+                    {
+                      backgroundColor:
+                        settings.weightUnit === u ? colors.primary : colors.surfaceElevated,
+                      borderColor: settings.weightUnit === u ? colors.primary : colors.border,
+                    },
+                  ]}
                 >
-                  <Text style={[styles.optionBtnText, { color: settings.weightUnit === u ? '#fff' : colors.text }]}>{u}</Text>
+                  <Text
+                    style={[
+                      styles.optionBtnText,
+                      { color: settings.weightUnit === u ? '#fff' : colors.text },
+                    ]}
+                  >
+                    {u}
+                  </Text>
                 </TouchableOpacity>
               ))}
             </View>
@@ -153,13 +181,31 @@ export default function SettingsScreen() {
           <View style={styles.optionRow}>
             <Text style={[styles.optionLabel, { color: colors.textSecondary }]}>Tema visual</Text>
             <View style={styles.optionButtons}>
-              {[{ key: 'dark', label: 'Oscuro' }, { key: 'light', label: 'Claro' }, { key: 'system', label: 'Sistema' }].map((t) => (
+              {[
+                { key: 'dark', label: 'Oscuro' },
+                { key: 'light', label: 'Claro' },
+                { key: 'system', label: 'Sistema' },
+              ].map((t) => (
                 <TouchableOpacity
                   key={t.key}
                   onPress={() => updateSetting('theme', t.key as any)}
-                  style={[styles.optionBtn, { backgroundColor: settings.theme === t.key ? colors.primary : colors.surfaceElevated, borderColor: settings.theme === t.key ? colors.primary : colors.border }]}
+                  style={[
+                    styles.optionBtn,
+                    {
+                      backgroundColor:
+                        settings.theme === t.key ? colors.primary : colors.surfaceElevated,
+                      borderColor: settings.theme === t.key ? colors.primary : colors.border,
+                    },
+                  ]}
                 >
-                  <Text style={[styles.optionBtnText, { color: settings.theme === t.key ? '#fff' : colors.text }]}>{t.label}</Text>
+                  <Text
+                    style={[
+                      styles.optionBtnText,
+                      { color: settings.theme === t.key ? '#fff' : colors.text },
+                    ]}
+                  >
+                    {t.label}
+                  </Text>
                 </TouchableOpacity>
               ))}
             </View>
@@ -168,13 +214,31 @@ export default function SettingsScreen() {
           <View style={[styles.separator, { backgroundColor: colors.border }]} />
 
           <View style={styles.optionRow}>
-            <Text style={[styles.optionLabel, { color: colors.textSecondary }]}>Objetivo de entrenos / semana</Text>
+            <Text style={[styles.optionLabel, { color: colors.textSecondary }]}>
+              Objetivo de entrenos / semana
+            </Text>
             <View style={styles.optionButtons}>
               {[2, 3, 4, 5, 6].map((n) => (
-                <TouchableOpacity key={n} onPress={() => updateSetting('weeklyGoal', n)}
-                  style={[styles.optionBtn, { backgroundColor: settings.weeklyGoal === n ? colors.primary : colors.surfaceElevated, borderColor: settings.weeklyGoal === n ? colors.primary : colors.border }]}
+                <TouchableOpacity
+                  key={n}
+                  onPress={() => updateSetting('weeklyGoal', n)}
+                  style={[
+                    styles.optionBtn,
+                    {
+                      backgroundColor:
+                        settings.weeklyGoal === n ? colors.primary : colors.surfaceElevated,
+                      borderColor: settings.weeklyGoal === n ? colors.primary : colors.border,
+                    },
+                  ]}
                 >
-                  <Text style={[styles.optionBtnText, { color: settings.weeklyGoal === n ? '#fff' : colors.text }]}>{n}</Text>
+                  <Text
+                    style={[
+                      styles.optionBtnText,
+                      { color: settings.weeklyGoal === n ? '#fff' : colors.text },
+                    ]}
+                  >
+                    {n}
+                  </Text>
                 </TouchableOpacity>
               ))}
             </View>
@@ -183,13 +247,31 @@ export default function SettingsScreen() {
           <View style={[styles.separator, { backgroundColor: colors.border }]} />
 
           <View style={styles.optionRow}>
-            <Text style={[styles.optionLabel, { color: colors.textSecondary }]}>Descanso predeterminado</Text>
+            <Text style={[styles.optionLabel, { color: colors.textSecondary }]}>
+              Descanso predeterminado
+            </Text>
             <View style={styles.optionButtons}>
               {[30, 45, 60, 90, 120, 180].map((s) => (
-                <TouchableOpacity key={s} onPress={() => updateSetting('restTimerDefault', s)}
-                  style={[styles.optionBtn, { backgroundColor: settings.restTimerDefault === s ? colors.primary : colors.surfaceElevated, borderColor: settings.restTimerDefault === s ? colors.primary : colors.border }]}
+                <TouchableOpacity
+                  key={s}
+                  onPress={() => updateSetting('restTimerDefault', s)}
+                  style={[
+                    styles.optionBtn,
+                    {
+                      backgroundColor:
+                        settings.restTimerDefault === s ? colors.primary : colors.surfaceElevated,
+                      borderColor: settings.restTimerDefault === s ? colors.primary : colors.border,
+                    },
+                  ]}
                 >
-                  <Text style={[styles.optionBtnText, { color: settings.restTimerDefault === s ? '#fff' : colors.text }]}>{s}s</Text>
+                  <Text
+                    style={[
+                      styles.optionBtnText,
+                      { color: settings.restTimerDefault === s ? '#fff' : colors.text },
+                    ]}
+                  >
+                    {s}s
+                  </Text>
                 </TouchableOpacity>
               ))}
             </View>
@@ -199,32 +281,54 @@ export default function SettingsScreen() {
 
           <View style={styles.switchRow}>
             <View style={{ flex: 1, marginRight: 12 }}>
-              <Text style={[styles.switchTitle, { color: colors.text }]}>Cronómetro automático</Text>
-              <Text style={[styles.switchDesc, { color: colors.textMuted }]}>Inicia la cuenta atrás sola nada más confirmar una serie</Text>
+              <Text style={[styles.switchTitle, { color: colors.text }]}>
+                Cronómetro automático
+              </Text>
+              <Text style={[styles.switchDesc, { color: colors.textMuted }]}>
+                Inicia la cuenta atrás sola nada más confirmar una serie
+              </Text>
             </View>
-            <Switch value={settings.autoRestTimer} onValueChange={(val) => updateSetting('autoRestTimer', val)}
-              trackColor={{ false: colors.surfaceElevated, true: colors.primary }} thumbColor="#fff" />
+            <Switch
+              value={settings.autoRestTimer}
+              onValueChange={(val) => updateSetting('autoRestTimer', val)}
+              trackColor={{ false: colors.surfaceElevated, true: colors.primary }}
+              thumbColor="#fff"
+            />
           </View>
 
           <View style={[styles.separator, { backgroundColor: colors.border }]} />
 
           <View style={styles.switchRow}>
             <View style={{ flex: 1, marginRight: 12 }}>
-              <Text style={[styles.switchTitle, { color: colors.text }]}>Aviso sonoro al terminar</Text>
-              <Text style={[styles.switchDesc, { color: colors.textMuted }]}>Desactivado para descanso 100% silencioso</Text>
+              <Text style={[styles.switchTitle, { color: colors.text }]}>
+                Aviso sonoro al terminar
+              </Text>
+              <Text style={[styles.switchDesc, { color: colors.textMuted }]}>
+                Desactivado para descanso 100% silencioso
+              </Text>
             </View>
-            <Switch value={settings.restTimerSound} onValueChange={(val) => updateSetting('restTimerSound', val)}
-              trackColor={{ false: colors.surfaceElevated, true: colors.primary }} thumbColor="#fff" />
+            <Switch
+              value={settings.restTimerSound}
+              onValueChange={(val) => updateSetting('restTimerSound', val)}
+              trackColor={{ false: colors.surfaceElevated, true: colors.primary }}
+              thumbColor="#fff"
+            />
           </View>
         </Card>
 
-        <Text style={[styles.sectionTitle, { color: colors.textMuted }]}>DATOS LOCALES Y PRIVACIDAD</Text>
+        <Text style={[styles.sectionTitle, { color: colors.textMuted }]}>
+          DATOS LOCALES Y PRIVACIDAD
+        </Text>
         <Card style={styles.card}>
           <TouchableOpacity style={styles.actionRow} onPress={exportDataJSON}>
             <Ionicons name="download-outline" size={22} color={colors.primary} />
             <View style={{ flex: 1, marginLeft: 12 }}>
-              <Text style={[styles.actionTitle, { color: colors.text }]}>Exportar datos (JSON)</Text>
-              <Text style={[styles.actionDesc, { color: colors.textMuted }]}>Descarga una copia de seguridad de todos tus entrenamientos</Text>
+              <Text style={[styles.actionTitle, { color: colors.text }]}>
+                Exportar datos (JSON)
+              </Text>
+              <Text style={[styles.actionDesc, { color: colors.textMuted }]}>
+                Descarga una copia de seguridad de todos tus entrenamientos
+              </Text>
             </View>
             <Ionicons name="chevron-forward" size={18} color={colors.textMuted} />
           </TouchableOpacity>
@@ -234,8 +338,12 @@ export default function SettingsScreen() {
           <TouchableOpacity style={styles.actionRow} onPress={importDataJSON}>
             <Ionicons name="cloud-upload-outline" size={22} color={colors.secondary} />
             <View style={{ flex: 1, marginLeft: 12 }}>
-              <Text style={[styles.actionTitle, { color: colors.text }]}>Importar datos (JSON)</Text>
-              <Text style={[styles.actionDesc, { color: colors.textMuted }]}>Restaura entrenamientos y rutinas desde un archivo anterior</Text>
+              <Text style={[styles.actionTitle, { color: colors.text }]}>
+                Importar datos (JSON)
+              </Text>
+              <Text style={[styles.actionDesc, { color: colors.textMuted }]}>
+                Restaura entrenamientos y rutinas desde un archivo anterior
+              </Text>
             </View>
             <Ionicons name="chevron-forward" size={18} color={colors.textMuted} />
           </TouchableOpacity>
@@ -245,14 +353,20 @@ export default function SettingsScreen() {
           <TouchableOpacity style={styles.actionRow} onPress={handleClearData}>
             <Ionicons name="trash-outline" size={22} color={colors.error} />
             <View style={{ flex: 1, marginLeft: 12 }}>
-              <Text style={[styles.actionTitle, { color: colors.error }]}>Borrar todos los datos</Text>
-              <Text style={[styles.actionDesc, { color: colors.textMuted }]}>Elimina permanentemente todos los datos de StrongSet de este dispositivo</Text>
+              <Text style={[styles.actionTitle, { color: colors.error }]}>
+                Borrar todos los datos
+              </Text>
+              <Text style={[styles.actionDesc, { color: colors.textMuted }]}>
+                Elimina permanentemente todos los datos de StrongSet de este dispositivo
+              </Text>
             </View>
             <Ionicons name="chevron-forward" size={18} color={colors.textMuted} />
           </TouchableOpacity>
         </Card>
 
-        <Text style={[styles.sectionTitle, { color: colors.textMuted }]}>RESUMEN DE BASE DE DATOS</Text>
+        <Text style={[styles.sectionTitle, { color: colors.textMuted }]}>
+          RESUMEN DE BASE DE DATOS
+        </Text>
         <Card style={styles.card}>
           <View style={styles.infoGrid}>
             <View style={styles.infoItem}>
@@ -271,8 +385,12 @@ export default function SettingsScreen() {
         </Card>
 
         <View style={styles.footer}>
-          <Text style={[styles.footerText, { color: colors.textMuted }]}>StrongSet v1.0.0 · Web</Text>
-          <Text style={[styles.footerSub, { color: colors.textMuted }]}>100% Offline · Sin anuncios · Sin registros · Privacidad total</Text>
+          <Text style={[styles.footerText, { color: colors.textMuted }]}>
+            StrongSet v1.0.0 · Web
+          </Text>
+          <Text style={[styles.footerSub, { color: colors.textMuted }]}>
+            100% Offline · Sin anuncios · Sin registros · Privacidad total
+          </Text>
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -285,15 +403,31 @@ const styles = StyleSheet.create({
   topHeader: { marginBottom: Spacing.md },
   title: { fontSize: 26, fontWeight: '800' },
   subtitle: { fontSize: 13, marginTop: 2 },
-  sectionTitle: { fontSize: 12, fontWeight: '700', letterSpacing: 0.5, marginBottom: Spacing.sm, marginTop: Spacing.md },
+  sectionTitle: {
+    fontSize: 12,
+    fontWeight: '700',
+    letterSpacing: 0.5,
+    marginBottom: Spacing.sm,
+    marginTop: Spacing.md,
+  },
   card: { marginBottom: Spacing.md },
   optionRow: { paddingVertical: Spacing.xs },
   optionLabel: { fontSize: 14, marginBottom: Spacing.sm, fontWeight: '600' },
   optionButtons: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  optionBtn: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: BorderRadius.md, borderWidth: 1 },
+  optionBtn: {
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: BorderRadius.md,
+    borderWidth: 1,
+  },
   optionBtnText: { fontSize: 13, fontWeight: '600' },
   separator: { height: 1, marginVertical: 8 },
-  switchRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 10 },
+  switchRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: 10,
+  },
   switchTitle: { fontSize: 14, fontWeight: '600' },
   switchDesc: { fontSize: 12, marginTop: 2, lineHeight: 16 },
   actionRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 10 },

@@ -6,7 +6,6 @@ export function useTheme(): { colors: ColorScheme; isDark: boolean } {
   const { settings } = useSettingsStore();
   const systemScheme = useColorScheme();
   const isDark =
-    settings.theme === 'dark' ||
-    (settings.theme === 'system' && systemScheme === 'dark');
+    settings.theme === 'dark' || (settings.theme === 'system' && systemScheme === 'dark');
   return { colors: isDark ? Colors.dark : Colors.light, isDark };
 }

@@ -37,22 +37,32 @@ export default function ExerciseDetailScreen() {
   }
 
   // Historial de series en este ejercicio
-  const history = workouts.flatMap((w) =>
-    w.exercises
-      .filter((ex) => ex.exerciseId === id)
-      .flatMap((ex) =>
-        ex.sets
-          .filter((s) => s.isCompleted)
-          .map((s) => ({ date: w.date, weight: s.weight, reps: s.reps, volume: s.weight * s.reps }))
-      )
-  ).slice(0, 20);
+  const history = workouts
+    .flatMap((w) =>
+      w.exercises
+        .filter((ex) => ex.exerciseId === id)
+        .flatMap((ex) =>
+          ex.sets
+            .filter((s) => s.isCompleted)
+            .map((s) => ({
+              date: w.date,
+              weight: s.weight,
+              reps: s.reps,
+              volume: s.weight * s.reps,
+            }))
+        )
+    )
+    .slice(0, 20);
 
   const maxWeight = history.length > 0 ? Math.max(...history.map((h) => h.weight)) : 0;
   const maxReps = history.length > 0 ? Math.max(...history.map((h) => h.reps)) : 0;
 
   const handleDelete = () => {
     if (!exercise.isCustom) {
-      showAlert('Aviso', 'Solo se pueden eliminar los ejercicios personalizados creados por el usuario.');
+      showAlert(
+        'Aviso',
+        'Solo se pueden eliminar los ejercicios personalizados creados por el usuario.'
+      );
       return;
     }
     showAlert('Eliminar ejercicio', '¿Estás seguro de que deseas eliminar este ejercicio?', [
@@ -70,13 +80,28 @@ export default function ExerciseDetailScreen() {
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]} edges={['top']}>
-      <View style={[styles.header, containerStyle, { borderBottomColor: colors.border, paddingHorizontal: horizontalPadding }]}>
-        <TouchableOpacity onPress={() => router.back()} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
+      <View
+        style={[
+          styles.header,
+          containerStyle,
+          { borderBottomColor: colors.border, paddingHorizontal: horizontalPadding },
+        ]}
+      >
+        <TouchableOpacity
+          onPress={() => router.back()}
+          hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+        >
           <Ionicons name="chevron-back" size={28} color={colors.primary} />
         </TouchableOpacity>
-        <Text style={[styles.headerTitle, { color: colors.text }]} numberOfLines={1}>Detalle de Ejercicio</Text>
+        <Text style={[styles.headerTitle, { color: colors.text }]} numberOfLines={1}>
+          Detalle de Ejercicio
+        </Text>
         <View style={styles.headerActions}>
-          <TouchableOpacity onPress={() => toggleFavorite(id)} style={styles.iconBtn} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
+          <TouchableOpacity
+            onPress={() => toggleFavorite(id)}
+            style={styles.iconBtn}
+            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+          >
             <Ionicons
               name={exercise.isFavorite ? 'heart' : 'heart-outline'}
               size={24}
@@ -84,14 +109,24 @@ export default function ExerciseDetailScreen() {
             />
           </TouchableOpacity>
           {exercise.isCustom && (
-            <TouchableOpacity onPress={handleDelete} style={styles.iconBtn} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
+            <TouchableOpacity
+              onPress={handleDelete}
+              style={styles.iconBtn}
+              hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+            >
               <Ionicons name="trash-outline" size={22} color={colors.error} />
             </TouchableOpacity>
           )}
         </View>
       </View>
 
-      <ScrollView contentContainerStyle={[styles.scroll, containerStyle, { paddingHorizontal: horizontalPadding }]}>
+      <ScrollView
+        contentContainerStyle={[
+          styles.scroll,
+          containerStyle,
+          { paddingHorizontal: horizontalPadding },
+        ]}
+      >
         {/* Cabecera principal */}
         <View style={styles.mainInfo}>
           <MuscleSilhouette
@@ -101,18 +136,42 @@ export default function ExerciseDetailScreen() {
           />
           <Text style={[styles.name, { color: colors.text }]}>{exercise.name}</Text>
           <View style={styles.badges}>
-            <View style={[styles.badge, { backgroundColor: (DIFFICULTY_COLORS[exercise.difficulty] || colors.primary) + '25', borderColor: DIFFICULTY_COLORS[exercise.difficulty] || colors.primary }]}>
-              <Text style={[styles.badgeText, { color: DIFFICULTY_COLORS[exercise.difficulty] || colors.primary }]}>
+            <View
+              style={[
+                styles.badge,
+                {
+                  backgroundColor:
+                    (DIFFICULTY_COLORS[exercise.difficulty] || colors.primary) + '25',
+                  borderColor: DIFFICULTY_COLORS[exercise.difficulty] || colors.primary,
+                },
+              ]}
+            >
+              <Text
+                style={[
+                  styles.badgeText,
+                  { color: DIFFICULTY_COLORS[exercise.difficulty] || colors.primary },
+                ]}
+              >
                 {DIFFICULTY_LABELS[exercise.difficulty] || exercise.difficulty}
               </Text>
             </View>
-            <View style={[styles.badge, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+            <View
+              style={[
+                styles.badge,
+                { backgroundColor: colors.surface, borderColor: colors.border },
+              ]}
+            >
               <Text style={[styles.badgeText, { color: colors.textSecondary }]}>
                 {EQUIPMENT_LABELS[exercise.equipment] || exercise.equipment}
               </Text>
             </View>
             {exercise.isCustom && (
-              <View style={[styles.badge, { backgroundColor: colors.primary + '20', borderColor: colors.primary }]}>
+              <View
+                style={[
+                  styles.badge,
+                  { backgroundColor: colors.primary + '20', borderColor: colors.primary },
+                ]}
+              >
                 <Text style={[styles.badgeText, { color: colors.primary }]}>Personalizado</Text>
               </View>
             )}
@@ -133,11 +192,23 @@ export default function ExerciseDetailScreen() {
           <View style={styles.muscleList}>
             {exercise.muscleInvolvement.map((inv) => (
               <View key={inv.muscle} style={styles.muscleRow}>
-                <Text style={[styles.muscleName, { color: colors.text }]}>{MUSCLE_LABELS[inv.muscle] || inv.muscle}</Text>
+                <Text style={[styles.muscleName, { color: colors.text }]}>
+                  {MUSCLE_LABELS[inv.muscle] || inv.muscle}
+                </Text>
                 <View style={[styles.muscleBarBg, { backgroundColor: colors.border }]}>
-                  <View style={[styles.muscleBarFill, { width: `${inv.percentage}%`, backgroundColor: MUSCLE_COLORS[inv.muscle] || colors.primary }]} />
+                  <View
+                    style={[
+                      styles.muscleBarFill,
+                      {
+                        width: `${inv.percentage}%`,
+                        backgroundColor: MUSCLE_COLORS[inv.muscle] || colors.primary,
+                      },
+                    ]}
+                  />
                 </View>
-                <Text style={[styles.musclePercent, { color: colors.textSecondary }]}>{inv.percentage}%</Text>
+                <Text style={[styles.musclePercent, { color: colors.textSecondary }]}>
+                  {inv.percentage}%
+                </Text>
               </View>
             ))}
           </View>
@@ -146,7 +217,9 @@ export default function ExerciseDetailScreen() {
         {/* Descripción e instrucciones */}
         <Card style={styles.card}>
           <Text style={[styles.cardTitle, { color: colors.text }]}>Técnica y Ejecución</Text>
-          <Text style={[styles.description, { color: colors.textSecondary }]}>{exercise.description}</Text>
+          <Text style={[styles.description, { color: colors.textSecondary }]}>
+            {exercise.description}
+          </Text>
         </Card>
 
         {/* Mejores marcas en la app */}
@@ -154,16 +227,22 @@ export default function ExerciseDetailScreen() {
           <Text style={[styles.cardTitle, { color: colors.text }]}>Tus Récords Personales</Text>
           <View style={styles.records}>
             <View style={styles.record}>
-              <Text style={[styles.recordNum, { color: colors.primary }]}>{maxWeight > 0 ? `${maxWeight} kg` : '--'}</Text>
+              <Text style={[styles.recordNum, { color: colors.primary }]}>
+                {maxWeight > 0 ? `${maxWeight} kg` : '--'}
+              </Text>
               <Text style={[styles.recordLabel, { color: colors.textMuted }]}>Peso Máximo</Text>
             </View>
             <View style={styles.record}>
-              <Text style={[styles.recordNum, { color: colors.secondary }]}>{maxReps > 0 ? maxReps : '--'}</Text>
+              <Text style={[styles.recordNum, { color: colors.secondary }]}>
+                {maxReps > 0 ? maxReps : '--'}
+              </Text>
               <Text style={[styles.recordLabel, { color: colors.textMuted }]}>Máx Reps</Text>
             </View>
             <View style={styles.record}>
               <Text style={[styles.recordNum, { color: colors.accent }]}>{history.length}</Text>
-              <Text style={[styles.recordLabel, { color: colors.textMuted }]}>Series Registradas</Text>
+              <Text style={[styles.recordLabel, { color: colors.textMuted }]}>
+                Series Registradas
+              </Text>
             </View>
           </View>
         </Card>
@@ -175,7 +254,14 @@ export default function ExerciseDetailScreen() {
 const styles = StyleSheet.create({
   safe: { flex: 1 },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: Spacing.md, paddingVertical: 12, borderBottomWidth: 1 },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: Spacing.md,
+    paddingVertical: 12,
+    borderBottomWidth: 1,
+  },
   headerTitle: { fontSize: 17, fontWeight: '700' },
   headerActions: { flexDirection: 'row', alignItems: 'center' },
   iconBtn: { padding: 4, marginLeft: 12 },

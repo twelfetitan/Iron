@@ -75,11 +75,19 @@ export default function WeightScreen() {
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]} edges={['top']}>
-      <ScrollView contentContainerStyle={[styles.scroll, containerStyle, { paddingHorizontal: horizontalPadding }]}>
+      <ScrollView
+        contentContainerStyle={[
+          styles.scroll,
+          containerStyle,
+          { paddingHorizontal: horizontalPadding },
+        ]}
+      >
         <View style={styles.topHeader}>
           <View style={{ flex: 1, minWidth: 0, marginRight: 12 }}>
             <Text style={[styles.title, { color: colors.text }]}>Peso Corporal</Text>
-            <Text style={[styles.subtitle, { color: colors.textMuted }]}>Control de evolución y peso objetivo</Text>
+            <Text style={[styles.subtitle, { color: colors.textMuted }]}>
+              Control de evolución y peso objetivo
+            </Text>
           </View>
           <TouchableOpacity
             onPress={() => setShowAdd(true)}
@@ -92,23 +100,40 @@ export default function WeightScreen() {
         {/* Resumen principal */}
         {latestWeight && (
           <Card style={styles.card}>
-            <Text style={[styles.currentLabel, { color: colors.textSecondary }]}>Último registro</Text>
-            <Text style={[styles.currentWeight, { color: colors.text }]}>{latestWeight} <Text style={{ fontSize: 24 }}>kg</Text></Text>
+            <Text style={[styles.currentLabel, { color: colors.textSecondary }]}>
+              Último registro
+            </Text>
+            <Text style={[styles.currentWeight, { color: colors.text }]}>
+              {latestWeight} <Text style={{ fontSize: 24 }}>kg</Text>
+            </Text>
             <View style={styles.diffs}>
               {diff !== null && (
                 <View style={styles.diffItem}>
-                  <Text style={[styles.diffValue, { color: diff <= 0 ? colors.success : colors.error }]}>
-                    {diff > 0 ? '+' : ''}{diff.toFixed(1)} kg
+                  <Text
+                    style={[styles.diffValue, { color: diff <= 0 ? colors.success : colors.error }]}
+                  >
+                    {diff > 0 ? '+' : ''}
+                    {diff.toFixed(1)} kg
                   </Text>
-                  <Text style={[styles.diffLabel, { color: colors.textMuted }]}>vs primer registro</Text>
+                  <Text style={[styles.diffLabel, { color: colors.textMuted }]}>
+                    vs primer registro
+                  </Text>
                 </View>
               )}
               {goalDiff !== null && weightGoal && (
                 <View style={styles.diffItem}>
-                  <Text style={[styles.diffValue, { color: Math.abs(goalDiff) < 1 ? colors.success : colors.warning }]}>
-                    {goalDiff > 0 ? '+' : ''}{goalDiff.toFixed(1)} kg
+                  <Text
+                    style={[
+                      styles.diffValue,
+                      { color: Math.abs(goalDiff) < 1 ? colors.success : colors.warning },
+                    ]}
+                  >
+                    {goalDiff > 0 ? '+' : ''}
+                    {goalDiff.toFixed(1)} kg
                   </Text>
-                  <Text style={[styles.diffLabel, { color: colors.textMuted }]}>vs objetivo ({weightGoal} kg)</Text>
+                  <Text style={[styles.diffLabel, { color: colors.textMuted }]}>
+                    vs objetivo ({weightGoal} kg)
+                  </Text>
                 </View>
               )}
             </View>
@@ -167,7 +192,9 @@ export default function WeightScreen() {
                   {last30[0] ? format(new Date(last30[0].date), 'd MMM', { locale: es }) : ''}
                 </Text>
                 <Text style={[styles.graphLabel, { color: colors.textMuted }]}>
-                  {last30[last30.length - 1] ? format(new Date(last30[last30.length - 1].date), 'd MMM', { locale: es }) : ''}
+                  {last30[last30.length - 1]
+                    ? format(new Date(last30[last30.length - 1].date), 'd MMM', { locale: es })
+                    : ''}
                 </Text>
               </View>
             </View>
@@ -179,7 +206,10 @@ export default function WeightScreen() {
           <Text style={[styles.goalTitle, { color: colors.text }]}>Fijar peso objetivo</Text>
           <View style={styles.goalRow}>
             <TextInput
-              style={[styles.goalInput, { color: colors.text, borderColor: colors.border, backgroundColor: colors.surface }]}
+              style={[
+                styles.goalInput,
+                { color: colors.text, borderColor: colors.border, backgroundColor: colors.surface },
+              ]}
               value={goalInput}
               onChangeText={setGoalInput}
               placeholder="Ej: 75.0"
@@ -187,7 +217,12 @@ export default function WeightScreen() {
               keyboardType="decimal-pad"
             />
             <Text style={[styles.goalUnit, { color: colors.textSecondary }]}>kg</Text>
-            <Button onPress={handleSetGoal} title="Fijar" size="sm" style={{ marginLeft: 'auto' }} />
+            <Button
+              onPress={handleSetGoal}
+              title="Fijar"
+              size="sm"
+              style={{ marginLeft: 'auto' }}
+            />
           </View>
         </Card>
 
@@ -201,12 +236,17 @@ export default function WeightScreen() {
                   {format(new Date(entry.date), "EEEE, d 'de' MMMM", { locale: es })}
                 </Text>
                 {entry.notes ? (
-                  <Text style={[styles.entryNotes, { color: colors.textSecondary }]}>{entry.notes}</Text>
+                  <Text style={[styles.entryNotes, { color: colors.textSecondary }]}>
+                    {entry.notes}
+                  </Text>
                 ) : null}
               </View>
               <View style={styles.entryRight}>
                 <Text style={[styles.entryWeight, { color: colors.text }]}>{entry.weight} kg</Text>
-                <TouchableOpacity onPress={() => deleteEntry(entry.id)} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
+                <TouchableOpacity
+                  onPress={() => deleteEntry(entry.id)}
+                  hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                >
                   <Ionicons name="trash-outline" size={18} color={colors.error} />
                 </TouchableOpacity>
               </View>
@@ -232,7 +272,10 @@ export default function WeightScreen() {
             <Text style={[styles.modalTitle, { color: colors.text }]}>Registrar peso</Text>
             <View style={styles.modalInputRow}>
               <TextInput
-                style={[styles.modalInput, { color: colors.text, borderBottomColor: colors.primary }]}
+                style={[
+                  styles.modalInput,
+                  { color: colors.text, borderBottomColor: colors.primary },
+                ]}
                 value={weightInput}
                 onChangeText={setWeightInput}
                 placeholder="0.0"
@@ -251,7 +294,12 @@ export default function WeightScreen() {
               multiline
             />
             <View style={styles.modalButtons}>
-              <Button onPress={() => setShowAdd(false)} title="Cancelar" variant="ghost" style={{ flex: 1 }} />
+              <Button
+                onPress={() => setShowAdd(false)}
+                title="Cancelar"
+                variant="ghost"
+                style={{ flex: 1 }}
+              />
               <Button onPress={handleAddEntry} title="Guardar peso" style={{ flex: 1 }} />
             </View>
           </View>
@@ -264,10 +312,21 @@ export default function WeightScreen() {
 const styles = StyleSheet.create({
   safe: { flex: 1 },
   scroll: { padding: Spacing.md, paddingBottom: 90 },
-  topHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: Spacing.md },
+  topHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: Spacing.md,
+  },
   title: { fontSize: 26, fontWeight: '800' },
   subtitle: { fontSize: 13, marginTop: 2 },
-  addBtn: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
+  addBtn: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   card: { marginBottom: Spacing.md },
   currentLabel: { fontSize: 13, marginBottom: 4, fontWeight: '500' },
   currentWeight: { fontSize: 44, fontWeight: '800' },
@@ -277,11 +336,25 @@ const styles = StyleSheet.create({
   diffLabel: { fontSize: 12 },
   graphTitle: { fontSize: 13, marginBottom: Spacing.sm, fontWeight: '600' },
   graph: { alignItems: 'center' },
-  graphLabels: { flexDirection: 'row', justifyContent: 'space-between', width: '100%', marginTop: 6 },
+  graphLabels: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    width: '100%',
+    marginTop: 6,
+  },
   graphLabel: { fontSize: 11 },
   goalTitle: { fontSize: 15, fontWeight: '700', marginBottom: Spacing.sm },
   goalRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 8 },
-  goalInput: { width: 100, minWidth: 0, borderWidth: 1, borderRadius: BorderRadius.sm, paddingHorizontal: 12, paddingVertical: 8, fontSize: 16, fontWeight: '600' },
+  goalInput: {
+    width: 100,
+    minWidth: 0,
+    borderWidth: 1,
+    borderRadius: BorderRadius.sm,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    fontSize: 16,
+    fontWeight: '600',
+  },
   goalUnit: { fontSize: 16, marginLeft: 8 },
   histTitle: { fontSize: 16, fontWeight: '700', marginBottom: Spacing.sm },
   entryCard: { marginBottom: Spacing.sm },
@@ -297,9 +370,28 @@ const styles = StyleSheet.create({
   modalOverlay: { flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(0,0,0,0.6)' },
   modalSheet: { borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: Spacing.xl },
   modalTitle: { fontSize: 20, fontWeight: '800', marginBottom: Spacing.lg, textAlign: 'center' },
-  modalInputRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', marginBottom: Spacing.md },
-  modalInput: { width: 140, fontSize: 36, fontWeight: '800', borderBottomWidth: 2, paddingBottom: 6, textAlign: 'center' },
+  modalInputRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: Spacing.md,
+  },
+  modalInput: {
+    width: 140,
+    fontSize: 36,
+    fontWeight: '800',
+    borderBottomWidth: 2,
+    paddingBottom: 6,
+    textAlign: 'center',
+  },
   modalUnit: { fontSize: 24, marginLeft: 8, fontWeight: '600' },
-  modalNotes: { borderWidth: 1, borderRadius: BorderRadius.md, padding: Spacing.sm, minHeight: 60, marginBottom: Spacing.md, fontSize: 14 },
+  modalNotes: {
+    borderWidth: 1,
+    borderRadius: BorderRadius.md,
+    padding: Spacing.sm,
+    minHeight: 60,
+    marginBottom: Spacing.md,
+    fontSize: 14,
+  },
   modalButtons: { flexDirection: 'row', gap: Spacing.sm },
 });
