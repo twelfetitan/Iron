@@ -11,6 +11,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
+import { useResponsive } from '../../hooks/useResponsive';
 import { useWorkoutStore } from '../../store/workoutStore';
 import { useBodyWeightStore } from '../../store/bodyWeightStore';
 import { useBluetoothStore } from '../../store/bluetoothStore';
@@ -24,6 +25,7 @@ import { es } from 'date-fns/locale';
 
 export default function HomeScreen() {
   const { colors } = useTheme();
+  const { isSmallMobile, containerStyle, horizontalPadding } = useResponsive();
   const router = useRouter();
   const { workouts, activeWorkout, getWorkoutsThisWeek } = useWorkoutStore();
   const { entries: weightEntries } = useBodyWeightStore();
@@ -49,10 +51,15 @@ export default function HomeScreen() {
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]}>
-      <ScrollView contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
+      <ScrollView
+        contentContainerStyle={[styles.scroll, containerStyle, { paddingHorizontal: horizontalPadding }]}
+        showsVerticalScrollIndicator={false}
+      >
         {/* Header */}
         <View style={styles.header}>
-          <Text style={[styles.greeting, { color: colors.text }]}>{greeting()}</Text>
+          <Text style={[styles.greeting, { color: colors.text, fontSize: isSmallMobile ? 19 : 22 }]} numberOfLines={1}>
+            {greeting()}
+          </Text>
           <TouchableOpacity onPress={() => router.push('/settings')} style={[styles.settingsBtn, { backgroundColor: colors.surface }]}>
             <Ionicons name="settings-outline" size={22} color={colors.textSecondary} />
           </TouchableOpacity>
@@ -66,12 +73,12 @@ export default function HomeScreen() {
           >
             <View style={styles.activeWorkoutContent}>
               <Ionicons name="barbell" size={20} color="#fff" />
-              <View style={{ marginLeft: 12 }}>
-                <Text style={styles.activeWorkoutTitle}>{activeWorkout.name}</Text>
-                <Text style={styles.activeWorkoutSub}>Entrenamiento en curso · Toca para continuar</Text>
+              <View style={{ marginLeft: 12, flex: 1, minWidth: 0 }}>
+                <Text style={styles.activeWorkoutTitle} numberOfLines={1}>{activeWorkout.name}</Text>
+                <Text style={styles.activeWorkoutSub} numberOfLines={1}>Entrenamiento en curso · Toca para continuar</Text>
               </View>
             </View>
-            <Ionicons name="chevron-forward" size={20} color="#fff" />
+            <Ionicons name="chevron-forward" size={20} color="#fff" style={{ flexShrink: 0 }} />
           </TouchableOpacity>
         )}
 
@@ -249,12 +256,12 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   safe: { flex: 1 },
   scroll: { padding: Spacing.md, paddingBottom: Spacing.xxl },
-  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: Spacing.lg },
-  greeting: { fontSize: 22, fontWeight: '800', letterSpacing: -0.5 },
+  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: Spacing.lg, gap: 8 },
+  greeting: { fontSize: 22, fontWeight: '800', letterSpacing: -0.5, flex: 1, minWidth: 0 },
   appName: { fontSize: 28, fontWeight: '800', letterSpacing: -0.5 },
-  settingsBtn: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
-  activeWorkoutBanner: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: Spacing.md, borderRadius: BorderRadius.lg, marginBottom: Spacing.md },
-  activeWorkoutContent: { flexDirection: 'row', alignItems: 'center' },
+  settingsBtn: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
+  activeWorkoutBanner: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', padding: Spacing.md, borderRadius: BorderRadius.lg, marginBottom: Spacing.md, gap: 8 },
+  activeWorkoutContent: { flexDirection: 'row', alignItems: 'center', flex: 1, minWidth: 0 },
   activeWorkoutTitle: { color: '#fff', fontWeight: '700', fontSize: 15 },
   activeWorkoutSub: { color: 'rgba(255,255,255,0.8)', fontSize: 12, marginTop: 2 },
   hrRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 4 },
@@ -264,7 +271,7 @@ const styles = StyleSheet.create({
   hrBpm: { fontSize: 40, fontWeight: '800' },
   hrUnit: { fontSize: 20, fontWeight: '400' },
   startButton: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', padding: Spacing.lg, borderRadius: BorderRadius.xl, marginBottom: Spacing.lg, gap: 12 },
-  startButtonText: { color: '#fff', fontSize: 20, fontWeight: '700' },
+  startButtonText: { color: '#fff', fontSize: 18, fontWeight: '700', flexShrink: 1 },
   section: { marginBottom: Spacing.lg },
   sectionHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: Spacing.sm },
   sectionTitle: { fontSize: 18, fontWeight: '700' },
@@ -272,10 +279,10 @@ const styles = StyleSheet.create({
   weekGrid: { flexDirection: 'row', justifyContent: 'space-around', marginBottom: Spacing.md },
   weekDay: { alignItems: 'center', gap: 6 },
   weekDayLabel: { fontSize: 11, fontWeight: '600' },
-  weekDayDot: { width: 32, height: 32, borderRadius: 16 },
-  weekStats: { flexDirection: 'row', justifyContent: 'space-around' },
-  weekStat: { alignItems: 'center' },
-  weekStatNum: { fontSize: 24, fontWeight: '800' },
+  weekDayDot: { width: 30, height: 30, borderRadius: 15 },
+  weekStats: { flexDirection: 'row', justifyContent: 'space-around', alignItems: 'center' },
+  weekStat: { alignItems: 'center', flex: 1, minWidth: 0, paddingHorizontal: 4 },
+  weekStatNum: { fontSize: 22, fontWeight: '800' },
   weekStatLabel: { fontSize: 13, fontWeight: '600' },
   weekStatDesc: { fontSize: 11 },
   weekStatDivider: { width: 1, height: 40 },
@@ -289,6 +296,6 @@ const styles = StyleSheet.create({
   workoutDate: { fontSize: 13, marginBottom: 2 },
   workoutVolume: { fontSize: 12 },
   quickActions: { flexDirection: 'row', gap: Spacing.sm },
-  quickAction: { flex: 1, alignItems: 'center', padding: Spacing.md, borderRadius: BorderRadius.lg, gap: 8 },
-  quickActionLabel: { fontSize: 12, fontWeight: '500' },
+  quickAction: { flex: 1, minWidth: 0, alignItems: 'center', paddingVertical: Spacing.md, paddingHorizontal: 6, borderRadius: BorderRadius.lg, gap: 6 },
+  quickActionLabel: { fontSize: 12, fontWeight: '500', textAlign: 'center' },
 });

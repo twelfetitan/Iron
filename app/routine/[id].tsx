@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
+import { useResponsive } from '../../hooks/useResponsive';
 import { useRoutineStore } from '../../store/routineStore';
 import { useExerciseStore } from '../../store/exerciseStore';
 import { Card } from '../../components/ui/Card';
@@ -15,6 +16,7 @@ import { MuscleSilhouette } from '../../components/ui/MuscleSilhouette';
 export default function RoutineDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { colors } = useTheme();
+  const { containerStyle, horizontalPadding } = useResponsive();
   const router = useRouter();
   const { getRoutineById, duplicateRoutine, deleteRoutine } = useRoutineStore();
   const { getExerciseById } = useExerciseStore();
@@ -53,7 +55,7 @@ export default function RoutineDetailScreen() {
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]} edges={['top']}>
-      <View style={[styles.header, { borderBottomColor: colors.border }]}>
+      <View style={[styles.header, containerStyle, { borderBottomColor: colors.border, paddingHorizontal: horizontalPadding }]}>
         <TouchableOpacity onPress={() => router.back()} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
           <Ionicons name="chevron-back" size={28} color={colors.primary} />
         </TouchableOpacity>
@@ -63,7 +65,7 @@ export default function RoutineDetailScreen() {
         </TouchableOpacity>
       </View>
 
-      <ScrollView contentContainerStyle={styles.scroll}>
+      <ScrollView contentContainerStyle={[styles.scroll, containerStyle, { paddingHorizontal: horizontalPadding }]}>
         <Card style={styles.card}>
           <Text style={[styles.name, { color: colors.text }]}>{routine.name}</Text>
           {routine.description ? (
@@ -77,7 +79,7 @@ export default function RoutineDetailScreen() {
         {routine.days.map((day) => (
           <Card key={day.id} style={styles.dayCard}>
             <View style={styles.dayHeader}>
-              <View style={{ flex: 1 }}>
+              <View style={{ flex: 1, minWidth: 0, marginRight: 10 }}>
                 <Text style={[styles.dayName, { color: colors.text }]}>{day.name}</Text>
                 <Text style={[styles.dayCount, { color: colors.textMuted }]}>{day.exercises.length} ejercicios</Text>
               </View>
@@ -85,6 +87,7 @@ export default function RoutineDetailScreen() {
                 onPress={() => startDay(day.id)}
                 title="Iniciar Día"
                 size="sm"
+                style={{ flexShrink: 0 }}
                 icon={<Ionicons name="play" size={14} color="#fff" />}
               />
             </View>

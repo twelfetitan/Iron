@@ -6,11 +6,11 @@ import {
   TouchableOpacity,
   StyleSheet,
   Platform,
-  Dimensions,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
+import { useResponsive } from '../../hooks/useResponsive';
 import { useBluetoothStore } from '../../store/bluetoothStore';
 import { Card } from '../../components/ui/Card';
 import { Button } from '../../components/ui/Button';
@@ -73,6 +73,7 @@ function parseHeartRateDataView(dv: DataView): number {
 
 export default function GarminScreen() {
   const { colors } = useTheme();
+  const { isSmallMobile, containerStyle, horizontalPadding } = useResponsive();
   const {
     status,
     scannedDevices,
@@ -287,7 +288,7 @@ export default function GarminScreen() {
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]} edges={['top']}>
-      <ScrollView contentContainerStyle={styles.scroll}>
+      <ScrollView contentContainerStyle={[styles.scroll, containerStyle, { paddingHorizontal: horizontalPadding }]}>
         <View style={styles.topHeader}>
           <Text style={[styles.title, { color: colors.text }]}>Sensor de Pulso</Text>
           <Text style={[styles.subtitle, { color: colors.textMuted }]}>
@@ -323,7 +324,9 @@ export default function GarminScreen() {
             <Text style={[styles.hrLabel, { color: colors.textSecondary }]}>FRECUENCIA CARDÍACA ACTUAL</Text>
             <View style={styles.hrBigContainer}>
               <Ionicons name="heart" size={40} color={colors.error} style={{ marginRight: 8 }} />
-              <Text style={[styles.hrBig, { color: colors.text }]}>{session.currentBpm > 0 ? session.currentBpm : '--'}</Text>
+              <Text style={[styles.hrBig, { color: colors.text, fontSize: isSmallMobile ? 56 : 72 }]}>
+                {session.currentBpm > 0 ? session.currentBpm : '--'}
+              </Text>
               <Text style={[styles.hrUnit, { color: colors.textSecondary }]}>bpm</Text>
             </View>
             <View style={styles.hrStats}>
@@ -430,15 +433,15 @@ const styles = StyleSheet.create({
   webHint: { fontSize: 12, marginTop: 8, fontWeight: '600' },
   statusCard: { marginBottom: Spacing.md },
   statusRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  statusDot: { width: 10, height: 10, borderRadius: 5 },
-  statusText: { fontSize: 15, fontWeight: '600' },
+  statusDot: { width: 10, height: 10, borderRadius: 5, flexShrink: 0 },
+  statusText: { fontSize: 15, fontWeight: '600', flex: 1 },
   errorText: { fontSize: 13, marginTop: 8, lineHeight: 18 },
   hrCard: { marginBottom: Spacing.md, alignItems: 'center', paddingVertical: Spacing.lg },
   hrLabel: { fontSize: 12, fontWeight: '700', letterSpacing: 0.5, marginBottom: Spacing.xs },
   hrBigContainer: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'center', marginVertical: 8 },
   hrBig: { fontSize: 72, fontWeight: '800', fontVariant: ['tabular-nums'] },
   hrUnit: { fontSize: 20, fontWeight: '600', marginLeft: 8 },
-  hrStats: { flexDirection: 'row', gap: Spacing.xl, marginTop: Spacing.md, marginBottom: Spacing.lg },
+  hrStats: { flexDirection: 'row', justifyContent: 'space-around', width: '100%', marginTop: Spacing.md, marginBottom: Spacing.lg },
   hrStat: { alignItems: 'center' },
   hrStatNum: { fontSize: 22, fontWeight: '800' },
   hrStatLabel: { fontSize: 12, marginTop: 2 },

@@ -16,6 +16,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
+import { useResponsive } from '../../hooks/useResponsive';
 import { useSettingsStore } from '../../store/settingsStore';
 import { useWorkoutStore } from '../../store/workoutStore';
 import { useExerciseStore } from '../../store/exerciseStore';
@@ -27,6 +28,7 @@ import { clearAllData, insertWorkout, insertExercise, insertRoutine, insertBodyW
 
 export default function SettingsScreen() {
   const { colors } = useTheme();
+  const { containerStyle, horizontalPadding } = useResponsive();
   const { settings, updateSetting } = useSettingsStore();
   const { workouts, loadWorkouts } = useWorkoutStore();
   const { exercises, loadExercises } = useExerciseStore();
@@ -123,7 +125,7 @@ export default function SettingsScreen() {
           onChange={handleFileSelected}
         />
       )}
-      <ScrollView contentContainerStyle={styles.scroll}>
+      <ScrollView contentContainerStyle={[styles.scroll, containerStyle, { paddingHorizontal: horizontalPadding }]}>
         <View style={styles.topHeader}>
           <Text style={[styles.title, { color: colors.text }]}>Ajustes</Text>
           <Text style={[styles.subtitle, { color: colors.textMuted }]}>Configuración y privacidad local</Text>

@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
+import { useResponsive } from '../../hooks/useResponsive';
 import { useExerciseStore } from '../../store/exerciseStore';
 import { useWorkoutStore } from '../../store/workoutStore';
 import { Card } from '../../components/ui/Card';
@@ -15,6 +16,7 @@ import { EQUIPMENT_LABELS, DIFFICULTY_LABELS, DIFFICULTY_COLORS } from '../../co
 export default function ExerciseDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { colors } = useTheme();
+  const { containerStyle, horizontalPadding } = useResponsive();
   const router = useRouter();
   const { getExerciseById, toggleFavorite, deleteExercise } = useExerciseStore();
   const { workouts } = useWorkoutStore();
@@ -67,11 +69,11 @@ export default function ExerciseDetailScreen() {
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]} edges={['top']}>
-      <View style={[styles.header, { borderBottomColor: colors.border }]}>
+      <View style={[styles.header, containerStyle, { borderBottomColor: colors.border, paddingHorizontal: horizontalPadding }]}>
         <TouchableOpacity onPress={() => router.back()} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
           <Ionicons name="chevron-back" size={28} color={colors.primary} />
         </TouchableOpacity>
-        <Text style={[styles.headerTitle, { color: colors.text }]}>Detalle de Ejercicio</Text>
+        <Text style={[styles.headerTitle, { color: colors.text }]} numberOfLines={1}>Detalle de Ejercicio</Text>
         <View style={styles.headerActions}>
           <TouchableOpacity onPress={() => toggleFavorite(id)} style={styles.iconBtn} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
             <Ionicons
@@ -88,7 +90,7 @@ export default function ExerciseDetailScreen() {
         </View>
       </View>
 
-      <ScrollView contentContainerStyle={styles.scroll}>
+      <ScrollView contentContainerStyle={[styles.scroll, containerStyle, { paddingHorizontal: horizontalPadding }]}>
         {/* Cabecera principal */}
         <View style={styles.mainInfo}>
           <MuscleSilhouette

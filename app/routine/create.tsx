@@ -14,6 +14,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
+import { useResponsive } from '../../hooks/useResponsive';
 import { useRoutineStore } from '../../store/routineStore';
 import { useExerciseStore } from '../../store/exerciseStore';
 import { Card } from '../../components/ui/Card';
@@ -26,6 +27,7 @@ import { Routine, RoutineDay, RoutineExercise, RoutineSet, Exercise } from '../.
 
 export default function CreateRoutineScreen() {
   const { colors } = useTheme();
+  const { containerStyle, horizontalPadding } = useResponsive();
   const router = useRouter();
   const { addRoutine } = useRoutineStore();
   const { exercises } = useExerciseStore();
@@ -114,15 +116,15 @@ export default function CreateRoutineScreen() {
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]} edges={['top']}>
-      <View style={[styles.header, { borderBottomColor: colors.border }]}>
+      <View style={[styles.header, containerStyle, { borderBottomColor: colors.border, paddingHorizontal: horizontalPadding }]}>
         <TouchableOpacity onPress={() => router.back()} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
           <Ionicons name="close" size={26} color={colors.text} />
         </TouchableOpacity>
-        <Text style={[styles.title, { color: colors.text }]}>Nueva Rutina</Text>
+        <Text style={[styles.title, { color: colors.text }]} numberOfLines={1}>Nueva Rutina</Text>
         <Button onPress={handleSave} title="Guardar" size="sm" isLoading={isSaving} />
       </View>
 
-      <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerStyle={[styles.scroll, containerStyle, { paddingHorizontal: horizontalPadding }]} keyboardShouldPersistTaps="handled">
         <Card style={styles.card}>
           <TextInput
             style={[styles.nameInput, { color: colors.text, borderBottomColor: colors.border }]}
@@ -204,7 +206,7 @@ export default function CreateRoutineScreen() {
 
       {/* Modal selector de ejercicio */}
       <Modal visible={showExercisePicker} animationType="slide" presentationStyle="pageSheet">
-        <View style={[styles.pickerContainer, { backgroundColor: colors.background }]}>
+        <View style={[styles.pickerContainer, containerStyle, { backgroundColor: colors.background }]}>
           <View style={[styles.pickerHeader, { borderBottomColor: colors.border }]}>
             <Text style={[styles.pickerTitle, { color: colors.text }]}>Seleccionar ejercicio</Text>
             <TouchableOpacity onPress={() => { setShowExercisePicker(false); setExerciseSearch(''); }}>
@@ -259,19 +261,19 @@ const styles = StyleSheet.create({
   nameInput: { fontSize: 18, fontWeight: '700', borderBottomWidth: 1, paddingBottom: 8, marginBottom: 8 },
   descInput: { fontSize: 14, minHeight: 36 },
   dayHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: Spacing.sm },
-  dayName: { fontSize: 16, fontWeight: '700', flex: 1, borderBottomWidth: 1, paddingBottom: 4, marginRight: 12 },
+  dayName: { fontSize: 16, fontWeight: '700', flex: 1, minWidth: 0, borderBottomWidth: 1, paddingBottom: 4, marginRight: 12 },
   exRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderBottomWidth: 1, gap: 10 },
   exName: { fontSize: 14, fontWeight: '600' },
   exInfo: { fontSize: 12, marginTop: 1 },
-  addExBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingVertical: 10, borderWidth: 1, borderRadius: BorderRadius.md, marginTop: Spacing.sm, gap: 6, borderStyle: 'dashed' },
-  addExText: { fontSize: 13, fontWeight: '700' },
+  addExBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingVertical: 10, paddingHorizontal: 10, borderWidth: 1, borderRadius: BorderRadius.md, marginTop: Spacing.sm, gap: 6, borderStyle: 'dashed' },
+  addExText: { fontSize: 13, fontWeight: '700', flexShrink: 1 },
   addDayBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingVertical: 14, borderWidth: 1, borderRadius: BorderRadius.lg, gap: 8 },
   addDayText: { fontSize: 14, fontWeight: '700' },
   pickerContainer: { flex: 1 },
   pickerHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: Spacing.md, borderBottomWidth: 1 },
   pickerTitle: { fontSize: 18, fontWeight: '700' },
   pickerSearch: { flexDirection: 'row', alignItems: 'center', margin: Spacing.md, paddingHorizontal: Spacing.sm, height: 44, borderRadius: BorderRadius.md, borderWidth: 1, gap: 8 },
-  pickerSearchInput: { flex: 1, fontSize: 15 },
+  pickerSearchInput: { flex: 1, minWidth: 0, fontSize: 15 },
   pickerItem: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: Spacing.md, paddingVertical: 12, borderBottomWidth: 1, gap: 12 },
   pickerItemName: { fontSize: 15, fontWeight: '600' },
   pickerItemMuscle: { fontSize: 12 },

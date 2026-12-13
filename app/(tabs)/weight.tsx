@@ -8,11 +8,11 @@ import {
   StyleSheet,
   Modal,
   Alert,
-  Dimensions,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
+import { useResponsive } from '../../hooks/useResponsive';
 import { useBodyWeightStore } from '../../store/bodyWeightStore';
 import { Card } from '../../components/ui/Card';
 import { Button } from '../../components/ui/Button';
@@ -23,6 +23,7 @@ import { es } from 'date-fns/locale';
 
 export default function WeightScreen() {
   const { colors } = useTheme();
+  const { contentWidth, containerStyle, horizontalPadding } = useResponsive();
   const { entries, addEntry, deleteEntry, weightGoal, setWeightGoal } = useBodyWeightStore();
   const [showAdd, setShowAdd] = useState(false);
   const [weightInput, setWeightInput] = useState('');
@@ -66,7 +67,7 @@ export default function WeightScreen() {
   const last30 = entries.slice(0, 30).reverse();
   const minW = last30.length > 0 ? Math.min(...last30.map((e) => e.weight)) - 1 : 50;
   const maxW = last30.length > 0 ? Math.max(...last30.map((e) => e.weight)) + 1 : 100;
-  const graphW = Dimensions.get('window').width - 64;
+  const graphW = Math.max(200, contentWidth - 64);
   const graphH = 110;
 
   const toX = (i: number) => (last30.length <= 1 ? graphW / 2 : (i / (last30.length - 1)) * graphW);
@@ -74,9 +75,9 @@ export default function WeightScreen() {
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]} edges={['top']}>
-      <ScrollView contentContainerStyle={styles.scroll}>
+      <ScrollView contentContainerStyle={[styles.scroll, containerStyle, { paddingHorizontal: horizontalPadding }]}>
         <View style={styles.topHeader}>
-          <View>
+          <View style={{ flex: 1, minWidth: 0, marginRight: 12 }}>
             <Text style={[styles.title, { color: colors.text }]}>Peso Corporal</Text>
             <Text style={[styles.subtitle, { color: colors.textMuted }]}>Control de evolución y peso objetivo</Text>
           </View>
@@ -227,7 +228,7 @@ export default function WeightScreen() {
       {/* Modal añadir peso */}
       <Modal visible={showAdd} transparent animationType="slide">
         <View style={styles.modalOverlay}>
-          <View style={[styles.modalSheet, { backgroundColor: colors.surface }]}>
+          <View style={[styles.modalSheet, containerStyle, { backgroundColor: colors.surface }]}>
             <Text style={[styles.modalTitle, { color: colors.text }]}>Registrar peso</Text>
             <View style={styles.modalInputRow}>
               <TextInput
@@ -279,8 +280,8 @@ const styles = StyleSheet.create({
   graphLabels: { flexDirection: 'row', justifyContent: 'space-between', width: '100%', marginTop: 6 },
   graphLabel: { fontSize: 11 },
   goalTitle: { fontSize: 15, fontWeight: '700', marginBottom: Spacing.sm },
-  goalRow: { flexDirection: 'row', alignItems: 'center' },
-  goalInput: { width: 100, borderWidth: 1, borderRadius: BorderRadius.sm, paddingHorizontal: 12, paddingVertical: 8, fontSize: 16, fontWeight: '600' },
+  goalRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 8 },
+  goalInput: { width: 100, minWidth: 0, borderWidth: 1, borderRadius: BorderRadius.sm, paddingHorizontal: 12, paddingVertical: 8, fontSize: 16, fontWeight: '600' },
   goalUnit: { fontSize: 16, marginLeft: 8 },
   histTitle: { fontSize: 16, fontWeight: '700', marginBottom: Spacing.sm },
   entryCard: { marginBottom: Spacing.sm },

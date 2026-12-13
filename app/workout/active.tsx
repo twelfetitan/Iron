@@ -15,6 +15,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
+import { useResponsive } from '../../hooks/useResponsive';
 import { useWorkoutStore } from '../../store/workoutStore';
 import { useRoutineStore } from '../../store/routineStore';
 import { useExerciseStore } from '../../store/exerciseStore';
@@ -40,6 +41,7 @@ import { es } from 'date-fns/locale';
 
 export default function ActiveWorkoutScreen() {
   const { colors } = useTheme();
+  const { isSmallMobile, containerStyle, horizontalPadding } = useResponsive();
   const router = useRouter();
   const params = useLocalSearchParams<{ free?: string; routineId?: string; dayId?: string; repeatId?: string }>();
 
@@ -323,7 +325,7 @@ export default function ActiveWorkoutScreen() {
     return (
       <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]} edges={['top', 'bottom']}>
         {/* Header con botón volver a entrenar */}
-        <View style={[styles.summaryHeader, { borderBottomColor: colors.border }]}>
+        <View style={[styles.summaryHeader, containerStyle, { borderBottomColor: colors.border }]}>
           <TouchableOpacity
             onPress={() => setShowSummary(false)}
             style={styles.summaryBackBtn}
@@ -331,13 +333,15 @@ export default function ActiveWorkoutScreen() {
           >
             <Ionicons name="arrow-back" size={24} color={colors.text} />
           </TouchableOpacity>
-          <Text style={[styles.summaryHeaderTitle, { color: colors.text }]}>Resumen del entrenamiento</Text>
+          <Text style={[styles.summaryHeaderTitle, { color: colors.text }]} numberOfLines={1}>
+            Resumen del entrenamiento
+          </Text>
           <View style={{ width: 36 }} />
         </View>
 
         <ScrollView
           style={styles.summaryScroll}
-          contentContainerStyle={styles.summaryScrollContent}
+          contentContainerStyle={[styles.summaryScrollContent, containerStyle, { paddingHorizontal: horizontalPadding }]}
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
         >
@@ -531,8 +535,8 @@ export default function ActiveWorkoutScreen() {
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]} edges={['top']}>
       {/* Header del entrenamiento */}
-      <View style={[styles.workoutHeader, { borderBottomColor: colors.border }]}>
-        <TouchableOpacity onPress={handleCancel} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
+      <View style={[styles.workoutHeader, containerStyle, { borderBottomColor: colors.border, paddingHorizontal: horizontalPadding }]}>
+        <TouchableOpacity onPress={handleCancel} style={{ flexShrink: 0 }} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
           <Ionicons name="close" size={26} color={colors.error} />
         </TouchableOpacity>
         <View style={styles.headerCenter}>
@@ -559,7 +563,10 @@ export default function ActiveWorkoutScreen() {
         </View>
       </View>
 
-      <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
+      <ScrollView
+        contentContainerStyle={[styles.scroll, containerStyle, { paddingHorizontal: horizontalPadding }]}
+        keyboardShouldPersistTaps="handled"
+      >
         {/* Temporizador de descanso */}
         <RestTimer
           key={restTimerKey}
@@ -622,11 +629,11 @@ export default function ActiveWorkoutScreen() {
               </View>
 
               {/* Encabezado de columnas */}
-              <View style={styles.setHeader}>
-                <Text style={[styles.setHeaderText, { color: colors.textMuted }, { width: 34 }]}>SERIE</Text>
-                <Text style={[styles.setHeaderText, { color: colors.textMuted }, { flex: 1, textAlign: 'center' }]}>PESO (KG)</Text>
-                <Text style={[styles.setHeaderText, { color: colors.textMuted }, { flex: 1, textAlign: 'center' }]}>REPS</Text>
-                <Text style={[styles.setHeaderText, { color: colors.textMuted }, { width: 50, textAlign: 'center' }]}>ESTADO</Text>
+              <View style={[styles.setHeader, { gap: isSmallMobile ? 4 : 6 }]}>
+                <Text style={[styles.setHeaderText, { color: colors.textMuted, width: isSmallMobile ? 24 : 28, textAlign: 'center' }]}>#</Text>
+                <Text style={[styles.setHeaderText, { color: colors.textMuted, flex: 1, minWidth: 0, textAlign: 'center' }]}>PESO (KG)</Text>
+                <Text style={[styles.setHeaderText, { color: colors.textMuted, flex: 1, minWidth: 0, textAlign: 'center' }]}>REPS</Text>
+                <Text style={[styles.setHeaderText, { color: colors.textMuted, width: isSmallMobile ? 64 : 76, textAlign: 'center' }]}>ESTADO</Text>
               </View>
 
               {/* Filas de series */}
@@ -635,13 +642,23 @@ export default function ActiveWorkoutScreen() {
                   key={set.id}
                   style={[
                     styles.setRow,
+                    { gap: isSmallMobile ? 4 : 6 },
                     set.isCompleted && { backgroundColor: colors.success + '15' },
                   ]}
                 >
-                  <Text style={[styles.setNum, { color: colors.textMuted }]}>{setIndex + 1}</Text>
+                  <Text style={[styles.setNum, { color: colors.textMuted, width: isSmallMobile ? 24 : 28 }]}>{setIndex + 1}</Text>
 
                   <TextInput
-                    style={[styles.setInput, { color: colors.text, borderColor: colors.border, backgroundColor: colors.surface }]}
+                    style={[
+                      styles.setInput,
+                      {
+                        color: colors.text,
+                        borderColor: colors.border,
+                        backgroundColor: colors.surface,
+                        height: isSmallMobile ? 38 : 42,
+                        fontSize: isSmallMobile ? 14 : 16,
+                      },
+                    ]}
                     value={set.weight === 0 ? '' : String(set.weight)}
                     onChangeText={(v) => {
                       const num = parseFloat(v.replace(',', '.')) || 0;
@@ -654,7 +671,16 @@ export default function ActiveWorkoutScreen() {
                   />
 
                   <TextInput
-                    style={[styles.setInput, { color: colors.text, borderColor: colors.border, backgroundColor: colors.surface }]}
+                    style={[
+                      styles.setInput,
+                      {
+                        color: colors.text,
+                        borderColor: colors.border,
+                        backgroundColor: colors.surface,
+                        height: isSmallMobile ? 38 : 42,
+                        fontSize: isSmallMobile ? 14 : 16,
+                      },
+                    ]}
                     value={set.reps === 0 ? '' : String(set.reps)}
                     onChangeText={(v) => {
                       const num = parseInt(v) || 0;
@@ -677,6 +703,8 @@ export default function ActiveWorkoutScreen() {
                     style={[
                       styles.completeBtn,
                       {
+                        width: isSmallMobile ? 38 : 44,
+                        height: isSmallMobile ? 38 : 42,
                         backgroundColor: set.isCompleted ? colors.success : 'transparent',
                         borderColor: set.isCompleted ? colors.success : colors.border,
                       },
@@ -684,14 +712,14 @@ export default function ActiveWorkoutScreen() {
                   >
                     <Ionicons
                       name="checkmark"
-                      size={20}
+                      size={isSmallMobile ? 18 : 20}
                       color={set.isCompleted ? '#fff' : colors.textMuted}
                     />
                   </TouchableOpacity>
 
                   <TouchableOpacity
                     onPress={() => removeSetFromExercise(workoutExercise.id, set.id)}
-                    style={styles.removeSetBtn}
+                    style={[styles.removeSetBtn, { width: isSmallMobile ? 22 : 26 }]}
                   >
                     <Ionicons name="remove-circle-outline" size={18} color={colors.textMuted} />
                   </TouchableOpacity>
@@ -730,7 +758,7 @@ export default function ActiveWorkoutScreen() {
 
       {/* Modal selector de ejercicios */}
       <Modal visible={showExercisePicker} animationType="slide" presentationStyle="pageSheet">
-        <View style={[styles.pickerContainer, { backgroundColor: colors.background }]}>
+        <View style={[styles.pickerContainer, containerStyle, { backgroundColor: colors.background }]}>
           <View style={[styles.pickerHeader, { borderBottomColor: colors.border }]}>
             <Text style={[styles.pickerTitle, { color: colors.text }]}>Seleccionar ejercicio</Text>
             <TouchableOpacity onPress={() => { setShowExercisePicker(false); setExerciseSearch(''); }}>
@@ -780,11 +808,11 @@ const styles = StyleSheet.create({
   safe: { flex: 1 },
   loading: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   loadingText: { fontSize: 16 },
-  workoutHeader: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: Spacing.md, paddingVertical: 12, borderBottomWidth: 1 },
-  headerCenter: { flex: 1, alignItems: 'center', paddingHorizontal: 8 },
+  workoutHeader: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: Spacing.md, paddingVertical: 12, borderBottomWidth: 1, width: '100%' },
+  headerCenter: { flex: 1, minWidth: 0, alignItems: 'center', paddingHorizontal: 8 },
   workoutName: { fontSize: 15, fontWeight: '700' },
   timer: { fontSize: 20, fontWeight: '800', fontVariant: ['tabular-nums'] },
-  headerRight: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  headerRight: { flexDirection: 'row', alignItems: 'center', gap: 8, flexShrink: 0 },
   hrBadge: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 8, paddingVertical: 4, borderRadius: 12, backgroundColor: 'rgba(244,67,54,0.15)' },
   hrBadgeText: { fontSize: 13, fontWeight: '700' },
   pauseBtn: { width: 36, height: 36, borderRadius: 18, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
@@ -798,20 +826,20 @@ const styles = StyleSheet.create({
   setHeader: { flexDirection: 'row', alignItems: 'center', marginBottom: 6, paddingHorizontal: 4 },
   setHeaderText: { fontSize: 11, fontWeight: '700', letterSpacing: 0.5 },
   setRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 6, paddingHorizontal: 4, borderRadius: 8, marginBottom: 4, gap: 6 },
-  setNum: { width: 28, fontSize: 14, fontWeight: '600', textAlign: 'center' },
-  setInput: { flex: 1, height: 42, borderWidth: 1, borderRadius: 8, textAlign: 'center', fontSize: 16, fontWeight: '700' },
-  completeBtn: { width: 44, height: 42, borderRadius: 10, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
-  removeSetBtn: { width: 26, alignItems: 'center' },
+  setNum: { width: 28, fontSize: 14, fontWeight: '600', textAlign: 'center', flexShrink: 0 },
+  setInput: { flex: 1, minWidth: 0, height: 42, borderWidth: 1, borderRadius: 8, textAlign: 'center', fontSize: 16, fontWeight: '700', paddingHorizontal: 4 },
+  completeBtn: { width: 44, height: 42, borderRadius: 10, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
+  removeSetBtn: { width: 26, alignItems: 'center', flexShrink: 0 },
   addSetBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingVertical: 10, borderWidth: 1, borderRadius: 8, gap: 6, marginTop: 6 },
   addSetText: { fontSize: 13, fontWeight: '700' },
   addExerciseBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', padding: Spacing.md, borderRadius: BorderRadius.lg, borderWidth: 1.5, borderStyle: 'dashed', marginBottom: Spacing.md, gap: 10 },
-  addExerciseText: { fontSize: 16, fontWeight: '700' },
+  addExerciseText: { fontSize: 16, fontWeight: '700', flexShrink: 1 },
   finishBtn: { marginBottom: Spacing.md },
   pickerContainer: { flex: 1 },
   pickerHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', padding: Spacing.md, borderBottomWidth: 1 },
   pickerTitle: { fontSize: 18, fontWeight: '700' },
   pickerSearch: { flexDirection: 'row', alignItems: 'center', margin: Spacing.md, paddingHorizontal: Spacing.sm, height: 44, borderRadius: BorderRadius.md, borderWidth: 1, gap: 8 },
-  pickerSearchInput: { flex: 1, fontSize: 15 },
+  pickerSearchInput: { flex: 1, minWidth: 0, fontSize: 15 },
   pickerItem: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: Spacing.md, paddingVertical: 12, borderBottomWidth: 1, gap: 12 },
   pickerItemName: { fontSize: 15, fontWeight: '600' },
   pickerItemMuscle: { fontSize: 12, marginTop: 2 },

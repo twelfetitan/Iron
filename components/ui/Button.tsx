@@ -8,6 +8,7 @@ import {
   TextStyle,
 } from 'react-native';
 import { useTheme } from '../../hooks/useTheme';
+import { useResponsive } from '../../hooks/useResponsive';
 import { BorderRadius } from '../../constants/theme';
 
 interface ButtonProps {
@@ -34,9 +35,14 @@ export function Button({
   icon,
 }: ButtonProps) {
   const { colors } = useTheme();
+  const { isSmallMobile } = useResponsive();
 
   const heights = { sm: 38, md: 48, lg: 56 };
-  const fontSizes = { sm: 14, md: 16, lg: 18 };
+  const fontSizes = {
+    sm: isSmallMobile ? 13 : 14,
+    md: isSmallMobile ? 15 : 16,
+    lg: isSmallMobile ? 16 : 18,
+  };
 
   const bgColors = {
     primary: colors.primary,
@@ -70,6 +76,7 @@ export function Button({
         styles.base,
         {
           height: heights[size],
+          paddingHorizontal: isSmallMobile ? 12 : 18,
           backgroundColor: bgColors[variant],
           borderColor: borderColors[variant],
           borderWidth: variant === 'outline' ? 1.5 : 0,
@@ -85,6 +92,7 @@ export function Button({
         <>
           {icon}
           <Text
+            numberOfLines={1}
             style={[
               styles.text,
               {
@@ -109,9 +117,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 18,
+    minWidth: 0,
   },
   text: {
     fontWeight: '700',
+    flexShrink: 1,
   },
 });

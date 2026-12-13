@@ -11,6 +11,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
+import { useResponsive } from '../../hooks/useResponsive';
 import { useWorkoutStore } from '../../store/workoutStore';
 import { useRoutineStore } from '../../store/routineStore';
 import { Card } from '../../components/ui/Card';
@@ -23,6 +24,7 @@ import { Workout } from '../../types';
 
 export default function TrainScreen() {
   const { colors } = useTheme();
+  const { containerStyle, horizontalPadding } = useResponsive();
   const router = useRouter();
   const { workouts, activeWorkout } = useWorkoutStore();
   const { routines } = useRoutineStore();
@@ -63,7 +65,7 @@ export default function TrainScreen() {
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]} edges={['top']}>
-      <ScrollView contentContainerStyle={styles.scroll}>
+      <ScrollView contentContainerStyle={[styles.scroll, containerStyle, { paddingHorizontal: horizontalPadding }]}>
         <View style={styles.topHeader}>
           <Text style={[styles.title, { color: colors.text }]}>Entrenar</Text>
           <Text style={[styles.subtitle, { color: colors.textMuted }]}>Inicia tu sesión del día</Text>
@@ -169,11 +171,11 @@ const styles = StyleSheet.create({
   dayBtnText: { fontSize: 13, fontWeight: '700' },
   dayBtnSub: { fontSize: 11, marginTop: 2, opacity: 0.8 },
   workoutCard: { marginBottom: Spacing.sm },
-  workoutRow: { flexDirection: 'row', alignItems: 'center' },
+  workoutRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   workoutName: { fontSize: 15, fontWeight: '700', marginBottom: 2 },
   workoutInfo: { fontSize: 13, marginBottom: 2 },
   workoutVolume: { fontSize: 12 },
-  repeatBtn: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 8, borderRadius: BorderRadius.md, borderWidth: 1, gap: 4 },
+  repeatBtn: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 8, borderRadius: BorderRadius.md, borderWidth: 1, gap: 4, flexShrink: 0 },
   repeatText: { fontSize: 12, fontWeight: '700' },
   emptyCard: { alignItems: 'center', padding: Spacing.xl },
   emptyEmoji: { fontSize: 44, marginBottom: Spacing.md },

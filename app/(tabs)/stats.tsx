@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTheme } from '../../hooks/useTheme';
+import { useResponsive } from '../../hooks/useResponsive';
 import { useWorkoutStore } from '../../store/workoutStore';
 import { useExerciseStore } from '../../store/exerciseStore';
 import { Card } from '../../components/ui/Card';
@@ -23,6 +24,7 @@ type Period = 'semana' | 'mes' | 'total';
 
 export default function StatsScreen() {
   const { colors } = useTheme();
+  const { isSmallMobile, containerStyle, horizontalPadding } = useResponsive();
   const { workouts, getWorkoutsThisWeek, getWorkoutsThisMonth } = useWorkoutStore();
   const { getExerciseById } = useExerciseStore();
   const [period, setPeriod] = useState<Period>('mes');
@@ -106,7 +108,7 @@ export default function StatsScreen() {
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]} edges={['top']}>
-      <ScrollView contentContainerStyle={styles.scroll}>
+      <ScrollView contentContainerStyle={[styles.scroll, containerStyle, { paddingHorizontal: horizontalPadding }]}>
         <View style={styles.topHeader}>
           <Text style={[styles.title, { color: colors.text }]}>Estadísticas</Text>
           <Text style={[styles.subtitle, { color: colors.textMuted }]}>Progreso, volumen y distribución muscular</Text>
@@ -124,12 +126,13 @@ export default function StatsScreen() {
               ]}
             >
               <Text
+                numberOfLines={1}
                 style={[
                   styles.periodText,
-                  { color: period === p ? '#fff' : colors.textSecondary },
+                  { color: period === p ? '#fff' : colors.textSecondary, fontSize: isSmallMobile ? 11 : 13 },
                 ]}
               >
-                {p === 'semana' ? 'Esta semana' : p === 'mes' ? 'Este mes' : 'Histórico total'}
+                {p === 'semana' ? 'Esta semana' : p === 'mes' ? 'Este mes' : 'Histórico'}
               </Text>
             </TouchableOpacity>
           ))}
@@ -283,11 +286,11 @@ const styles = StyleSheet.create({
   title: { fontSize: 26, fontWeight: '800' },
   subtitle: { fontSize: 13, marginTop: 2 },
   periodSelector: { flexDirection: 'row', borderRadius: BorderRadius.lg, padding: 4, marginBottom: Spacing.md },
-  periodBtn: { flex: 1, paddingVertical: 8, borderRadius: BorderRadius.md, alignItems: 'center' },
-  periodText: { fontSize: 13, fontWeight: '700' },
+  periodBtn: { flex: 1, minWidth: 0, paddingVertical: 8, paddingHorizontal: 4, borderRadius: BorderRadius.md, alignItems: 'center' },
+  periodText: { fontSize: 13, fontWeight: '700', textAlign: 'center' },
   summaryRow: { flexDirection: 'row', gap: Spacing.sm, marginBottom: Spacing.md },
-  summaryCard: { flex: 1, alignItems: 'center', paddingVertical: Spacing.md },
-  summaryNum: { fontSize: 22, fontWeight: '800' },
+  summaryCard: { flex: 1, minWidth: 0, alignItems: 'center', paddingVertical: Spacing.md, paddingHorizontal: 6 },
+  summaryNum: { fontSize: 20, fontWeight: '800' },
   summaryLabel: { fontSize: 11, marginTop: 2, textAlign: 'center', fontWeight: '500' },
   section: { marginBottom: Spacing.lg },
   sectionTitle: { fontSize: 16, fontWeight: '700', marginBottom: Spacing.sm },

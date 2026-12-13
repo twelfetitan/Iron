@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, Vibration } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
+import { useResponsive } from '../../hooks/useResponsive';
 import { Spacing, BorderRadius } from '../../constants/theme';
 
 interface RestTimerProps {
@@ -20,6 +21,7 @@ export function RestTimer({
   onDismiss,
 }: RestTimerProps) {
   const { colors } = useTheme();
+  const { isSmallMobile } = useResponsive();
   const [remaining, setRemaining] = useState(defaultSeconds);
   const [isRunning, setIsRunning] = useState(true);
 
@@ -119,10 +121,15 @@ export function RestTimer({
           <Ionicons name="close" size={20} color={colors.textMuted} />
         </TouchableOpacity>
       </View>
-      <Text style={[styles.time, { color: remaining <= 10 ? colors.error : colors.text }]}>
+      <Text
+        style={[
+          styles.time,
+          { color: remaining <= 10 ? colors.error : colors.text, fontSize: isSmallMobile ? 40 : 48 },
+        ]}
+      >
         {String(mins).padStart(2, '0')}:{String(secs).padStart(2, '0')}
       </Text>
-      <View style={styles.controls}>
+      <View style={[styles.controls, { gap: isSmallMobile ? 12 : 16 }]}>
         <TouchableOpacity
           onPress={() => adjustTime(-15)}
           style={[styles.adjustBtn, { borderColor: colors.border, backgroundColor: colors.card }]}

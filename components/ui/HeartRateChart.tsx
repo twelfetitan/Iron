@@ -1,9 +1,10 @@
 import React, { useMemo } from 'react';
-import { View, Text, StyleSheet, Dimensions } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
 import Svg, { Path, Defs, LinearGradient, Stop, Line, Circle, Text as SvgText } from 'react-native-svg';
 import { HeartRateSample, HeartRateZone } from '../../types';
 import { HEART_RATE_ZONES, formatHeartRateZoneTime } from '../../constants/heartRate';
 import { useTheme } from '../../hooks/useTheme';
+import { useResponsive } from '../../hooks/useResponsive';
 import { Spacing, BorderRadius } from '../../constants/theme';
 
 interface HeartRateChartProps {
@@ -28,8 +29,8 @@ export function HeartRateChart({
   minBpm,
 }: HeartRateChartProps) {
   const { colors } = useTheme();
-  const screenWidth = Dimensions.get('window').width;
-  const chartWidth = screenWidth - 64; // Modal padding account
+  const { contentWidth } = useResponsive();
+  const chartWidth = Math.max(220, contentWidth - 64); // Modal & container padding account
   const chartHeight = 150;
   const paddingLeft = 32;
   const paddingRight = 16;

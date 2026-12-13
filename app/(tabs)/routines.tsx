@@ -11,6 +11,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../hooks/useTheme';
+import { useResponsive } from '../../hooks/useResponsive';
 import { useRoutineStore } from '../../store/routineStore';
 import { Card } from '../../components/ui/Card';
 import { EmptyState } from '../../components/ui/EmptyState';
@@ -19,6 +20,7 @@ import { Routine } from '../../types';
 
 export default function RoutinesScreen() {
   const { colors } = useTheme();
+  const { containerStyle, horizontalPadding } = useResponsive();
   const router = useRouter();
   const { routines, deleteRoutine, duplicateRoutine } = useRoutineStore();
 
@@ -96,8 +98,8 @@ export default function RoutinesScreen() {
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]} edges={['top']}>
-      <View style={[styles.header, { borderBottomColor: colors.border }]}>
-        <View>
+      <View style={[styles.header, containerStyle, { borderBottomColor: colors.border, paddingHorizontal: horizontalPadding }]}>
+        <View style={{ flex: 1, minWidth: 0, marginRight: 12 }}>
           <Text style={[styles.title, { color: colors.text }]}>Rutinas</Text>
           <Text style={[styles.subtitle, { color: colors.textMuted }]}>Tus programas de entrenamiento</Text>
         </View>
@@ -113,7 +115,7 @@ export default function RoutinesScreen() {
         data={routines}
         keyExtractor={(item) => item.id}
         renderItem={renderRoutine}
-        contentContainerStyle={styles.list}
+        contentContainerStyle={[styles.list, containerStyle, { paddingHorizontal: horizontalPadding }]}
         ListEmptyComponent={
           <EmptyState
             emoji="📋"
@@ -133,18 +135,18 @@ const styles = StyleSheet.create({
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm, borderBottomWidth: 1 },
   title: { fontSize: 26, fontWeight: '800' },
   subtitle: { fontSize: 13, marginTop: 1 },
-  addBtn: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
+  addBtn: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
   list: { padding: Spacing.md, paddingBottom: 90 },
   card: { marginBottom: Spacing.md, padding: 0, overflow: 'hidden' },
   routineMain: { padding: Spacing.md },
   routineHeader: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 4 },
-  routineName: { fontSize: 17, fontWeight: '700', flex: 1 },
-  templateBadge: { paddingHorizontal: 8, paddingVertical: 2, borderRadius: BorderRadius.full },
+  routineName: { fontSize: 17, fontWeight: '700', flex: 1, minWidth: 0 },
+  templateBadge: { paddingHorizontal: 8, paddingVertical: 2, borderRadius: BorderRadius.full, flexShrink: 0 },
   templateText: { fontSize: 11, fontWeight: '700' },
   routineDesc: { fontSize: 13, marginBottom: 6, lineHeight: 18 },
   routineDays: { fontSize: 12 },
   routineActions: { flexDirection: 'row', borderTopWidth: 1 },
-  actionBtn: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingVertical: 12, gap: 6 },
-  actionText: { fontSize: 13, fontWeight: '600' },
+  actionBtn: { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingVertical: 12, paddingHorizontal: 4, gap: 4 },
+  actionText: { fontSize: 12, fontWeight: '600', flexShrink: 1 },
   divider: { width: 1, marginVertical: 8 },
 });
